@@ -241,9 +241,7 @@ topics with \JudPoolPairs{} LLM-graded pairs, and dating and wire-attribution ta
 with dates withheld, the one non-oracle run to beat BM25 significantly asks a language
 model when the event happened. It also supports
 longitudinal studies, of name drift and of how event coverage fades and returns. Metadata, provenance and annotations (CC BY-NC-SA 4.0) and
-code (MIT) are public at \url{https://huggingface.co/datasets/ShuvBan/tareekh} and
-\url{https://github.com/Shuvam-Banerji-Seal/tareekh}; story text remains its
-publishers'.
+code (MIT) are public on Hugging Face and GitHub; story text remains its publishers'.
 \end{abstract}
 
 \begin{CCSXML}
@@ -480,7 +478,8 @@ earlier-crawl dates are the weakest, \RefetchEarlierArchivedSameDayPct\% (CI
 \caption{\Res{} and two studies it enables: (a) stories per year; (b) what dated
 stories' dates rest on (hatched: no evidence named); (c) new name's share of stories
 naming either form, averaged over outlets (dot: renaming); (d) share of an event's later
-mentions in its own month (95\% Wilson intervals; $|$: chance), events with 100+.}
+mentions in its own month (95\% Wilson intervals; $|$: chance) for four events with 100+
+(three with ambiguous names or anniversaries left out).}
 \label{fig:overview}
 \end{figure*}
 
@@ -611,19 +610,15 @@ one window around an event misses both.
 \section{Availability and Maintenance}
 \label{sec:availability}
 
-The data is public without login at
-\url{https://huggingface.co/datasets/ShuvBan/tareekh}: one file, with a card giving its
-schema, statistics and queries. The code (collectors, repair passes, baselines and the scripts that
-recompute this paper's numbers and figures from the file and its stored results) is at
-\url{https://github.com/Shuvam-Banerji-Seal/tareekh}; its \texttt{ground\_truth/} (also on
-Hugging Face) holds topics, qrels, judgments, runs and labels. Metadata, provenance, task files
-and annotations are CC BY-NC-SA 4.0 and the code MIT; story text remains its
-publishers' copyright, shared for non-commercial research and text-and-data mining
-only. The first author maintains the release: versions are numbered (this is 1.0, with
-its SHA-256 on the card), corrections arrive as GitHub issues and enter the next
-version as provenance records, and earlier versions stay available except for text
-removed on request. We plan to extend the topics and judged pool, publish the human
-agreement, and add the Indian-language press.
+The data, one file with a card and the plain-text \texttt{ground\_truth/} (topics, qrels,
+judgments, runs, labels), is public without login at
+\url{https://huggingface.co/datasets/ShuvBan/tareekh}; the code, including the scripts
+that recompute every number and figure, is at
+\url{https://github.com/Shuvam-Banerji-Seal/tareekh}. Metadata, provenance and
+annotations are CC BY-NC-SA 4.0 and the code MIT; story text remains its publishers',
+shared for non-commercial research only. The first author maintains versioned releases
+(this is 1.0; corrections via GitHub issues); next come the human agreement, more
+topics and the Indian-language press.
 
 % ---------------------------------------------------------------------------
 \section{Ethical Considerations}
