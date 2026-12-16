@@ -90,6 +90,7 @@ def release_macros(p):
         "RelSigSame": "the same" if rg["significant_vs_bm25"]["same"] and rg["ties_upward"]["same_as_haiku"]
                       else "not the same",
         "RelDsTies": str(rg["ties_upward"]["ties"]),
+        "RelDsPairsAll": f"{dsr.get('pairs_all_rounds', 0):,}".replace(",", "{,}"),
         "RelTauRoundMin": f"{rg['tau_single_rounds']['min']:.2f}", "RelTauRoundMax": f"{rg['tau_single_rounds']['max']:.2f}",
         "RelLfoLlm": f"{lf['haiku']['nd_rm3_llm']['ndcg10']:.3f}", "RelLfoBm": f"{lf['haiku']['nd_bm25']['ndcg10']:.3f}",
         "RelLfoP": pfmt(lf["haiku"]["nd_rm3_llm"]["p_vs_bm25"]),

@@ -59,10 +59,10 @@ Claude Haiku 5.5 assessor graded each pair against the topic's narrative under
 [`docs/judging_guidelines.md`](docs/judging_guidelines.md), shown the story's outlet,
 title and opening but not its date. A second assessor regraded 540 pairs
 (90% exact agreement, Cohen's κ 0.84); a human sample of
-336 pairs is being graded, so the qrels are silver until its agreement is
-published. As a check on the assessor, 10 independent rounds of DeepSeek V4.1 Flash
+336 pairs has been drawn for human grading (none graded yet), so the qrels
+are silver until its agreement is published. As a check on the assessor, 10 independent rounds of DeepSeek V4.1 Flash
 graded the whole pool under the same conditions; they agree among themselves at Fleiss'
-κ 0.88, their majority agrees with the qrels at κ 0.84, the run order holds
+κ 0.88, their plurality vote agrees with the qrels at κ 0.84, the run order holds
 (Kendall's τ 0.95) and the same comparisons with BM25 are significant
 (`paper/scripts/w07_retrieval_rigor.py`). Score a run with
 `python pipeline/evaluate_retrieval.py ground_truth/retrieval/qrels.txt your.run`.

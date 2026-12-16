@@ -388,10 +388,11 @@ def main():
       "the topic's narrative under the released guidelines (`docs/judging_guidelines.md` on GitHub), shown the topic "
       "and the story's outlet, title and opening but not its date. A prompt that graded a mere mention 0, against "
       f"the narratives of {M['JudRegradedTopics']} topics, was corrected and those topics regraded; the qrels hold "
-      f"the corrected grades. A second assessor regraded a stratified sample of {M['JudAgreePairs']} pairs: "
-      f"{M['JudExactPct']}% exact agreement, Cohen's κ {M['JudKappa']}, which measures consistency between model "
-      "assessors, not validity. **Human validation:** annotators working alone are grading a stratified sample of "
-      f"{M['JudAuthorSample']} pairs; their agreement with the model will be added to this card and the next version. "
+      f"the corrected grades. A second Haiku assessor regraded a stratified sample of {M['JudAgreePairs']} pairs: "
+      f"{M['JudExactPct']}% exact agreement, unweighted Cohen's κ {M['JudKappa']}, which measures consistency between model "
+      "assessors, not validity. **Human validation:** a stratified sample of "
+      f"{M['JudAuthorSample']} pairs has been drawn for annotators working alone (none graded at this release); "
+      "their agreement with the model will be added to this card and the next version. "
       "Until then the qrels are silver.")
     w("- **Topics.** `topics.dates_removed.txt` is what systems read; `topics.dates_stated.txt` is what the grades "
       "follow; `topics.jsonl` adds each event's start and end dates, subject area and reference source.")
@@ -411,8 +412,8 @@ def main():
           "whole pool under the same conditions (guidelines, topic, story openings, date withheld), each with the "
           "stories reshuffled and answers sampled at temperature 0.7 (`paper/scripts/e22_assess_open.py`). The rounds "
           f"agree among themselves at Fleiss' κ {dsr.get('fleiss_kappa'):.2f} ({dsr.get('unanimous_pct'):.0f}% of pairs "
-          f"unanimous); their majority vote agrees with the qrels at Cohen's κ {ag['kappa']:.2f} ({ag['exact_pct']:.0f}% "
-          f"exact). Under the majority qrels the run order holds (Kendall's τ {rg['tau_haiku_deepseek']:.2f}) and "
+          f"unanimous); their plurality vote (ties to the lower grade) agrees with the qrels at Cohen's κ {ag['kappa']:.2f} ({ag['exact_pct']:.0f}% "
+          f"exact). Under the plurality qrels the run order holds (Kendall's τ {rg['tau_haiku_deepseek']:.2f}) and "
           f"{'the same' if rg['significant_vs_bm25']['same'] else 'not the same'} comparisons with BM25 are significant "
           "(`paper/scripts/w07_retrieval_rigor.py`, which recomputes every score from these files).")
         w(f"- **Pool bias.** With the prior family's own stories left out of the pool, the LLM-dated prior still scores "

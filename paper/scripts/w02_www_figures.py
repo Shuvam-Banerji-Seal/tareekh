@@ -224,9 +224,9 @@ def fig_overview(p):
         d.plot([lo, hi], [i, i], color="#257de0", linewidth=1.3, solid_capstyle="round")
         d.plot([pct], [i], marker="o", markersize=3.4, color="#257de0", markeredgecolor=SURFACE,
                markeredgewidth=0.5, zorder=3)
-        d.plot([null], [i], marker="|", markersize=5.5, color="#5c5b57", markeredgewidth=1.1, zorder=2)
+        d.plot([null], [i], marker="|", markersize=4.2, color="#5c5b57", markeredgewidth=1.1, zorder=2)
         name = {"26/11 attacks": "Mumbai attacks"}.get(e["label"], e["label"])
-        d.text(0.4, i + 0.36, f'{name} ({e["start"][:4]})', fontsize=6.5, color=INK, va="bottom")
+        d.text(0.4, i + 0.3, f'{name} ({e["start"][:4]})', fontsize=6.5, color=INK, va="bottom")
     d.set_yticks([])
     d.set_ylim(-0.5, len(evs) + 0.02)
     d.set_xlim(0, 20)

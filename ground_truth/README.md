@@ -6,8 +6,9 @@ viewer shows it) and, for retrieval, in TREC formats. Written by
 `pipeline/export_ground_truth.py`; `SHA256SUMS` checks every file. Story ids are the
 release's `article_id`: join them to the `corpus` view of `tareekh-v1.0.sqlite` for text.
 
-All relevance grades here are made by language models (silver). Human grading of a
-stratified sample of 336 pairs is under way; its agreement will be added in the next version.
+All relevance grades here are made by language models (silver). A stratified sample of 336
+pairs has been drawn for human grading (none graded at this release); its agreement will be
+added in the next version.
 
 ## Temporal ad hoc retrieval (56 topics)
 
@@ -24,7 +25,7 @@ stratified sample of 336 pairs is under way; its agreement will be added in the 
   `main` (6,044, the qrels), `repeat` (548, a second assessor on a stratified
   sample), `blind`, `blind_repeat` and `dated` (that sample twice without the date and once with
   it), `predate` (81 early stories regraded with the date shown).
-- `retrieval/judgments/deepseek-v4.1-flash/round01.jsonl` ... `round10.jsonl`: 10 independent rounds by DeepSeek V4.1 Flash (through TokenRouter), each grading every pooled pair under the same guidelines, topic text and story openings as the Haiku round, the date withheld, the stories reshuffled and the answers sampled (temperature 0.7) per round; `majority.jsonl` holds the plurality grade of the rounds with the vote counts (a tie goes to the median vote); `raw/` holds every request (the prompt as sent) and the model's raw reply, round by round (Hugging Face only). Made after the v1.0 database file (`paper/scripts/e22_assess_open.py`); not in its tables.
+- `retrieval/judgments/deepseek-v4.1-flash/round01.jsonl` ... `round10.jsonl`: 10 independent rounds by DeepSeek V4.1 Flash (through TokenRouter), each grading every pooled pair under the same guidelines, topic text and story openings as the Haiku round, the date withheld, the stories reshuffled and the answers sampled (temperature 0.7) per round; `majority.jsonl` holds the plurality grade of the rounds with the vote counts (a tie goes to the lower of the tied grades); `raw/` holds every request (the prompt as sent) and the model's raw reply, round by round (Hugging Face only). Made after the v1.0 database file (`paper/scripts/e22_assess_open.py`); not in its tables.
 - `retrieval/runs/*.run.gz`: the 13 runs the paper reports (TREC run format, 1,000 per
   topic). Score one with `python pipeline/evaluate_retrieval.py retrieval/qrels.txt RUN`.
 

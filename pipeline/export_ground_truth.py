@@ -250,7 +250,7 @@ def readme(c, files, extra):
                "rounds by DeepSeek V4.1 Flash (through TokenRouter), each grading every pooled pair under the same "
                "guidelines, topic text and story openings as the Haiku round, the date withheld, the stories "
                "reshuffled and the answers sampled (temperature 0.7) per round; `majority.jsonl` holds the plurality "
-               "grade of the rounds with the vote counts (a tie goes to the median vote); `raw/` holds every request "
+               "grade of the rounds with the vote counts (a tie goes to the lower of the tied grades); `raw/` holds every request "
                "(the prompt as sent) and the model's raw reply, round by round (Hugging Face only). Made after the v1.0 "
                "database file (`paper/scripts/e22_assess_open.py`); not in its tables.\n") if nds else ""
     return f"""# TAREEKH ground truth and annotations
@@ -261,8 +261,9 @@ viewer shows it) and, for retrieval, in TREC formats. Written by
 `pipeline/export_ground_truth.py`; `SHA256SUMS` checks every file. Story ids are the
 release's `article_id`: join them to the `corpus` view of `tareekh-v1.0.sqlite` for text.
 
-All relevance grades here are made by language models (silver). Human grading of a
-stratified sample of 336 pairs is under way; its agreement will be added in the next version.
+All relevance grades here are made by language models (silver). A stratified sample of 336
+pairs has been drawn for human grading (none graded at this release); its agreement will be
+added in the next version.
 
 ## Temporal ad hoc retrieval ({nt} topics)
 
