@@ -183,6 +183,25 @@ def main():
                  ("nd_rm3_prior", "JudNdRmThreePriorNdcg"), ("td_bm25", "JudTdBmTwoFiveNdcg"), ("td_rm3", "JudTdRmThreeNdcg"),
                  ("td_qwen", "JudTdQwenNdcg"), ("td_rm3_text", "JudTdRmThreeTextNdcg"), ("td_rm3_prior", "JudTdRmThreePriorNdcg")):
         R[m] = (ndcg10(runs[r], qrels), 3, f"run {r}")
+    # the paper's table prints the same scores under its own names (w07 computes them from the
+    # ground_truth files); check those too, and the DeepSeek-majority column from its file
+    ids = {"nd_bm25": "NdBm", "td_bm25": "TdBm", "nd_rm3": "NdRm", "td_rm3": "TdRm", "nd_dense": "NdDense",
+           "dense_minilm": "TdDense", "nd_qwen": "NdQwen", "td_qwen": "TdQwen", "nd_rm3_tfb": "NdTfb",
+           "nd_rm3_llm": "NdLlm", "td_rm3_text": "TdText", "nd_rm3_prior": "NdOracle", "td_rm3_prior": "TdOracle"}
+    for r, k in ids.items():
+        R[f"RelH{k}"] = (ndcg10(runs[r], qrels), 3, f"run {r}")
+    mpath = os.path.join(ROOT, "data/release/www/ground_truth/retrieval/judgments/deepseek-v4.1-flash/majority.jsonl")
+    if os.path.exists(mpath):
+        maj = collections.defaultdict(dict)
+        for line in open(mpath):
+            x = json.loads(line)
+            maj[x["topic_id"]][x["article_id"]] = x["grade"]
+        for r, k in ids.items():
+            R[f"RelD{k}"] = (ndcg10(runs[r], maj), 3, f"run {r}, DeepSeek majority")
+        pairs = [(qrels[t][d], maj[t][d]) for t in qrels for d in qrels[t] if d in maj.get(t, {})]
+        po2, k2 = kappa([a for a, _ in pairs], [b for _, b in pairs])
+        R["RelDsKappa"] = (k2, 2, "qrels vs DeepSeek majority, unweighted")
+        R["RelDsExact"] = (100 * po2, 0, "")
     # self-consistency: main grades against the blind re-grade
     main = {(t, d): g for t, d, g in c.execute("SELECT topic_id, article_id, grade FROM retrieval_judgments WHERE round='main'")}
     rep = [(main.get((t, d)), g) for t, d, g in c.execute(

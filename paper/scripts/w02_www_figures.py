@@ -152,7 +152,8 @@ def fig_overview(p):
     fd = json.load(open(FIGDATA))["drift"]
     st = json.load(open(EVENTS))["story"]
     years = [int(y) for y in p["by_year"]]
-    fig, axes = plt.subplots(1, 4, figsize=(7.0, 1.2),
+    plt.rcParams.update({"xtick.labelsize": 6.5, "ytick.labelsize": 6.5})
+    fig, axes = plt.subplots(1, 4, figsize=(7.0, 1.04),
                              gridspec_kw={"width_ratios": [1.0, 1.15, 1.25, 1.1], "wspace": 0.36})
     a, b, c, d = axes
     for ax in axes:
@@ -177,28 +178,36 @@ def fig_overview(p):
     stacked(b, years, ev_sh, EVIDENCE)
     b.set_xticks([1997, 2010, 2026])
     title(b, "(b) What dates rest on", y=1.04)
-    b.legend(loc="upper left", bbox_to_anchor=(0.0, -0.16), ncol=3, frameon=False, handlelength=0.8,
-             handleheight=0.8, columnspacing=0.6, borderaxespad=0, handletextpad=0.3, fontsize=5.6)
+    h, l = b.get_legend_handles_labels()
+    # matplotlib fills legend columns first: this order reads strongest-first along each row
+    idx = [l.index(x) for x in l]
+    order = [0, 3, 1, 4, 2] if len(h) == 5 else idx
+    b.legend([h[i] for i in order], [l[i] for i in order], loc="upper left", bbox_to_anchor=(0.0, -0.16),
+             ncol=3, frameon=False, handlelength=0.8, handleheight=0.8, columnspacing=0.6, borderaxespad=0,
+             handletextpad=0.3, fontsize=6.3)
 
     ends = []
     drift = json.load(open(os.path.join(HERE, "..", "data", "www_drift.json")))["pairs"]   # w06: per-outlet means
-    for (old, new, change), col in zip(RENAMES, PLACE_COLOURS):
+    dashes = ["-", (0, (4, 1.5)), (0, (1, 1.2)), (0, (4, 1.2, 1, 1.2)), (0, (7, 1.5))]   # identity not by colour alone
+    for (old, new, change), col, ls in zip(RENAMES, PLACE_COLOURS, dashes):
         series = drift[f"{old}>{new}"]["yearly"]
         xs = [int(y) for y in sorted(series, key=int)]
         ys = [series[str(y)]["share"] for y in xs]
-        c.plot(xs, ys, color=col, linewidth=1.3, solid_capstyle="round")
+        c.plot(xs, ys, color=col, linewidth=1.3, linestyle=ls, solid_capstyle="round", dash_capstyle="round")
         cy = next((yy for xx, yy in zip(xs, ys) if xx >= change), None)
         if cy is not None:
             c.plot([change], [cy], marker="o", markersize=4.2, color=col, markeredgecolor=SURFACE,
                    markeredgewidth=0.5, zorder=3)
-        ends.append((ys[-1], xs[-1], new.capitalize()))
+        ends.append((ys[-1], xs[-1], new.capitalize(), col))
     # direct labels at the line ends, spread so that none overlap (min 9 points apart)
     placed = []
-    for yv, xv, name in sorted(ends, reverse=True):
-        yl = min([yv] + [q - 9 for q in placed]) if placed else yv
+    for yv, xv, name, col in sorted(ends, reverse=True):
+        yl = min([yv] + [q - 11 for q in placed]) if placed else yv
         placed.append(yl)
-        c.annotate(name, (xv, yv), xytext=(xv + 0.8, yl), textcoords="data", va="center",
-                   fontsize=5.6, color=INK)
+        moved = abs(yl - yv) > 2
+        c.annotate(name, (xv, yv), xytext=(xv + 1.2, yl), textcoords="data", va="center",
+                   fontsize=6.5, color=INK,
+                   arrowprops=dict(arrowstyle="-", color=col, lw=0.6, shrinkA=0, shrinkB=1) if moved else None)
     c.set_xlim(1997, 2033)
     c.set_xticks([2000, 2010, 2020])
     c.set_ylim(0, 100)
@@ -215,18 +224,18 @@ def fig_overview(p):
         d.plot([lo, hi], [i, i], color="#257de0", linewidth=1.3, solid_capstyle="round")
         d.plot([pct], [i], marker="o", markersize=3.4, color="#257de0", markeredgecolor=SURFACE,
                markeredgewidth=0.5, zorder=3)
-        d.plot([null], [i], marker="|", markersize=7, color="#5c5b57", markeredgewidth=1.1, zorder=2)
+        d.plot([null], [i], marker="|", markersize=5.5, color="#5c5b57", markeredgewidth=1.1, zorder=2)
         name = {"26/11 attacks": "Mumbai attacks"}.get(e["label"], e["label"])
-        d.text(0.4, i + 0.3, f'{name} ({e["start"][:4]})', fontsize=5.8, color=INK, va="bottom")
+        d.text(0.4, i + 0.36, f'{name} ({e["start"][:4]})', fontsize=6.5, color=INK, va="bottom")
     d.set_yticks([])
-    d.set_ylim(-0.5, len(evs) - 0.1)
+    d.set_ylim(-0.5, len(evs) + 0.02)
     d.set_xlim(0, 20)
     d.xaxis.set_major_locator(FixedLocator([0, 10, 20]))
     d.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
     d.grid(axis="x", color=GRID, linewidth=0.5)
     d.tick_params(axis="y", length=0)
     title(d, "(d) Anniversary returns")
-    d.set_xlabel("in its own month ($|$ = chance)", fontsize=5.8, labelpad=2)
+    d.set_xlabel("in its own month ($|$ = base rate)", fontsize=6.5, labelpad=2)
 
     out = os.path.join(OUT, "fig_overview.pdf")
     fig.savefig(out, bbox_inches="tight", pad_inches=0.02)

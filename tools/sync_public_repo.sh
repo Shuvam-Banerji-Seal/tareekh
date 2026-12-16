@@ -31,6 +31,10 @@ copy tools/sync_public_repo.sh
 
 # the benchmarks' ground truth, as on Hugging Face
 rm -rf "$DEST/ground_truth"; cp -rp data/release/www/ground_truth "$DEST/ground_truth"
+# judged_pairs.jsonl carries story openings (publishers' text): Hugging Face only
+rm -f "$DEST/ground_truth/retrieval/judged_pairs.jsonl"
+rm -rf "$DEST"/ground_truth/retrieval/judgments/*/raw
+grep -v -e ' retrieval/judged_pairs.jsonl$' -e '/raw/round[0-9]*.jsonl.gz$' data/release/www/ground_truth/SHA256SUMS > "$DEST/ground_truth/SHA256SUMS"
 
 # the analysis behind every number and figure of the papers
 copy paper/Makefile

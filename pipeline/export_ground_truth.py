@@ -1,35 +1,55 @@
-"""Export the benchmarks' ground truth from the release file as plain files.
+"""Export the benchmarks' ground truth and every annotation round as plain files.
 
-Everything here is already inside tareekh-v1.0.sqlite; this writes the parts an
-evaluator needs in the formats IR and NLP tools expect, so that the qrels and
-labels can be read, diffed and cited without opening the database:
+Everything from the v1.0 release is read from tareekh-v1.0.sqlite; annotation
+rounds made after it (the DeepSeek rounds of paper/scripts/e22_assess_open.py)
+are read from data/ecir/tasks/retrieval/judgments/. Tables are JSON Lines, one
+object per line, so that the Hugging Face dataset viewer can show each one (the
+card declares them as configs); the standard TREC files sit beside them for IR
+tools. Story ids are the release's article_id.
 
-  ground_truth/retrieval/qrels.txt               TREC qrels: topic 0 article_id grade (0-2)
-  ground_truth/retrieval/topics.dates_removed.txt  TREC topics, dates removed (what systems read)
-  ground_truth/retrieval/topics.dates_stated.txt   TREC topics, dates stated (what the grades follow)
-  ground_truth/retrieval/topics.jsonl            every topic field (event dates, category, source)
-  ground_truth/retrieval/judgments.jsonl         every assessor judgment, all rounds, with rationale
-  ground_truth/dating/<split>.tsv                article_id, year (the gold label), outlet
-  ground_truth/wire/<split>.tsv                  article_id, label (staff or agency), outlet, year
-  ground_truth/retrieval/runs/<run>.run.gz       the paper's 13 runs, TREC run format, 1,000 per topic
-  ground_truth/README.md                         what each file is, with counts
-  ground_truth/SHA256SUMS
+  ground_truth/
+    retrieval/
+      topics.jsonl                       every topic field (event dates, area, source)
+      topics.dates_removed.txt           TREC topics as systems read them
+      topics.dates_stated.txt            TREC topics as the grades follow
+      qrels.jsonl, qrels.txt             the 6,044 graded pairs (JSON Lines, TREC)
+      judged_pairs.jsonl                 each pair with its topic, story title, outlet,
+                                         date, window flag and every assessor's grade;
+                                         Hugging Face only (it carries story openings)
+      judgments/claude-haiku-5-5/<round>.jsonl         main, repeat, blind, ...
+      judgments/deepseek-v4.1-flash/round<NN>.jsonl    ten independent rounds
+      judgments/deepseek-v4.1-flash/majority.jsonl     their plurality vote
+      judgments/deepseek-v4.1-flash/raw/round<NN>.jsonl.gz  every request (prompt) and raw
+                                         reply of those rounds; Hugging Face only
+      runs/<run>.run.gz                  the paper's 13 runs (TREC run format)
+    dating/<split>.jsonl                 article_id, year (gold), outlet
+    wire/<split>.jsonl                   article_id, label, outlet, year
+    README.md, SHA256SUMS
+
+Each JSON Lines table is also written as Parquet under data/<config>/<split>.parquet
+(beside the main tables of export_parquet.py), because the Hugging Face viewer reads
+one file format per repository; the card's configs point there.
 
   python pipeline/export_ground_truth.py [RELEASE_SQLITE] [OUT_DIR]
 """
 
 import collections
+import datetime
+import glob
 import gzip
 import hashlib
 import io
 import json
 import os
+import shutil
 import sqlite3
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data/release/www/tareekh-v1.0.sqlite")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "data/release/www/ground_truth")
+EXTRA = os.path.join(ROOT, "data/ecir/tasks/retrieval/judgments")
+OPEN_WORDS = 80          # opening shown in judged_pairs.jsonl, as the assessors saw an opening
 
 
 def write(rel, text):
@@ -40,93 +60,119 @@ def write(rel, text):
     return rel
 
 
-def readme(c, runs):
-    one = lambda q, *a: c.execute(q, a).fetchone()[0]
-    grades = dict(c.execute("SELECT grade, COUNT(*) FROM retrieval_qrels GROUP BY grade"))
-    rounds = dict(c.execute("SELECT round, COUNT(*) FROM retrieval_judgments GROUP BY round"))
-    dat = dict(c.execute("SELECT split, COUNT(*) FROM dating_examples GROUP BY split"))
-    wire = collections.Counter()
-    for sp, n in c.execute("SELECT split, COUNT(*) FROM wire_examples GROUP BY split"):
-        wire[sp] = n
-    labels = [l for (l,) in c.execute("SELECT DISTINCT label FROM wire_examples ORDER BY label")]
-    ntop = one("SELECT COUNT(*) FROM retrieval_topics")
-    f = lambda n: f"{n:,}"
-    return f"""# TAREEKH ground truth
+def jsonl(rel, rows):
+    return write(rel, "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
 
-Plain-text copies of the benchmarks' gold labels and relevance judgments, written by
-`pipeline/export_ground_truth.py` from `tareekh-v1.0.sqlite` (the same rows are in its
-`retrieval_*`, `dating_examples` and `wire_examples` tables). Story ids are the
-release's `article_id`; join them to `corpus` for text. `SHA256SUMS` checks every file.
 
-## Temporal ad hoc retrieval
-
-- `retrieval/qrels.txt`: TREC qrels, `topic 0 article_id grade`, {f(sum(grades.values()))} judged
-  pairs over {ntop} topics; grade 2 relevant ({f(grades.get(2, 0))}), 1 partly relevant
-  ({f(grades.get(1, 0))}), 0 not relevant ({f(grades.get(0, 0))}).
-- `retrieval/topics.dates_removed.txt`: the topics as systems read them (the date
-  expressions removed); `retrieval/topics.dates_stated.txt`: as written, the form the
-  grades follow. `retrieval/topics.jsonl`: every field, including each event's start and
-  end dates, subject area and the reference source its dates were checked against.
-- `retrieval/judgments.jsonl`: every assessor judgment with its rationale: `main` (the
-  {f(rounds.get('main', 0))} grades behind the qrels), `repeat` ({f(rounds.get('repeat', 0))} pairs regraded by a second
-  assessor; agreement and Cohen's kappa in the dataset card), `blind`, `blind_repeat`
-  and `dated` (the same sample graded twice without each story's date and once with
-  it), and `predate` ({f(rounds.get('predate', 0))} early stories regraded with the date shown).
-- `retrieval/runs/*.run.gz`: the {len(runs)} runs the paper reports, 1,000 stories per topic
-  (`nd_` = dates removed, `td_` and `dense_minilm` = dates stated; `_prior` runs read
-  the event's dates and are oracles).
-
-How the pairs were judged: the top 30 stories of each run were pooled, and each pair was
-graded 0-2 against the topic's narrative by a Claude Haiku 5.5 assessor shown the topic
-and the story's outlet, title and opening, not its date. These are model grades
-(silver); a human sample is being graded. Score a run as the paper does with
-`python pipeline/evaluate_retrieval.py retrieval/qrels.txt your.run` (nDCG@10 with
-grades as gains; it also reports how much of the top ten is judged, which new systems
-should report since the pool comes from these runs).
-
-## Document dating
-
-`dating/<split>.tsv`: `article_id`, `year` (gold), `outlet`. Train {f(dat.get('train', 0))}, dev
-{f(dat.get('dev', 0))}, test {f(dat.get('test', 0))}; `within_<outlet>` files are single-outlet test sets.
-The gold year comes only from a URL date or a sitemap filing, never from the text.
-
-## Wire attribution
-
-`wire/<split>.tsv`: `article_id`, `label` ({", ".join(labels)}), `outlet`, `year`. Train
-{f(wire['train'])}, dev {f(wire['dev'])}, test {f(wire['test'])}. Labels come from typed bylines; the masked text
-the models read is `wire_examples.masked_text` in the database.
-"""
+def in_window(date, ev, end):
+    try:
+        d = datetime.date.fromisoformat((date or "")[:10])
+    except ValueError:
+        return None
+    a = datetime.date.fromisoformat(ev) - datetime.timedelta(days=3)
+    b = datetime.date.fromisoformat(end or ev) + datetime.timedelta(days=30)
+    return a <= d <= b            # as in paper/scripts/e18_assess.py
 
 
 def main():
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    for cfg in ("retrieval_topics", "retrieval_qrels", "retrieval_judged_pairs", "judgments_claude_haiku",
+                "judgments_deepseek", "judgments_deepseek_majority", "dating", "dating_within_outlet", "wire"):
+        shutil.rmtree(os.path.join(os.path.dirname(OUT), "data", cfg), ignore_errors=True)
     c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     files = []
-    files.append(write("retrieval/qrels.txt", "".join(
-        f"{t} 0 {d} {g}\n" for t, d, g in c.execute(
-            "SELECT topic_id, article_id, grade FROM retrieval_qrels ORDER BY topic_id, article_id"))))
+
+    # topics
+    cols = [r[1] for r in c.execute("PRAGMA table_info(retrieval_topics)")]
+    topics = [dict(zip(cols, r)) for r in c.execute("SELECT * FROM retrieval_topics ORDER BY topic_id")]
+    files.append(jsonl("retrieval/topics.jsonl", topics))
     art = dict(c.execute("SELECT path, content FROM artefacts WHERE path LIKE 'tasks/retrieval/topics.%'"))
     for form in ("dates_removed", "dates_stated"):
         files.append(write(f"retrieval/topics.{form}.txt", art[f"tasks/retrieval/topics.{form}.txt"]))
-    cols = [r[1] for r in c.execute("PRAGMA table_info(retrieval_topics)")]
-    files.append(write("retrieval/topics.jsonl", "".join(
-        json.dumps(dict(zip(cols, r)), ensure_ascii=False) + "\n"
-        for r in c.execute("SELECT * FROM retrieval_topics ORDER BY topic_id"))))
-    jcols = [r[1] for r in c.execute("PRAGMA table_info(retrieval_judgments)")]
-    files.append(write("retrieval/judgments.jsonl", "".join(
-        json.dumps(dict(zip(jcols, r)), ensure_ascii=False) + "\n"
-        for r in c.execute("SELECT * FROM retrieval_judgments ORDER BY round, topic_id, article_id"))))
-    for (split,) in c.execute("SELECT DISTINCT split FROM dating_examples ORDER BY split").fetchall():
-        rows = c.execute("SELECT article_id, year, outlet FROM dating_examples WHERE split=? ORDER BY rowid",
-                         (split,)).fetchall()
-        files.append(write(f"dating/{split}.tsv", "article_id\tyear\toutlet\n" +
-                           "".join(f"{a}\t{y}\t{o}\n" for a, y, o in rows)))
-    for split in ("train", "dev", "test"):
-        rows = c.execute("SELECT article_id, label, outlet, year FROM wire_examples WHERE split=? ORDER BY rowid",
-                         (split,)).fetchall()
-        files.append(write(f"wire/{split}.tsv", "article_id\tlabel\toutlet\tyear\n" +
-                           "".join(f"{a}\t{l}\t{o}\t{y}\n" for a, l, o, y in rows)))
-    runs = [r for (r,) in c.execute("SELECT DISTINCT run FROM retrieval_runs WHERE in_paper = 1 ORDER BY run")]
-    for run in runs:
+
+    # qrels
+    qrels = c.execute("SELECT topic_id, article_id, grade FROM retrieval_qrels ORDER BY topic_id, article_id").fetchall()
+    files.append(jsonl("retrieval/qrels.jsonl", ({"topic_id": t, "article_id": d, "grade": g} for t, d, g in qrels)))
+    files.append(write("retrieval/qrels.txt", "".join(f"{t} 0 {d} {g}\n" for t, d, g in qrels)))
+
+    # every Claude Haiku round in the release
+    haiku = {}
+    for (rnd,) in c.execute("SELECT DISTINCT round FROM retrieval_judgments ORDER BY round").fetchall():
+        rows = [{"topic_id": t, "article_id": d, "model": m, "grade": g, "unsure": bool(u), "rationale": r,
+                 "date_shown": bool(ds), "batch": b, "judged_at": at}
+                for t, d, m, g, u, r, ds, b, at in c.execute(
+                    """SELECT topic_id, article_id, model, grade, unsure, rationale, date_shown, batch, judged_at
+                       FROM retrieval_judgments WHERE round = ? ORDER BY topic_id, article_id""", (rnd,))]
+        files.append(jsonl(f"retrieval/judgments/claude-haiku-5-5/{rnd}.jsonl", rows))
+        haiku[rnd] = {(r["topic_id"], r["article_id"]): r for r in rows}
+
+    # rounds after v1.0: open models through TokenRouter (paper/scripts/e22_assess_open.py)
+    extra = collections.defaultdict(dict)
+    for path in sorted(glob.glob(os.path.join(EXTRA, "*.round*.jsonl")) + glob.glob(os.path.join(EXTRA, "*.majority.jsonl"))):
+        name, part = os.path.basename(path)[:-len(".jsonl")].rsplit(".", 1)
+        rows = []
+        for line in open(path):
+            r = json.loads(line)
+            if part == "majority":
+                rows.append({"topic_id": r["topic"], "article_id": r["article_id"], "model": r["model"],
+                             "grade": r["grade"], "rounds": r["rounds"], "votes_0": r["votes"].get("0", 0),
+                             "votes_1": r["votes"].get("1", 0), "votes_2": r["votes"].get("2", 0),
+                             "tie": r["tie"]})
+            else:
+                rows.append({"topic_id": r["topic"], "article_id": r["article_id"], "model": r["model"],
+                             "round": r["round"], "grade": r["grade"], "unsure": r["unsure"], "rationale": r["raw"],
+                             "date_shown": r["date_shown"], "batch": r["batch"], "judged_at": r["at"]})
+        files.append(jsonl(f"retrieval/judgments/{name}/{part}.jsonl", rows))
+        extra[name][part] = {(r["topic_id"], r["article_id"]): r for r in rows}
+
+    # every request and raw reply of those rounds (prompts hold story openings: Hugging Face only)
+    raw_base = os.path.join(ROOT, "data/ecir/tasks/retrieval/assess_open")
+    for model_dir in sorted(glob.glob(os.path.join(raw_base, "*"))):
+        name = os.path.basename(model_dir)
+        for rd in sorted(glob.glob(os.path.join(model_dir, "round*"))):
+            recs = []
+            for f in sorted(os.listdir(rd)):
+                if f.endswith(".json") and not f.startswith("_"):
+                    r = json.load(open(os.path.join(rd, f)))
+                    r.pop("key_slot", None)
+                    recs.append(r)
+            settings = os.path.join(rd, "_settings.json")
+            buf = io.BytesIO()
+            with gzip.GzipFile(fileobj=buf, mode="wb", mtime=0) as gz:
+                if os.path.exists(settings):
+                    gz.write((json.dumps({"settings": json.load(open(settings))}, ensure_ascii=False) + "\n").encode())
+                for r in sorted(recs, key=lambda r: (r["topic"], r["batch"])):
+                    gz.write((json.dumps(r, ensure_ascii=False) + "\n").encode())
+            rel = f"retrieval/judgments/{name}/raw/{os.path.basename(rd)}.jsonl.gz"
+            os.makedirs(os.path.dirname(os.path.join(OUT, rel)), exist_ok=True)
+            open(os.path.join(OUT, rel), "wb").write(buf.getvalue())
+            files.append(rel)
+
+    # judged pairs: one row per pooled pair, everything needed to read a grade
+    top = {t["topic_id"]: t for t in topics}
+    rows = []
+    for t, d, g in qrels:
+        s = c.execute("""SELECT o.name, s.published_date, s.title, s.body_text FROM stories s
+                         LEFT JOIN outlets o USING(outlet_id) WHERE s.article_id = ?""", (d,)).fetchone()
+        tp = top[t]
+        h = haiku.get("main", {}).get((t, d), {})
+        row = {"topic_id": t, "topic_title": tp["title"], "event_date": tp["event_date"],
+               "article_id": d, "outlet": s[0], "published_date": s[1], "title": s[2],
+               "opening": " ".join((s[3] or "").split()[:OPEN_WORDS]),
+               "in_event_window": in_window(s[1], tp["event_date"], tp["end_date"]),
+               "grade": g, "haiku_rationale": h.get("rationale"),
+               "haiku_repeat_grade": haiku.get("repeat", {}).get((t, d), {}).get("grade")}
+        for name, parts in sorted(extra.items()):
+            m = parts.get("majority", {}).get((t, d))
+            key = name.replace("-", "_").replace(".", "_")
+            row[f"{key}_majority"] = m["grade"] if m else None
+            row[f"{key}_votes"] = [m["votes_0"], m["votes_1"], m["votes_2"]] if m else None
+        rows.append(row)
+    files.append(jsonl("retrieval/judged_pairs.jsonl", rows))
+
+    # the paper's runs
+    for (run,) in c.execute("SELECT DISTINCT run FROM retrieval_runs WHERE in_paper = 1 ORDER BY run").fetchall():
         buf = io.BytesIO()
         with gzip.GzipFile(fileobj=buf, mode="wb", mtime=0) as gz:
             for t, d, rank, score in c.execute(
@@ -137,13 +183,120 @@ def main():
         os.makedirs(os.path.join(OUT, "retrieval/runs"), exist_ok=True)
         open(os.path.join(OUT, rel), "wb").write(buf.getvalue())
         files.append(rel)
-    files.append(write("README.md", readme(c, runs)))
-    sums = []
-    for rel in sorted(files):
-        h = hashlib.sha256(open(os.path.join(OUT, rel), "rb").read()).hexdigest()
-        sums.append(f"{h}  {rel}\n")
-    write("SHA256SUMS", "".join(sums))
+
+    # dating and wire labels
+    for (split,) in c.execute("SELECT DISTINCT split FROM dating_examples ORDER BY split").fetchall():
+        files.append(jsonl(f"dating/{split}.jsonl", ({"article_id": a, "year": y, "outlet": o} for a, y, o in c.execute(
+            "SELECT article_id, year, outlet FROM dating_examples WHERE split=? ORDER BY rowid", (split,)))))
+    for split in ("train", "dev", "test"):
+        files.append(jsonl(f"wire/{split}.jsonl", ({"article_id": a, "label": l, "outlet": o, "year": y}
+                                                   for a, l, o, y in c.execute(
+            "SELECT article_id, label, outlet, year FROM wire_examples WHERE split=? ORDER BY rowid", (split,)))))
+
+    files.append(write("README.md", readme(c, files, extra)))
+    viewer_parquet(files)
+    sums = "".join(f"{hashlib.sha256(open(os.path.join(OUT, r), 'rb').read()).hexdigest()}  {r}\n"
+                   for r in sorted(files))
+    write("SHA256SUMS", sums)
     print(f"wrote {len(files)} files under {OUT}")
+
+
+VIEWER = os.path.join(os.path.dirname(OUT), "data")
+
+
+def viewer_parquet(files):
+    """data/<config>/<split>.parquet for every JSON Lines table, same rows."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    groups = {"retrieval/topics.jsonl": ("retrieval_topics", "test"),
+              "retrieval/qrels.jsonl": ("retrieval_qrels", "test"),
+              "retrieval/judged_pairs.jsonl": ("retrieval_judged_pairs", "test")}
+    for rel in files:
+        if not rel.endswith(".jsonl"):
+            continue
+        if rel in groups:
+            cfg, split = groups[rel]
+        elif rel.startswith("retrieval/judgments/claude-haiku-5-5/"):
+            cfg, split = "judgments_claude_haiku", os.path.basename(rel)[:-6]
+        elif rel.startswith("retrieval/judgments/deepseek-v4.1-flash/"):
+            part = os.path.basename(rel)[:-6]
+            cfg, split = ("judgments_deepseek_majority", "test") if part == "majority" else ("judgments_deepseek", part)
+        elif rel.startswith("dating/within_"):
+            cfg, split = "dating_within_outlet", os.path.basename(rel)[:-6]
+        elif rel.startswith("dating/"):
+            cfg, split = "dating", os.path.basename(rel)[:-6]
+        elif rel.startswith("wire/"):
+            cfg, split = "wire", os.path.basename(rel)[:-6]
+        else:
+            continue
+        rows = [json.loads(x) for x in open(os.path.join(OUT, rel))]
+        d = os.path.join(VIEWER, cfg)
+        os.makedirs(d, exist_ok=True)
+        pq.write_table(pa.Table.from_pylist(rows), os.path.join(d, f"{split}.parquet"), compression="zstd")
+
+
+def readme(c, files, extra):
+    f = lambda n: f"{n:,}"
+    grades = dict(c.execute("SELECT grade, COUNT(*) FROM retrieval_qrels GROUP BY grade"))
+    rounds = dict(c.execute("SELECT round, COUNT(*) FROM retrieval_judgments GROUP BY round"))
+    nt = c.execute("SELECT COUNT(*) FROM retrieval_topics").fetchone()[0]
+    dat = dict(c.execute("SELECT split, COUNT(*) FROM dating_examples GROUP BY split"))
+    wire = dict(c.execute("SELECT split, COUNT(*) FROM wire_examples GROUP BY split"))
+    labels = [l for (l,) in c.execute("SELECT DISTINCT label FROM wire_examples ORDER BY label")]
+    nruns = sum(1 for r in files if r.startswith("retrieval/runs/"))
+    ds = extra.get("deepseek-v4.1-flash", {})
+    nds = sum(1 for k in ds if k.startswith("round"))
+    ds_text = (f"- `retrieval/judgments/deepseek-v4.1-flash/round01.jsonl` ... `round{nds:02d}.jsonl`: {nds} independent "
+               "rounds by DeepSeek V4.1 Flash (through TokenRouter), each grading every pooled pair under the same "
+               "guidelines, topic text and story openings as the Haiku round, the date withheld, the stories "
+               "reshuffled and the answers sampled (temperature 0.7) per round; `majority.jsonl` holds the plurality "
+               "grade of the rounds with the vote counts (a tie goes to the median vote); `raw/` holds every request "
+               "(the prompt as sent) and the model's raw reply, round by round (Hugging Face only). Made after the v1.0 "
+               "database file (`paper/scripts/e22_assess_open.py`); not in its tables.\n") if nds else ""
+    return f"""# TAREEKH ground truth and annotations
+
+Every gold label and every assessor judgment of the TAREEKH benchmarks, as JSON Lines
+(one object per line; the dataset card declares each table so that the Hugging Face
+viewer shows it) and, for retrieval, in TREC formats. Written by
+`pipeline/export_ground_truth.py`; `SHA256SUMS` checks every file. Story ids are the
+release's `article_id`: join them to the `corpus` view of `tareekh-v1.0.sqlite` for text.
+
+All relevance grades here are made by language models (silver). Human grading of a
+stratified sample of 336 pairs is under way; its agreement will be added in the next version.
+
+## Temporal ad hoc retrieval ({nt} topics)
+
+- `retrieval/topics.jsonl`: every topic field: title, description in both forms (dates
+  removed, dates stated), narrative, event start and end dates, subject area, the reference
+  source the dates were checked against. TREC forms: `topics.dates_removed.txt` (what
+  systems read) and `topics.dates_stated.txt` (what the grades follow).
+- `retrieval/qrels.jsonl` and `qrels.txt`: the {f(sum(grades.values()))} graded pairs behind the paper's results:
+  {f(grades.get(2, 0))} relevant (2), {f(grades.get(1, 0))} partly relevant (1), {f(grades.get(0, 0))} not relevant (0).
+- `retrieval/judged_pairs.jsonl` (Hugging Face only): each pair with its topic, the story's
+  outlet, date, title and first {OPEN_WORDS} words, whether it ran inside the event's window, the
+  qrels grade and the Haiku rationale, and every other assessor's grade.
+- `retrieval/judgments/claude-haiku-5-5/`: every Claude Haiku 5.5 round, one file each:
+  `main` ({f(rounds.get('main', 0))}, the qrels), `repeat` ({f(rounds.get('repeat', 0))}, a second assessor on a stratified
+  sample), `blind`, `blind_repeat` and `dated` (that sample twice without the date and once with
+  it), `predate` ({f(rounds.get('predate', 0))} early stories regraded with the date shown).
+{ds_text}- `retrieval/runs/*.run.gz`: the {nruns} runs the paper reports (TREC run format, 1,000 per
+  topic). Score one with `python pipeline/evaluate_retrieval.py retrieval/qrels.txt RUN`.
+
+How the pairs were judged: the top 30 stories of each run were pooled; an assessor saw the
+judging guidelines (`docs/judging_guidelines.md` on GitHub), the topic, and each story's
+outlet, title and opening, not its publication date, and graded it 0-2 against the narrative.
+
+## Document dating
+
+`dating/<split>.jsonl`: `article_id`, gold `year`, `outlet`. Train {f(dat.get('train', 0))}, dev {f(dat.get('dev', 0))},
+test {f(dat.get('test', 0))}; `within_<outlet>` are single-outlet test sets. Gold years come only from a
+URL date or a sitemap filing, never from the text.
+
+## Wire attribution
+
+`wire/<split>.jsonl`: `article_id`, `label` ({", ".join(labels)}), `outlet`, `year`. Train
+{f(wire.get('train', 0))}, dev {f(wire.get('dev', 0))}, test {f(wire.get('test', 0))}. Labels come from typed bylines.
+"""
 
 
 if __name__ == "__main__":

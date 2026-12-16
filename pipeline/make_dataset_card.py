@@ -42,6 +42,37 @@ def pct(a, b):
     return f"{100 * a / b:.1f}%"
 
 
+def viewer_configs():
+    """configs: block declaring every Parquet and JSON Lines table for the dataset viewer,
+    from the files export_parquet.py and export_ground_truth.py wrote."""
+    import glob as _g
+    rel = os.path.join(ROOT, "data/release/www")
+    out = ["configs:"]
+
+    def cfg(name, splits, default=False):
+        splits = [(sp, pth) for sp, pth in splits if _g.glob(os.path.join(rel, pth))]
+        if not splits:
+            return
+        out.append(f"- config_name: {name}")
+        if default:
+            out.append("  default: true")
+        out.append("  data_files:")
+        for sp, pth in splits:
+            out.append(f"  - split: {sp}\n    path: {pth}")
+
+    cfg("corpus", [("train", "data/corpus/*.parquet")], default=True)
+    cfg("other_rows", [("train", "data/other_rows/*.parquet")])
+    cfg("outlets", [("train", "data/outlets/*.parquet")])
+    cfg("provenance", [("train", "data/provenance/*.parquet")])
+    for name in ("retrieval_topics", "retrieval_qrels", "retrieval_judged_pairs", "judgments_claude_haiku",
+                 "judgments_deepseek", "judgments_deepseek_majority", "dating", "dating_within_outlet", "wire"):
+        sp = sorted(os.path.basename(f)[:-8] for f in _g.glob(os.path.join(rel, "data", name, "*.parquet")))
+        order = {"train": 0, "dev": 1, "test": 2, "main": 0}
+        sp.sort(key=lambda x: (order.get(x, 5), x))
+        cfg(name, [(x, f"data/{name}/{x}.parquet") for x in sp])
+    return "\n".join(out)
+
+
 def main():
     global RB
     p = json.load(open(PROFILE))
@@ -73,6 +104,7 @@ def main():
     w("annotations_creators:\n- machine-generated\n- found")
     w("tags:\n- news\n- india\n- temporal-information-retrieval\n- document-dating\n- web-archive"
       "\n- provenance\n- test-collection\n- sqlite")
+    w(viewer_configs())
     w("---")
     w("")
     w("# TAREEKH: three decades of Indian news with audited, evidence-graded dates")
@@ -160,18 +192,38 @@ def main():
     w("")
     w("```")
     w(f"{HF}")
-    w("├── README.md                      this card")
-    w(f"├── {p['zst_file']}     the whole release, one zstd-compressed SQLite database")
-    w("└── ground_truth/                  the benchmarks' gold labels and judgments as plain files")
-    w("    ├── retrieval/qrels.txt          TREC qrels (topic 0 article_id grade)")
-    w("    ├── retrieval/topics.*.txt       TREC topics, dates removed / dates stated")
-    w("    ├── retrieval/topics.jsonl       every topic field, with event dates and reference source")
-    w("    ├── retrieval/judgments.jsonl    every assessor judgment, all rounds, with rationale")
-    w("    ├── retrieval/runs/*.run.gz      the paper's 13 runs (TREC run format)")
-    w("    ├── dating/<split>.tsv           article_id, gold year, outlet")
-    w("    ├── wire/<split>.tsv             article_id, label, outlet, year")
-    w("    ├── README.md, SHA256SUMS")
+    w("├── README.md                          this card")
+    w(f"├── {p['zst_file']}         the release: one zstd-compressed SQLite database with every table")
+    w("├── data/                              the main tables as Parquet, for the viewer and load_dataset")
+    w("│   ├── corpus/part-*.parquet          the usable distinct stories (the `corpus` view), with outlet name")
+    w("│   ├── other_rows/part-*.parquet      excluded rows (with reason) and duplicate captures")
+    w("│   ├── outlets/outlets.parquet")
+    w("│   ├── provenance/part-*.parquet      how each field was obtained or changed")
+    w("│   └── retrieval_*/, judgments_*/, dating*/, wire/   Parquet copies of the ground_truth/ tables")
+    w("└── ground_truth/                      every gold label and assessor judgment, JSON Lines (+ TREC)")
+    w("    ├── retrieval/topics.jsonl         topics, all fields; topics.dates_{removed,stated}.txt in TREC form")
+    w("    ├── retrieval/qrels.jsonl          the graded pairs behind the results; qrels.txt in TREC form")
+    w("    ├── retrieval/judged_pairs.jsonl   each pair with topic, story title, outlet, date, opening, all grades")
+    w("    ├── retrieval/judgments/claude-haiku-5-5/<round>.jsonl     main, repeat, blind, dated, ...")
+    w("    ├── retrieval/judgments/deepseek-v4.1-flash/round<NN>.jsonl, majority.jsonl")
+    w("    ├── retrieval/runs/*.run.gz        the paper's runs, TREC run format")
+    w("    ├── dating/<split>.jsonl           article_id, gold year, outlet")
+    w("    ├── wire/<split>.jsonl             article_id, label, outlet, year")
+    w("    └── README.md, SHA256SUMS")
     w("```")
+    w("")
+    w("Every table is a viewer config (the viewer reads Parquet, so the `ground_truth/` JSON Lines tables also "
+      "have Parquet copies under `data/`); load one with the `datasets` library:")
+    w("")
+    w("```python")
+    w("from datasets import load_dataset")
+    w(f"stories = load_dataset('{HF}', 'corpus', split='train')            # 635k stories with text")
+    w(f"qrels   = load_dataset('{HF}', 'retrieval_qrels', split='test')")
+    w(f"pairs   = load_dataset('{HF}', 'retrieval_judged_pairs', split='test')")
+    w("```")
+    w("")
+    w("The Parquet and JSON Lines files hold the same rows as the SQLite file's tables; the SQLite file "
+      "adds the task tables with text, the stored artefacts and the build metadata.")
     w("")
     w(f"SHA-256 of `{p['zst_file']}`: `{p['zst_sha256']}`")
     w("")
@@ -330,7 +382,7 @@ def main():
       "in [`ground_truth/`](ground_truth/), written from the database by `pipeline/export_ground_truth.py` "
       "and checked by its `SHA256SUMS`. The same folder is in the GitHub repository.")
     w("")
-    w(f"- **Retrieval qrels.** `ground_truth/retrieval/qrels.txt` holds {n(p['retrieval']['qrels'])} graded pairs "
+    w(f"- **Retrieval qrels.** `ground_truth/retrieval/qrels.jsonl` (and `qrels.txt`, TREC) holds {n(p['retrieval']['qrels'])} graded pairs "
       f"over {p['retrieval']['topics']} topics. How they were judged: the top {M['RetPoolDepth']} stories of each of "
       f"{p['retrieval']['runs_in_paper']} runs were pooled; a Claude Haiku 5.5 assessor graded each pair 0–2 against "
       "the topic's narrative under the released guidelines (`docs/judging_guidelines.md` on GitHub), shown the topic "
@@ -347,8 +399,27 @@ def main():
       "can be recomputed: `python pipeline/evaluate_retrieval.py ground_truth/retrieval/qrels.txt run.txt` "
       "(nDCG@10 with grades as gains, P@10, and the judged share of the top ten, which a new system should report "
       "because the pool was built from these runs).")
-    w("- **Dating and wire labels.** `dating/<split>.tsv` (gold year from a URL date or sitemap filing) and "
-      "`wire/<split>.tsv` (label from a typed byline); join `article_id` to `corpus` or the task tables for text.")
+    w("- **Every judgment.** `retrieval/judgments/claude-haiku-5-5/<round>.jsonl` (main, repeat, blind, "
+      "blind_repeat, dated, predate) and `retrieval/judgments/deepseek-v4.1-flash/` (independent rounds and their "
+      "majority), each with the assessor's rationale; `retrieval/judged_pairs.jsonl` lines them up per pair.")
+    rp = os.path.join(ROOT, "paper/data/www_rigor.json")
+    if os.path.exists(rp):
+        rg = json.load(open(rp))
+        dsr, ag = rg.get("deepseek_rounds", {}), rg["agreement_haiku_majority"]
+        lf = rg["prior_family_held_out"]["haiku"]
+        w(f"- **A second assessor family.** {dsr.get('rounds')} independent rounds of DeepSeek V4.1 Flash graded the "
+          "whole pool under the same conditions (guidelines, topic, story openings, date withheld), each with the "
+          "stories reshuffled and answers sampled at temperature 0.7 (`paper/scripts/e22_assess_open.py`). The rounds "
+          f"agree among themselves at Fleiss' κ {dsr.get('fleiss_kappa'):.2f} ({dsr.get('unanimous_pct'):.0f}% of pairs "
+          f"unanimous); their majority vote agrees with the qrels at Cohen's κ {ag['kappa']:.2f} ({ag['exact_pct']:.0f}% "
+          f"exact). Under the majority qrels the run order holds (Kendall's τ {rg['tau_haiku_deepseek']:.2f}) and "
+          f"{'the same' if rg['significant_vs_bm25']['same'] else 'not the same'} comparisons with BM25 are significant "
+          "(`paper/scripts/w07_retrieval_rigor.py`, which recomputes every score from these files).")
+        w(f"- **Pool bias.** With the prior family's own stories left out of the pool, the LLM-dated prior still scores "
+          f"{lf['nd_rm3_llm']['ndcg10']:.3f} against BM25's {lf['nd_bm25']['ndcg10']:.3f} (paired randomization "
+          f"p = {lf['nd_rm3_llm']['p_vs_bm25']:.3f}), with {100 * lf['nd_rm3_llm']['judged10']:.0f}% of its top ten judged.")
+    w("- **Dating and wire labels.** `dating/<split>.jsonl` (gold year from a URL date or sitemap filing) and "
+      "`wire/<split>.jsonl` (label from a typed byline); join `article_id` to `corpus` or the task tables for text.")
     w("")
     w("## How it was built and audited")
     w("")
@@ -416,9 +487,16 @@ def main():
     w("")
     w("## Maintenance and contact")
     w("")
-    w("Versioned releases (this is **1.0**; the `meta` table records the build commit). Corrections and takedown "
-      f"requests: open an issue at https://github.com/{GH}/issues or write to sbs22ms076@iiserkol.ac.in. Accepted "
-      "corrections enter the next version as provenance records, so earlier experiments stay reproducible.")
+    w("- **Maintainer:** the first author, Shuvam Banerji Seal (sbs22ms076@iiserkol.ac.in), with the co-authors.")
+    w("- **Versions:** numbered releases (this is **1.0**); the `meta` table records the build commit and the card "
+      "gives the file's SHA-256. Each version stays downloadable from this repository's history, except text removed "
+      "on request.")
+    w(f"- **Corrections:** open an issue at https://github.com/{GH}/issues. Accepted corrections enter the next "
+      "version as provenance records, so earlier experiments stay reproducible.")
+    w("- **Removal requests** (publishers, or people named in a story): an issue, or privately by e-mail to the "
+      "maintainer. The story's text is withheld from the next version and from the repository history; the removal "
+      "is recorded in the provenance table.")
+    w("- **Planned:** the human agreement on the qrels sample, more topics and judgments, and the Indian-language press.")
     w("")
     w("## Citation")
     w("")

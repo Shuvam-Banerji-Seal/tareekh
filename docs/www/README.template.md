@@ -42,14 +42,16 @@ The benchmarks' ground truth is in [`ground_truth/`](ground_truth/), the same fi
 dataset's `ground_truth/` folder on Hugging Face, written from the release file by
 `pipeline/export_ground_truth.py` (see [`ground_truth/README.md`](ground_truth/README.md)):
 
-- `retrieval/qrels.txt`: TREC qrels for the {RetNTopics} temporal retrieval topics,
+- `retrieval/qrels.jsonl` and `qrels.txt` (TREC): qrels for the {RetNTopics} temporal retrieval topics,
   {JudPoolPairs} pairs graded 0 (not relevant), 1 (partly) or 2 (relevant).
 - `retrieval/topics.dates_removed.txt` and `topics.dates_stated.txt`: the topics in TREC
   form, as systems read them and as the grades follow; `topics.jsonl` adds each event's
   dates and the source they were checked against.
-- `retrieval/judgments.jsonl`: every assessor judgment with its rationale, all rounds.
+- `retrieval/judgments/<assessor>/<round>.jsonl`: every assessor judgment with its rationale:
+  Claude Haiku 5.5 (main, repeat, blind, dated, ...) and DeepSeek V4.1 Flash (independent
+  rounds and their majority vote).
 - `retrieval/runs/*.run.gz`: the paper's 13 runs.
-- `dating/*.tsv` and `wire/*.tsv`: the gold labels of the dating and wire-attribution
+- `dating/*.jsonl` and `wire/*.jsonl`: the gold labels of the dating and wire-attribution
   splits.
 
 How the pairs were judged: the top {RetPoolDepth} stories of each run were pooled, and a
@@ -58,7 +60,11 @@ Claude Haiku 5.5 assessor graded each pair against the topic's narrative under
 title and opening but not its date. A second assessor regraded {JudAgreePairs} pairs
 ({JudExactPct}% exact agreement, Cohen's κ {JudKappa}); a human sample of
 {JudAuthorSample} pairs is being graded, so the qrels are silver until its agreement is
-published. Score a run with
+published. As a check on the assessor, {RelDsRounds} independent rounds of DeepSeek V4.1 Flash
+graded the whole pool under the same conditions; they agree among themselves at Fleiss'
+κ {RelDsFleiss}, their majority agrees with the qrels at κ {RelDsKappa}, the run order holds
+(Kendall's τ {RelTau}) and {RelSigSame} comparisons with BM25 are significant
+(`paper/scripts/w07_retrieval_rigor.py`). Score a run with
 `python pipeline/evaluate_retrieval.py ground_truth/retrieval/qrels.txt your.run`.
 
 ## Every number and figure comes from a script

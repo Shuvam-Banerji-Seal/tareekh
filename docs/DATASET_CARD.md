@@ -34,6 +34,108 @@ tags:
 - provenance
 - test-collection
 - sqlite
+configs:
+- config_name: corpus
+  default: true
+  data_files:
+  - split: train
+    path: data/corpus/*.parquet
+- config_name: other_rows
+  data_files:
+  - split: train
+    path: data/other_rows/*.parquet
+- config_name: outlets
+  data_files:
+  - split: train
+    path: data/outlets/*.parquet
+- config_name: provenance
+  data_files:
+  - split: train
+    path: data/provenance/*.parquet
+- config_name: retrieval_topics
+  data_files:
+  - split: test
+    path: data/retrieval_topics/test.parquet
+- config_name: retrieval_qrels
+  data_files:
+  - split: test
+    path: data/retrieval_qrels/test.parquet
+- config_name: retrieval_judged_pairs
+  data_files:
+  - split: test
+    path: data/retrieval_judged_pairs/test.parquet
+- config_name: judgments_claude_haiku
+  data_files:
+  - split: main
+    path: data/judgments_claude_haiku/main.parquet
+  - split: blind
+    path: data/judgments_claude_haiku/blind.parquet
+  - split: blind_repeat
+    path: data/judgments_claude_haiku/blind_repeat.parquet
+  - split: dated
+    path: data/judgments_claude_haiku/dated.parquet
+  - split: predate
+    path: data/judgments_claude_haiku/predate.parquet
+  - split: repeat
+    path: data/judgments_claude_haiku/repeat.parquet
+- config_name: judgments_deepseek
+  data_files:
+  - split: round01
+    path: data/judgments_deepseek/round01.parquet
+  - split: round02
+    path: data/judgments_deepseek/round02.parquet
+  - split: round03
+    path: data/judgments_deepseek/round03.parquet
+  - split: round04
+    path: data/judgments_deepseek/round04.parquet
+  - split: round05
+    path: data/judgments_deepseek/round05.parquet
+  - split: round06
+    path: data/judgments_deepseek/round06.parquet
+  - split: round07
+    path: data/judgments_deepseek/round07.parquet
+  - split: round08
+    path: data/judgments_deepseek/round08.parquet
+  - split: round09
+    path: data/judgments_deepseek/round09.parquet
+  - split: round10
+    path: data/judgments_deepseek/round10.parquet
+- config_name: judgments_deepseek_majority
+  data_files:
+  - split: test
+    path: data/judgments_deepseek_majority/test.parquet
+- config_name: dating
+  data_files:
+  - split: train
+    path: data/dating/train.parquet
+  - split: dev
+    path: data/dating/dev.parquet
+  - split: test
+    path: data/dating/test.parquet
+- config_name: dating_within_outlet
+  data_files:
+  - split: within_deccan_herald
+    path: data/dating_within_outlet/within_deccan_herald.parquet
+  - split: within_economic_times
+    path: data/dating_within_outlet/within_economic_times.parquet
+  - split: within_hindustan_times
+    path: data/dating_within_outlet/within_hindustan_times.parquet
+  - split: within_indian_express
+    path: data/dating_within_outlet/within_indian_express.parquet
+  - split: within_rediff
+    path: data/dating_within_outlet/within_rediff.parquet
+  - split: within_the_telegraph
+    path: data/dating_within_outlet/within_the_telegraph.parquet
+  - split: within_toi
+    path: data/dating_within_outlet/within_toi.parquet
+- config_name: wire
+  data_files:
+  - split: train
+    path: data/wire/train.parquet
+  - split: dev
+    path: data/wire/dev.parquet
+  - split: test
+    path: data/wire/test.parquet
 ---
 
 # TAREEKH: three decades of Indian news with audited, evidence-graded dates
@@ -103,18 +205,36 @@ Always count **stories** through the `corpus` view (or `is_complete = 1 AND dupl
 
 ```
 ShuvBan/tareekh
-├── README.md                      this card
-├── tareekh-v1.0.sqlite.zst     the whole release, one zstd-compressed SQLite database
-└── ground_truth/                  the benchmarks' gold labels and judgments as plain files
-    ├── retrieval/qrels.txt          TREC qrels (topic 0 article_id grade)
-    ├── retrieval/topics.*.txt       TREC topics, dates removed / dates stated
-    ├── retrieval/topics.jsonl       every topic field, with event dates and reference source
-    ├── retrieval/judgments.jsonl    every assessor judgment, all rounds, with rationale
-    ├── retrieval/runs/*.run.gz      the paper's 13 runs (TREC run format)
-    ├── dating/<split>.tsv           article_id, gold year, outlet
-    ├── wire/<split>.tsv             article_id, label, outlet, year
-    ├── README.md, SHA256SUMS
+├── README.md                          this card
+├── tareekh-v1.0.sqlite.zst         the release: one zstd-compressed SQLite database with every table
+├── data/                              the main tables as Parquet, for the viewer and load_dataset
+│   ├── corpus/part-*.parquet          the usable distinct stories (the `corpus` view), with outlet name
+│   ├── other_rows/part-*.parquet      excluded rows (with reason) and duplicate captures
+│   ├── outlets/outlets.parquet
+│   ├── provenance/part-*.parquet      how each field was obtained or changed
+│   └── retrieval_*/, judgments_*/, dating*/, wire/   Parquet copies of the ground_truth/ tables
+└── ground_truth/                      every gold label and assessor judgment, JSON Lines (+ TREC)
+    ├── retrieval/topics.jsonl         topics, all fields; topics.dates_{removed,stated}.txt in TREC form
+    ├── retrieval/qrels.jsonl          the graded pairs behind the results; qrels.txt in TREC form
+    ├── retrieval/judged_pairs.jsonl   each pair with topic, story title, outlet, date, opening, all grades
+    ├── retrieval/judgments/claude-haiku-5-5/<round>.jsonl     main, repeat, blind, dated, ...
+    ├── retrieval/judgments/deepseek-v4.1-flash/round<NN>.jsonl, majority.jsonl
+    ├── retrieval/runs/*.run.gz        the paper's runs, TREC run format
+    ├── dating/<split>.jsonl           article_id, gold year, outlet
+    ├── wire/<split>.jsonl             article_id, label, outlet, year
+    └── README.md, SHA256SUMS
 ```
+
+Every table is a viewer config (the viewer reads Parquet, so the `ground_truth/` JSON Lines tables also have Parquet copies under `data/`); load one with the `datasets` library:
+
+```python
+from datasets import load_dataset
+stories = load_dataset('ShuvBan/tareekh', 'corpus', split='train')            # 635k stories with text
+qrels   = load_dataset('ShuvBan/tareekh', 'retrieval_qrels', split='test')
+pairs   = load_dataset('ShuvBan/tareekh', 'retrieval_judged_pairs', split='test')
+```
+
+The Parquet and JSON Lines files hold the same rows as the SQLite file's tables; the SQLite file adds the task tables with text, the stored artefacts and the build metadata.
 
 SHA-256 of `tareekh-v1.0.sqlite.zst`: `2506f0a1a1c087e1a3a0484518b66558407a6168c35cfaa5c2c74431ef4c76b2`
 
@@ -334,10 +454,13 @@ With dates removed, only the LLM-dated prior beats BM25 significantly among non-
 
 Every benchmark's ground truth is in the database (`retrieval_qrels`, `retrieval_topics`, `retrieval_judgments`, `retrieval_runs`, `dating_examples`, `wire_examples`) and, as plain files, in [`ground_truth/`](ground_truth/), written from the database by `pipeline/export_ground_truth.py` and checked by its `SHA256SUMS`. The same folder is in the GitHub repository.
 
-- **Retrieval qrels.** `ground_truth/retrieval/qrels.txt` holds 6,044 graded pairs over 56 topics. How they were judged: the top 30 stories of each of 13 runs were pooled; a Claude Haiku 5.5 assessor graded each pair 0–2 against the topic's narrative under the released guidelines (`docs/judging_guidelines.md` on GitHub), shown the topic and the story's outlet, title and opening but not its date. A prompt that graded a mere mention 0, against the narratives of 41 topics, was corrected and those topics regraded; the qrels hold the corrected grades. A second assessor regraded a stratified sample of 540 pairs: 90% exact agreement, Cohen's κ 0.84, which measures consistency between model assessors, not validity. **Human validation:** annotators working alone are grading a stratified sample of 336 pairs; their agreement with the model will be added to this card and the next version. Until then the qrels are silver.
+- **Retrieval qrels.** `ground_truth/retrieval/qrels.jsonl` (and `qrels.txt`, TREC) holds 6,044 graded pairs over 56 topics. How they were judged: the top 30 stories of each of 13 runs were pooled; a Claude Haiku 5.5 assessor graded each pair 0–2 against the topic's narrative under the released guidelines (`docs/judging_guidelines.md` on GitHub), shown the topic and the story's outlet, title and opening but not its date. A prompt that graded a mere mention 0, against the narratives of 41 topics, was corrected and those topics regraded; the qrels hold the corrected grades. A second assessor regraded a stratified sample of 540 pairs: 90% exact agreement, Cohen's κ 0.84, which measures consistency between model assessors, not validity. **Human validation:** annotators working alone are grading a stratified sample of 336 pairs; their agreement with the model will be added to this card and the next version. Until then the qrels are silver.
 - **Topics.** `topics.dates_removed.txt` is what systems read; `topics.dates_stated.txt` is what the grades follow; `topics.jsonl` adds each event's start and end dates, subject area and reference source.
 - **Runs.** The 13 runs the paper reports, so any score in the table above can be recomputed: `python pipeline/evaluate_retrieval.py ground_truth/retrieval/qrels.txt run.txt` (nDCG@10 with grades as gains, P@10, and the judged share of the top ten, which a new system should report because the pool was built from these runs).
-- **Dating and wire labels.** `dating/<split>.tsv` (gold year from a URL date or sitemap filing) and `wire/<split>.tsv` (label from a typed byline); join `article_id` to `corpus` or the task tables for text.
+- **Every judgment.** `retrieval/judgments/claude-haiku-5-5/<round>.jsonl` (main, repeat, blind, blind_repeat, dated, predate) and `retrieval/judgments/deepseek-v4.1-flash/` (independent rounds and their majority), each with the assessor's rationale; `retrieval/judged_pairs.jsonl` lines them up per pair.
+- **A second assessor family.** 10 independent rounds of DeepSeek V4.1 Flash graded the whole pool under the same conditions (guidelines, topic, story openings, date withheld), each with the stories reshuffled and answers sampled at temperature 0.7 (`paper/scripts/e22_assess_open.py`). The rounds agree among themselves at Fleiss' κ 0.88 (80% of pairs unanimous); their majority vote agrees with the qrels at Cohen's κ 0.84 (90% exact). Under the majority qrels the run order holds (Kendall's τ 0.95) and the same comparisons with BM25 are significant (`paper/scripts/w07_retrieval_rigor.py`, which recomputes every score from these files).
+- **Pool bias.** With the prior family's own stories left out of the pool, the LLM-dated prior still scores 0.699 against BM25's 0.571 (paired randomization p = 0.003), with 82% of its top ten judged.
+- **Dating and wire labels.** `dating/<split>.jsonl` (gold year from a URL date or sitemap filing) and `wire/<split>.jsonl` (label from a typed byline); join `article_id` to `corpus` or the task tables for text.
 
 ## How it was built and audited
 
@@ -383,7 +506,11 @@ A complete account, with every count, is in the datasheet (stored in the file as
 
 ## Maintenance and contact
 
-Versioned releases (this is **1.0**; the `meta` table records the build commit). Corrections and takedown requests: open an issue at https://github.com/Shuvam-Banerji-Seal/tareekh/issues or write to sbs22ms076@iiserkol.ac.in. Accepted corrections enter the next version as provenance records, so earlier experiments stay reproducible.
+- **Maintainer:** the first author, Shuvam Banerji Seal (sbs22ms076@iiserkol.ac.in), with the co-authors.
+- **Versions:** numbered releases (this is **1.0**); the `meta` table records the build commit and the card gives the file's SHA-256. Each version stays downloadable from this repository's history, except text removed on request.
+- **Corrections:** open an issue at https://github.com/Shuvam-Banerji-Seal/tareekh/issues. Accepted corrections enter the next version as provenance records, so earlier experiments stay reproducible.
+- **Removal requests** (publishers, or people named in a story): an issue, or privately by e-mail to the maintainer. The story's text is withheld from the next version and from the repository history; the removal is recorded in the provenance table.
+- **Planned:** the human agreement on the qrels sample, more topics and judgments, and the Indian-language press.
 
 ## Citation
 

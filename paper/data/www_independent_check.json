@@ -162,51 +162,51 @@
  },
  {
   "macro": "JudNdBmTwoFiveNdcg",
-  "paper": "0.563",
+  "paper": null,
   "recomputed": 0.563,
-  "ok": true,
+  "ok": null,
   "note": "run nd_bm25"
  },
  {
   "macro": "JudNdDenseNdcg",
-  "paper": "0.535",
+  "paper": null,
   "recomputed": 0.535,
-  "ok": true,
+  "ok": null,
   "note": "run nd_dense"
  },
  {
   "macro": "JudNdQwenNdcg",
-  "paper": "0.599",
+  "paper": null,
   "recomputed": 0.599,
-  "ok": true,
+  "ok": null,
   "note": "run nd_qwen"
  },
  {
   "macro": "JudNdRmThreeLlmNdcg",
-  "paper": "0.755",
+  "paper": null,
   "recomputed": 0.755,
-  "ok": true,
+  "ok": null,
   "note": "run nd_rm3_llm"
  },
  {
   "macro": "JudNdRmThreeNdcg",
-  "paper": "0.530",
+  "paper": null,
   "recomputed": 0.53,
-  "ok": true,
+  "ok": null,
   "note": "run nd_rm3"
  },
  {
   "macro": "JudNdRmThreePriorNdcg",
-  "paper": "0.860",
+  "paper": null,
   "recomputed": 0.86,
-  "ok": true,
+  "ok": null,
   "note": "run nd_rm3_prior"
  },
  {
   "macro": "JudNdRmThreeTfbNdcg",
-  "paper": "0.548",
+  "paper": null,
   "recomputed": 0.548,
-  "ok": true,
+  "ok": null,
   "note": "run nd_rm3_tfb"
  },
  {
@@ -218,44 +218,44 @@
  },
  {
   "macro": "JudTdBmTwoFiveNdcg",
-  "paper": "0.568",
+  "paper": null,
   "recomputed": 0.568,
-  "ok": true,
+  "ok": null,
   "note": "run td_bm25"
  },
  {
   "macro": "JudTdQwenNdcg",
-  "paper": "0.655",
+  "paper": null,
   "recomputed": 0.655,
-  "ok": true,
+  "ok": null,
   "note": "run td_qwen"
  },
  {
   "macro": "JudTdRmThreeNdcg",
-  "paper": "0.525",
+  "paper": null,
   "recomputed": 0.525,
-  "ok": true,
+  "ok": null,
   "note": "run td_rm3"
  },
  {
   "macro": "JudTdRmThreePriorNdcg",
-  "paper": "0.849",
+  "paper": null,
   "recomputed": 0.849,
-  "ok": true,
+  "ok": null,
   "note": "run td_rm3_prior"
  },
  {
   "macro": "JudTdRmThreeTextNdcg",
-  "paper": "0.847",
+  "paper": null,
   "recomputed": 0.847,
-  "ok": true,
+  "ok": null,
   "note": "run td_rm3_text"
  },
  {
   "macro": "NCellsThirty",
-  "paper": "434",
+  "paper": null,
   "recomputed": 434,
-  "ok": true,
+  "ok": null,
   "note": "(outlet, year) cells with >= 30, 1997-2026"
  },
  {
@@ -274,9 +274,9 @@
  },
  {
   "macro": "NOutletsFifteenYears",
-  "paper": "10",
+  "paper": null,
   "recomputed": 10,
-  "ok": true,
+  "ok": null,
   "note": ""
  },
  {
@@ -385,6 +385,202 @@
   "note": ""
  },
  {
+  "macro": "RelDNdBm",
+  "paper": "0.555",
+  "recomputed": 0.555,
+  "ok": true,
+  "note": "run nd_bm25, DeepSeek majority"
+ },
+ {
+  "macro": "RelDNdDense",
+  "paper": "0.517",
+  "recomputed": 0.517,
+  "ok": true,
+  "note": "run nd_dense, DeepSeek majority"
+ },
+ {
+  "macro": "RelDNdLlm",
+  "paper": "0.741",
+  "recomputed": 0.741,
+  "ok": true,
+  "note": "run nd_rm3_llm, DeepSeek majority"
+ },
+ {
+  "macro": "RelDNdOracle",
+  "paper": "0.854",
+  "recomputed": 0.854,
+  "ok": true,
+  "note": "run nd_rm3_prior, DeepSeek majority"
+ },
+ {
+  "macro": "RelDNdQwen",
+  "paper": "0.587",
+  "recomputed": 0.587,
+  "ok": true,
+  "note": "run nd_qwen, DeepSeek majority"
+ },
+ {
+  "macro": "RelDNdRm",
+  "paper": "0.519",
+  "recomputed": 0.519,
+  "ok": true,
+  "note": "run nd_rm3, DeepSeek majority"
+ },
+ {
+  "macro": "RelDNdTfb",
+  "paper": "0.536",
+  "recomputed": 0.536,
+  "ok": true,
+  "note": "run nd_rm3_tfb, DeepSeek majority"
+ },
+ {
+  "macro": "RelDTdBm",
+  "paper": "0.558",
+  "recomputed": 0.558,
+  "ok": true,
+  "note": "run td_bm25, DeepSeek majority"
+ },
+ {
+  "macro": "RelDTdDense",
+  "paper": "0.524",
+  "recomputed": 0.524,
+  "ok": true,
+  "note": "run dense_minilm, DeepSeek majority"
+ },
+ {
+  "macro": "RelDTdOracle",
+  "paper": "0.842",
+  "recomputed": 0.842,
+  "ok": true,
+  "note": "run td_rm3_prior, DeepSeek majority"
+ },
+ {
+  "macro": "RelDTdQwen",
+  "paper": "0.652",
+  "recomputed": 0.652,
+  "ok": true,
+  "note": "run td_qwen, DeepSeek majority"
+ },
+ {
+  "macro": "RelDTdRm",
+  "paper": "0.517",
+  "recomputed": 0.517,
+  "ok": true,
+  "note": "run td_rm3, DeepSeek majority"
+ },
+ {
+  "macro": "RelDTdText",
+  "paper": "0.840",
+  "recomputed": 0.84,
+  "ok": true,
+  "note": "run td_rm3_text, DeepSeek majority"
+ },
+ {
+  "macro": "RelDsExact",
+  "paper": "90",
+  "recomputed": 90,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "RelDsKappa",
+  "paper": "0.84",
+  "recomputed": 0.84,
+  "ok": true,
+  "note": "qrels vs DeepSeek majority, unweighted"
+ },
+ {
+  "macro": "RelHNdBm",
+  "paper": "0.563",
+  "recomputed": 0.563,
+  "ok": true,
+  "note": "run nd_bm25"
+ },
+ {
+  "macro": "RelHNdDense",
+  "paper": "0.535",
+  "recomputed": 0.535,
+  "ok": true,
+  "note": "run nd_dense"
+ },
+ {
+  "macro": "RelHNdLlm",
+  "paper": "0.755",
+  "recomputed": 0.755,
+  "ok": true,
+  "note": "run nd_rm3_llm"
+ },
+ {
+  "macro": "RelHNdOracle",
+  "paper": "0.860",
+  "recomputed": 0.86,
+  "ok": true,
+  "note": "run nd_rm3_prior"
+ },
+ {
+  "macro": "RelHNdQwen",
+  "paper": "0.599",
+  "recomputed": 0.599,
+  "ok": true,
+  "note": "run nd_qwen"
+ },
+ {
+  "macro": "RelHNdRm",
+  "paper": "0.530",
+  "recomputed": 0.53,
+  "ok": true,
+  "note": "run nd_rm3"
+ },
+ {
+  "macro": "RelHNdTfb",
+  "paper": "0.548",
+  "recomputed": 0.548,
+  "ok": true,
+  "note": "run nd_rm3_tfb"
+ },
+ {
+  "macro": "RelHTdBm",
+  "paper": "0.568",
+  "recomputed": 0.568,
+  "ok": true,
+  "note": "run td_bm25"
+ },
+ {
+  "macro": "RelHTdDense",
+  "paper": "0.544",
+  "recomputed": 0.544,
+  "ok": true,
+  "note": "run dense_minilm"
+ },
+ {
+  "macro": "RelHTdOracle",
+  "paper": "0.849",
+  "recomputed": 0.849,
+  "ok": true,
+  "note": "run td_rm3_prior"
+ },
+ {
+  "macro": "RelHTdQwen",
+  "paper": "0.655",
+  "recomputed": 0.655,
+  "ok": true,
+  "note": "run td_qwen"
+ },
+ {
+  "macro": "RelHTdRm",
+  "paper": "0.525",
+  "recomputed": 0.525,
+  "ok": true,
+  "note": "run td_rm3"
+ },
+ {
+  "macro": "RelHTdText",
+  "paper": "0.847",
+  "recomputed": 0.847,
+  "ok": true,
+  "note": "run td_rm3_text"
+ },
+ {
   "macro": "RelRobotsReadable",
   "paper": "484{,}096",
   "recomputed": 484096,
@@ -442,16 +638,16 @@
  },
  {
   "macro": "TrDatingAcc",
-  "paper": "27.9",
+  "paper": null,
   "recomputed": 27.9,
-  "ok": true,
+  "ok": null,
   "note": "MiniLM"
  },
  {
   "macro": "TrDatingMixedAcc",
-  "paper": "22.0",
+  "paper": null,
   "recomputed": 22.0,
-  "ok": true,
+  "ok": null,
   "note": "MiniLM"
  },
  {
@@ -498,9 +694,9 @@
  },
  {
   "macro": "WireTfidfLrMaskedAcc",
-  "paper": "59.1",
+  "paper": null,
   "recomputed": 59.1,
-  "ok": true,
+  "ok": null,
   "note": ""
  },
  {

@@ -30,6 +30,11 @@ def main():
     chk = json.load(open(os.path.join(ROOT, "paper/data/www_independent_check.json")))
     M.update({"RelZstMB": f"{p['zst_bytes'] / 1e6:,.0f}", "RelSqliteGB": f"{p['sqlite_bytes'] / 1e9:.2f}",
               "NVerified": str(sum(1 for r in chk if r["ok"] is True))})
+    # the paper's own numbers block (w03): release, drift and assessor-robustness macros
+    www = open(os.path.join(ROOT, "paper/latex/www/www_sbs.tex"), encoding="utf-8").read()
+    for name, val in re.findall(r"\\newcommand\{\\(Rel[A-Za-z]+)\}\{(.*)\}\s*$", www, re.M):
+        M.setdefault(name, val.replace("{,}", ",").replace("\\%", "%").replace("$p<0.001$", "p < 0.001")
+                     .replace("$p=", "p = ").replace("$", ""))
     t = open(os.path.join(ROOT, "docs/www/README.template.md"), encoding="utf-8").read()
     missing = sorted(set(re.findall(r"\{([A-Za-z]+)\}", t)) - set(M))
     # BibTeX braces such as {{TAREEKH}} are not placeholders
