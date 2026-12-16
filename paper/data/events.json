@@ -1,0 +1,3291 @@
+{
+  "topics": [
+    {
+      "topic_id": 13,
+      "name": "COVID-19 Lockdown",
+      "category": "health",
+      "start": "2020-03-24",
+      "end": "2020-05-31",
+      "stories": 2984,
+      "outlets": 28,
+      "hhi": 0.165,
+      "effective_outlets": 6.1,
+      "median_words": 464,
+      "top_outlets": [
+        [
+          "toi",
+          932
+        ],
+        [
+          "countercurrents",
+          536
+        ],
+        [
+          "ndtv",
+          293
+        ],
+        [
+          "the_hindu",
+          269
+        ],
+        [
+          "opindia-com",
+          259
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "countercurrents",
+          "stories": 536,
+          "lift": 3.0,
+          "depth": 1.07
+        },
+        {
+          "outlet": "toi",
+          "stories": 932,
+          "lift": 2.12,
+          "depth": 0.74
+        },
+        {
+          "outlet": "the_telegraph",
+          "stories": 23,
+          "lift": 1.42,
+          "depth": 1.16
+        },
+        {
+          "outlet": "ndtv",
+          "stories": 293,
+          "lift": 1.14,
+          "depth": 1.07
+        },
+        {
+          "outlet": "scroll",
+          "stories": 10,
+          "lift": 0.74,
+          "depth": 0.52
+        },
+        {
+          "outlet": "hindustan_times",
+          "stories": 160,
+          "lift": 0.62,
+          "depth": 1.36
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 205,
+          "lift": 0.56,
+          "depth": 1.2
+        },
+        {
+          "outlet": "the_hindu",
+          "stories": 269,
+          "lift": 0.55,
+          "depth": 1.11
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 40,
+          "lift": 0.42,
+          "depth": 1.02
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 259,
+          "lift": 0.41,
+          "depth": 0.74
+        }
+      ]
+    },
+    {
+      "topic_id": 41,
+      "name": "Operation Sindoor",
+      "category": "india_image",
+      "start": "2025-05-07",
+      "end": "2025-12-31",
+      "stories": 2910,
+      "outlets": 39,
+      "hhi": 0.184,
+      "effective_outlets": 5.4,
+      "median_words": 664,
+      "top_outlets": [
+        [
+          "indian_express",
+          1120
+        ],
+        [
+          "the_quint",
+          367
+        ],
+        [
+          "toi",
+          185
+        ],
+        [
+          "opindia-com",
+          169
+        ],
+        [
+          "siasat",
+          167
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "the_tribune",
+          "stories": 34,
+          "lift": 108.74,
+          "depth": 1.72
+        },
+        {
+          "outlet": "the_hindu",
+          "stories": 12,
+          "lift": 51.17,
+          "depth": 1.13
+        },
+        {
+          "outlet": "hans_india",
+          "stories": 14,
+          "lift": 35.82,
+          "depth": 1.21
+        },
+        {
+          "outlet": "firstpost",
+          "stories": 49,
+          "lift": 21.62,
+          "depth": 1.68
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 169,
+          "lift": 7.18,
+          "depth": 1.03
+        },
+        {
+          "outlet": "the_print",
+          "stories": 87,
+          "lift": 6.22,
+          "depth": 0.79
+        },
+        {
+          "outlet": "deccan_chronicle",
+          "stories": 27,
+          "lift": 5.48,
+          "depth": 1.41
+        },
+        {
+          "outlet": "siasat",
+          "stories": 167,
+          "lift": 5.11,
+          "depth": 0.84
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 78,
+          "lift": 2.82,
+          "depth": 0.93
+        },
+        {
+          "outlet": "economic_times",
+          "stories": 23,
+          "lift": 2.67,
+          "depth": 1.48
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 51,
+          "lift": 2.01,
+          "depth": 1.06
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 367,
+          "lift": 1.6,
+          "depth": 1.92
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 140,
+          "lift": 0.77,
+          "depth": 1.53
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 1120,
+          "lift": 0.77,
+          "depth": 1.79
+        },
+        {
+          "outlet": "hindustan_times",
+          "stories": 118,
+          "lift": 0.57,
+          "depth": 1.83
+        },
+        {
+          "outlet": "medianama",
+          "stories": 36,
+          "lift": 0.38,
+          "depth": 0.94
+        },
+        {
+          "outlet": "toi",
+          "stories": 185,
+          "lift": 0.37,
+          "depth": 1.09
+        }
+      ]
+    },
+    {
+      "topic_id": 4,
+      "name": "Mumbai Attacks 26/11",
+      "category": "national_security",
+      "start": "2008-11-26",
+      "end": "2008-11-29",
+      "stories": 1637,
+      "outlets": 17,
+      "hhi": 0.692,
+      "effective_outlets": 1.4,
+      "median_words": 350,
+      "top_outlets": [
+        [
+          "indian_express",
+          1356
+        ],
+        [
+          "toi",
+          92
+        ],
+        [
+          "the_hindu",
+          64
+        ],
+        [
+          "ndtv",
+          43
+        ],
+        [
+          "hindustan_times",
+          35
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "indian_express",
+          "stories": 1356,
+          "lift": 4.69,
+          "depth": 0.91
+        },
+        {
+          "outlet": "hindustan_times",
+          "stories": 35,
+          "lift": 0.36,
+          "depth": 0.53
+        },
+        {
+          "outlet": "the_hindu",
+          "stories": 64,
+          "lift": 0.22,
+          "depth": 1.08
+        },
+        {
+          "outlet": "toi",
+          "stories": 92,
+          "lift": 0.11,
+          "depth": 1.08
+        }
+      ]
+    },
+    {
+      "topic_id": 16,
+      "name": "Ram Mandir Construction",
+      "category": "communal",
+      "start": "2020-08-05",
+      "end": "2024-01-22",
+      "stories": 1437,
+      "outlets": 35,
+      "hhi": 0.145,
+      "effective_outlets": 6.9,
+      "median_words": 1019,
+      "top_outlets": [
+        [
+          "countercurrents",
+          407
+        ],
+        [
+          "indian_express",
+          270
+        ],
+        [
+          "toi",
+          142
+        ],
+        [
+          "the_quint",
+          111
+        ],
+        [
+          "opindia-com",
+          97
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "indian_express",
+          "stories": 270,
+          "lift": 9.46,
+          "depth": 2.26
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 80,
+          "lift": 9.0,
+          "depth": 1.52
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 111,
+          "lift": 7.27,
+          "depth": 2.75
+        },
+        {
+          "outlet": "moneycontrol",
+          "stories": 21,
+          "lift": 2.71,
+          "depth": 1.15
+        },
+        {
+          "outlet": "scroll",
+          "stories": 12,
+          "lift": 2.55,
+          "depth": 1.32
+        },
+        {
+          "outlet": "hindustan_times",
+          "stories": 83,
+          "lift": 1.85,
+          "depth": 1.87
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 32,
+          "lift": 1.38,
+          "depth": 3.07
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 407,
+          "lift": 1.29,
+          "depth": 1.11
+        },
+        {
+          "outlet": "toi",
+          "stories": 142,
+          "lift": 1.11,
+          "depth": 1.28
+        },
+        {
+          "outlet": "siasat",
+          "stories": 34,
+          "lift": 0.89,
+          "depth": 1.28
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 97,
+          "lift": 0.59,
+          "depth": 1.7
+        },
+        {
+          "outlet": "firstpost",
+          "stories": 16,
+          "lift": 0.57,
+          "depth": 2.06
+        },
+        {
+          "outlet": "the_print",
+          "stories": 23,
+          "lift": 0.4,
+          "depth": 1.05
+        },
+        {
+          "outlet": "the_hindu",
+          "stories": 27,
+          "lift": 0.39,
+          "depth": 1.27
+        },
+        {
+          "outlet": "deccan_herald",
+          "stories": 19,
+          "lift": 0.32,
+          "depth": 1.61
+        }
+      ]
+    },
+    {
+      "topic_id": 43,
+      "name": "India Fastest Growing Economy Narrative",
+      "category": "india_image",
+      "start": "2015-01-01",
+      "end": "2026-12-31",
+      "stories": 1092,
+      "outlets": 34,
+      "hhi": 0.095,
+      "effective_outlets": 10.5,
+      "median_words": 749,
+      "top_outlets": [
+        [
+          "indian_express",
+          167
+        ],
+        [
+          "the_print",
+          141
+        ],
+        [
+          "opindia-com",
+          138
+        ],
+        [
+          "siasat",
+          135
+        ],
+        [
+          "toi",
+          107
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "siasat",
+          "stories": 135,
+          "lift": 13.24,
+          "depth": 1.13
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 138,
+          "lift": 8.0,
+          "depth": 1.39
+        },
+        {
+          "outlet": "the_print",
+          "stories": 141,
+          "lift": 6.47,
+          "depth": 1.4
+        },
+        {
+          "outlet": "rediff",
+          "stories": 15,
+          "lift": 1.71,
+          "depth": 2.56
+        },
+        {
+          "outlet": "hindustan_times",
+          "stories": 92,
+          "lift": 1.67,
+          "depth": 1.38
+        },
+        {
+          "outlet": "livemint",
+          "stories": 15,
+          "lift": 1.54,
+          "depth": 0.95
+        },
+        {
+          "outlet": "economic_times",
+          "stories": 34,
+          "lift": 1.1,
+          "depth": 0.92
+        },
+        {
+          "outlet": "the_hindu",
+          "stories": 43,
+          "lift": 1.03,
+          "depth": 1.49
+        },
+        {
+          "outlet": "deccan_chronicle",
+          "stories": 16,
+          "lift": 1.01,
+          "depth": 1.32
+        },
+        {
+          "outlet": "firstpost",
+          "stories": 14,
+          "lift": 0.92,
+          "depth": 1.32
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 167,
+          "lift": 0.82,
+          "depth": 2.51
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 30,
+          "lift": 0.81,
+          "depth": 1.24
+        },
+        {
+          "outlet": "ndtv",
+          "stories": 10,
+          "lift": 0.73,
+          "depth": 1.43
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 19,
+          "lift": 0.46,
+          "depth": 1.44
+        },
+        {
+          "outlet": "ani",
+          "stories": 37,
+          "lift": 0.42,
+          "depth": 1.27
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 36,
+          "lift": 0.41,
+          "depth": 2.18
+        },
+        {
+          "outlet": "toi",
+          "stories": 107,
+          "lift": 0.39,
+          "depth": 1.3
+        }
+      ]
+    },
+    {
+      "topic_id": 12,
+      "name": "CAA-NRC Protests",
+      "category": "politics",
+      "start": "2019-12-01",
+      "end": "2020-03-01",
+      "stories": 969,
+      "outlets": 19,
+      "hhi": 0.241,
+      "effective_outlets": 4.1,
+      "median_words": 522,
+      "top_outlets": [
+        [
+          "the_quint",
+          432
+        ],
+        [
+          "opindia-com",
+          119
+        ],
+        [
+          "countercurrents",
+          102
+        ],
+        [
+          "the_wire",
+          96
+        ],
+        [
+          "the_print",
+          39
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "countercurrents",
+          "stories": 102,
+          "lift": 9.68,
+          "depth": 1.27
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 119,
+          "lift": 5.56,
+          "depth": 0.86
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 27,
+          "lift": 4.56,
+          "depth": 1.27
+        },
+        {
+          "outlet": "hindustan_times",
+          "stories": 19,
+          "lift": 2.06,
+          "depth": 1.67
+        },
+        {
+          "outlet": "economic_times",
+          "stories": 13,
+          "lift": 1.97,
+          "depth": 1.44
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 96,
+          "lift": 1.92,
+          "depth": 0.9
+        },
+        {
+          "outlet": "toi",
+          "stories": 33,
+          "lift": 1.41,
+          "depth": 1.11
+        },
+        {
+          "outlet": "the_print",
+          "stories": 39,
+          "lift": 1.36,
+          "depth": 1.0
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 432,
+          "lift": 0.84,
+          "depth": 0.81
+        },
+        {
+          "outlet": "deccan_herald",
+          "stories": 16,
+          "lift": 0.44,
+          "depth": 1.14
+        },
+        {
+          "outlet": "the_tribune",
+          "stories": 17,
+          "lift": 0.3,
+          "depth": 2.24
+        },
+        {
+          "outlet": "the_hindu",
+          "stories": 32,
+          "lift": 0.24,
+          "depth": 0.91
+        }
+      ]
+    },
+    {
+      "topic_id": 28,
+      "name": "Anti-Conversion Laws",
+      "category": "communal",
+      "start": "2020-11-01",
+      "end": "2026-12-31",
+      "stories": 947,
+      "outlets": 26,
+      "hhi": 0.121,
+      "effective_outlets": 8.3,
+      "median_words": 826,
+      "top_outlets": [
+        [
+          "opindia-com",
+          158
+        ],
+        [
+          "alt_news",
+          136
+        ],
+        [
+          "siasat",
+          136
+        ],
+        [
+          "the_print",
+          134
+        ],
+        [
+          "countercurrents",
+          117
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "alt_news",
+          "stories": 136,
+          "lift": 30.03,
+          "depth": 1.73
+        },
+        {
+          "outlet": "siasat",
+          "stories": 136,
+          "lift": 12.88,
+          "depth": 0.84
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 158,
+          "lift": 11.52,
+          "depth": 1.08
+        },
+        {
+          "outlet": "the_print",
+          "stories": 134,
+          "lift": 9.83,
+          "depth": 1.11
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 117,
+          "lift": 3.68,
+          "depth": 1.34
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 83,
+          "lift": 1.51,
+          "depth": 2.5
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 31,
+          "lift": 0.95,
+          "depth": 1.43
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 77,
+          "lift": 0.37,
+          "depth": 2.18
+        },
+        {
+          "outlet": "hindustan_times",
+          "stories": 11,
+          "lift": 0.23,
+          "depth": 1.89
+        },
+        {
+          "outlet": "toi",
+          "stories": 25,
+          "lift": 0.09,
+          "depth": 0.97
+        }
+      ]
+    },
+    {
+      "topic_id": 31,
+      "name": "Bulldozer Demolitions",
+      "category": "communal",
+      "start": "2022-04-01",
+      "end": "2026-12-31",
+      "stories": 871,
+      "outlets": 27,
+      "hhi": 0.126,
+      "effective_outlets": 7.9,
+      "median_words": 694,
+      "top_outlets": [
+        [
+          "opindia-com",
+          166
+        ],
+        [
+          "siasat",
+          162
+        ],
+        [
+          "the_print",
+          160
+        ],
+        [
+          "toi",
+          61
+        ],
+        [
+          "countercurrents",
+          59
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "dainik_bhaskar",
+          "stories": 14,
+          "lift": 21.52,
+          "depth": 3.58
+        },
+        {
+          "outlet": "siasat",
+          "stories": 162,
+          "lift": 16.07,
+          "depth": 1.13
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 166,
+          "lift": 15.54,
+          "depth": 1.13
+        },
+        {
+          "outlet": "the_print",
+          "stories": 160,
+          "lift": 12.48,
+          "depth": 1.07
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 28,
+          "lift": 7.17,
+          "depth": 2.81
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 59,
+          "lift": 2.48,
+          "depth": 1.08
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 54,
+          "lift": 1.04,
+          "depth": 2.9
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 32,
+          "lift": 1.03,
+          "depth": 1.69
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 56,
+          "lift": 0.29,
+          "depth": 2.39
+        },
+        {
+          "outlet": "toi",
+          "stories": 61,
+          "lift": 0.24,
+          "depth": 1.05
+        },
+        {
+          "outlet": "ani",
+          "stories": 18,
+          "lift": 0.21,
+          "depth": 0.95
+        }
+      ]
+    },
+    {
+      "topic_id": 29,
+      "name": "Waqf Amendment Act",
+      "category": "communal",
+      "start": "2024-08-01",
+      "end": "2026-12-31",
+      "stories": 765,
+      "outlets": 17,
+      "hhi": 0.174,
+      "effective_outlets": 5.7,
+      "median_words": 598,
+      "top_outlets": [
+        [
+          "siasat",
+          170
+        ],
+        [
+          "opindia-com",
+          166
+        ],
+        [
+          "the_print",
+          166
+        ],
+        [
+          "indian_express",
+          113
+        ],
+        [
+          "the_quint",
+          58
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "opindia-com",
+          "stories": 166,
+          "lift": 42.55,
+          "depth": 1.33
+        },
+        {
+          "outlet": "siasat",
+          "stories": 170,
+          "lift": 26.85,
+          "depth": 0.85
+        },
+        {
+          "outlet": "the_print",
+          "stories": 166,
+          "lift": 20.05,
+          "depth": 0.66
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 21,
+          "lift": 7.21,
+          "depth": 1.43
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 26,
+          "lift": 2.48,
+          "depth": 1.27
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 58,
+          "lift": 1.26,
+          "depth": 2.08
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 113,
+          "lift": 0.63,
+          "depth": 2.1
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 15,
+          "lift": 0.52,
+          "depth": 1.83
+        },
+        {
+          "outlet": "hindustan_times",
+          "stories": 12,
+          "lift": 0.31,
+          "depth": 1.98
+        }
+      ]
+    },
+    {
+      "topic_id": 35,
+      "name": "Pannun Assassination Plot",
+      "category": "india_image",
+      "start": "2023-11-29",
+      "end": "2026-12-31",
+      "stories": 715,
+      "outlets": 17,
+      "hhi": 0.267,
+      "effective_outlets": 3.7,
+      "median_words": 609,
+      "top_outlets": [
+        [
+          "the_print",
+          327
+        ],
+        [
+          "opindia-com",
+          133
+        ],
+        [
+          "siasat",
+          84
+        ],
+        [
+          "the_wire",
+          40
+        ],
+        [
+          "the_quint",
+          40
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "deccan_herald",
+          "stories": 13,
+          "lift": 58.11,
+          "depth": 1.57
+        },
+        {
+          "outlet": "the_print",
+          "stories": 327,
+          "lift": 36.74,
+          "depth": 0.96
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 133,
+          "lift": 27.91,
+          "depth": 1.26
+        },
+        {
+          "outlet": "siasat",
+          "stories": 84,
+          "lift": 11.47,
+          "depth": 1.08
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 40,
+          "lift": 1.52,
+          "depth": 0.72
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 40,
+          "lift": 0.91,
+          "depth": 1.6
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 29,
+          "lift": 0.17,
+          "depth": 1.96
+        },
+        {
+          "outlet": "toi",
+          "stories": 13,
+          "lift": 0.06,
+          "depth": 1.15
+        }
+      ]
+    },
+    {
+      "topic_id": 1,
+      "name": "Pokhran Nuclear Tests",
+      "category": "national_security",
+      "start": "1998-05-11",
+      "end": "1998-05-13",
+      "stories": 640,
+      "outlets": 12,
+      "hhi": 0.611,
+      "effective_outlets": 1.6,
+      "median_words": 595,
+      "top_outlets": [
+        [
+          "rediff",
+          492
+        ],
+        [
+          "the_tribune",
+          84
+        ],
+        [
+          "toi",
+          26
+        ],
+        [
+          "outlook",
+          21
+        ],
+        [
+          "the_statesman",
+          7
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "rediff",
+          "stories": 492,
+          "lift": 0.77,
+          "depth": 1.27
+        }
+      ]
+    },
+    {
+      "topic_id": 36,
+      "name": "Press Freedom Rankings",
+      "category": "india_image",
+      "start": "2014-01-01",
+      "end": "2026-12-31",
+      "stories": 640,
+      "outlets": 27,
+      "hhi": 0.16,
+      "effective_outlets": 6.2,
+      "median_words": 803,
+      "top_outlets": [
+        [
+          "opindia-com",
+          141
+        ],
+        [
+          "the_print",
+          138
+        ],
+        [
+          "siasat",
+          134
+        ],
+        [
+          "countercurrents",
+          77
+        ],
+        [
+          "alt_news",
+          42
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "siasat",
+          "stories": 134,
+          "lift": 23.65,
+          "depth": 1.38
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 141,
+          "lift": 14.71,
+          "depth": 1.9
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 42,
+          "lift": 14.09,
+          "depth": 1.63
+        },
+        {
+          "outlet": "the_print",
+          "stories": 138,
+          "lift": 11.38,
+          "depth": 0.81
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 77,
+          "lift": 3.75,
+          "depth": 1.23
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 14,
+          "lift": 0.61,
+          "depth": 1.09
+        },
+        {
+          "outlet": "hindustan_times",
+          "stories": 12,
+          "lift": 0.38,
+          "depth": 1.58
+        },
+        {
+          "outlet": "ani",
+          "stories": 16,
+          "lift": 0.33,
+          "depth": 0.97
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 19,
+          "lift": 0.17,
+          "depth": 2.04
+        }
+      ]
+    },
+    {
+      "topic_id": 7,
+      "name": "Narendra Modi PM Candidacy",
+      "category": "politics",
+      "start": "2013-06-01",
+      "end": "2014-05-16",
+      "stories": 634,
+      "outlets": 21,
+      "hhi": 0.275,
+      "effective_outlets": 3.6,
+      "median_words": 428,
+      "top_outlets": [
+        [
+          "toi",
+          244
+        ],
+        [
+          "the_hindu",
+          214
+        ],
+        [
+          "scroll",
+          65
+        ],
+        [
+          "rediff",
+          16
+        ],
+        [
+          "hindustan_times",
+          15
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "scroll",
+          "stories": 65,
+          "lift": 6.43,
+          "depth": 0.76
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 13,
+          "lift": 3.88,
+          "depth": 1.28
+        },
+        {
+          "outlet": "toi",
+          "stories": 244,
+          "lift": 3.8,
+          "depth": 1.09
+        },
+        {
+          "outlet": "ndtv",
+          "stories": 14,
+          "lift": 2.29,
+          "depth": 1.05
+        },
+        {
+          "outlet": "tehelka",
+          "stories": 10,
+          "lift": 1.48,
+          "depth": 1.87
+        },
+        {
+          "outlet": "dna_india",
+          "stories": 10,
+          "lift": 1.25,
+          "depth": 1.71
+        },
+        {
+          "outlet": "hindustan_times",
+          "stories": 15,
+          "lift": 1.17,
+          "depth": 0.88
+        },
+        {
+          "outlet": "rediff",
+          "stories": 16,
+          "lift": 0.57,
+          "depth": 1.37
+        },
+        {
+          "outlet": "the_hindu",
+          "stories": 214,
+          "lift": 0.48,
+          "depth": 0.98
+        }
+      ]
+    },
+    {
+      "topic_id": 26,
+      "name": "Manipur Ethnic Violence",
+      "category": "communal",
+      "start": "2023-05-03",
+      "end": "2025-12-31",
+      "stories": 634,
+      "outlets": 20,
+      "hhi": 0.181,
+      "effective_outlets": 5.5,
+      "median_words": 455,
+      "top_outlets": [
+        [
+          "opindia-com",
+          152
+        ],
+        [
+          "siasat",
+          151
+        ],
+        [
+          "the_print",
+          150
+        ],
+        [
+          "countercurrents",
+          36
+        ],
+        [
+          "the_tribune",
+          35
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "the_tribune",
+          "stories": 35,
+          "lift": 13.38,
+          "depth": 1.84
+        },
+        {
+          "outlet": "the_print",
+          "stories": 150,
+          "lift": 11.75,
+          "depth": 0.58
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 152,
+          "lift": 11.48,
+          "depth": 0.9
+        },
+        {
+          "outlet": "siasat",
+          "stories": 151,
+          "lift": 9.96,
+          "depth": 0.83
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 22,
+          "lift": 4.7,
+          "depth": 1.04
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 36,
+          "lift": 1.46,
+          "depth": 1.28
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 12,
+          "lift": 0.52,
+          "depth": 1.28
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 15,
+          "lift": 0.21,
+          "depth": 1.92
+        },
+        {
+          "outlet": "toi",
+          "stories": 13,
+          "lift": 0.14,
+          "depth": 0.79
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 31,
+          "lift": 0.12,
+          "depth": 1.74
+        }
+      ]
+    },
+    {
+      "topic_id": 34,
+      "name": "Canada Nijjar Killing Row",
+      "category": "india_image",
+      "start": "2023-06-18",
+      "end": "2025-12-31",
+      "stories": 632,
+      "outlets": 20,
+      "hhi": 0.143,
+      "effective_outlets": 7.0,
+      "median_words": 607,
+      "top_outlets": [
+        [
+          "the_print",
+          125
+        ],
+        [
+          "siasat",
+          124
+        ],
+        [
+          "opindia-com",
+          118
+        ],
+        [
+          "the_quint",
+          66
+        ],
+        [
+          "indian_express",
+          64
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "the_print",
+          "stories": 125,
+          "lift": 10.68,
+          "depth": 0.95
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 118,
+          "lift": 9.31,
+          "depth": 1.08
+        },
+        {
+          "outlet": "siasat",
+          "stories": 124,
+          "lift": 8.14,
+          "depth": 1.06
+        },
+        {
+          "outlet": "the_tribune",
+          "stories": 10,
+          "lift": 4.51,
+          "depth": 1.85
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 53,
+          "lift": 2.31,
+          "depth": 0.79
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 66,
+          "lift": 0.92,
+          "depth": 2.01
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 11,
+          "lift": 0.47,
+          "depth": 1.21
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 64,
+          "lift": 0.25,
+          "depth": 1.65
+        },
+        {
+          "outlet": "toi",
+          "stories": 15,
+          "lift": 0.16,
+          "depth": 1.17
+        }
+      ]
+    },
+    {
+      "topic_id": 30,
+      "name": "Church Attacks and Christian Persecution",
+      "category": "communal",
+      "start": "2014-01-01",
+      "end": "2026-12-31",
+      "stories": 548,
+      "outlets": 12,
+      "hhi": 0.24,
+      "effective_outlets": 4.2,
+      "median_words": 585,
+      "top_outlets": [
+        [
+          "opindia-com",
+          158
+        ],
+        [
+          "siasat",
+          148
+        ],
+        [
+          "the_print",
+          147
+        ],
+        [
+          "alt_news",
+          53
+        ],
+        [
+          "countercurrents",
+          25
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "siasat",
+          "stories": 148,
+          "lift": 30.5,
+          "depth": 1.11
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 53,
+          "lift": 20.77,
+          "depth": 1.05
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 158,
+          "lift": 19.25,
+          "depth": 0.88
+        },
+        {
+          "outlet": "the_print",
+          "stories": 147,
+          "lift": 14.16,
+          "depth": 0.97
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 25,
+          "lift": 1.42,
+          "depth": 0.94
+        }
+      ]
+    },
+    {
+      "topic_id": 39,
+      "name": "G20 New Delhi Summit",
+      "category": "india_image",
+      "start": "2023-09-01",
+      "end": "2023-10-31",
+      "stories": 545,
+      "outlets": 15,
+      "hhi": 0.188,
+      "effective_outlets": 5.3,
+      "median_words": 551,
+      "top_outlets": [
+        [
+          "siasat",
+          150
+        ],
+        [
+          "opindia-com",
+          135
+        ],
+        [
+          "indian_express",
+          95
+        ],
+        [
+          "the_tribune",
+          63
+        ],
+        [
+          "hindustan_times",
+          35
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "indian_express",
+          "stories": 95,
+          "lift": 55.02,
+          "depth": 2.21
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 21,
+          "lift": 1.3,
+          "depth": 2.42
+        },
+        {
+          "outlet": "siasat",
+          "stories": 150,
+          "lift": 1.25,
+          "depth": 0.73
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 135,
+          "lift": 1.14,
+          "depth": 0.98
+        },
+        {
+          "outlet": "the_tribune",
+          "stories": 63,
+          "lift": 1.13,
+          "depth": 1.84
+        },
+        {
+          "outlet": "toi",
+          "stories": 11,
+          "lift": 0.64,
+          "depth": 1.24
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 14,
+          "lift": 0.17,
+          "depth": 1.51
+        }
+      ]
+    },
+    {
+      "topic_id": 5,
+      "name": "Anna Hazare Anti-Corruption Movement",
+      "category": "politics",
+      "start": "2011-04-05",
+      "end": "2011-12-28",
+      "stories": 528,
+      "outlets": 13,
+      "hhi": 0.385,
+      "effective_outlets": 2.6,
+      "median_words": 380,
+      "top_outlets": [
+        [
+          "the_hindu",
+          298
+        ],
+        [
+          "toi",
+          122
+        ],
+        [
+          "ndtv",
+          58
+        ],
+        [
+          "dna_india",
+          9
+        ],
+        [
+          "hindustan_times",
+          9
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "toi",
+          "stories": 122,
+          "lift": 2.35,
+          "depth": 0.93
+        },
+        {
+          "outlet": "the_hindu",
+          "stories": 298,
+          "lift": 1.17,
+          "depth": 1.12
+        },
+        {
+          "outlet": "ndtv",
+          "stories": 58,
+          "lift": 0.73,
+          "depth": 1.19
+        }
+      ]
+    },
+    {
+      "topic_id": 27,
+      "name": "Gyanvapi Mosque Dispute",
+      "category": "communal",
+      "start": "2021-08-01",
+      "end": "2026-12-31",
+      "stories": 522,
+      "outlets": 18,
+      "hhi": 0.115,
+      "effective_outlets": 8.7,
+      "median_words": 558,
+      "top_outlets": [
+        [
+          "indian_express",
+          101
+        ],
+        [
+          "opindia-com",
+          90
+        ],
+        [
+          "the_print",
+          58
+        ],
+        [
+          "siasat",
+          57
+        ],
+        [
+          "deccan_herald",
+          51
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "newslaundry",
+          "stories": 18,
+          "lift": 117.09,
+          "depth": 0.67
+        },
+        {
+          "outlet": "deccan_herald",
+          "stories": 51,
+          "lift": 37.79,
+          "depth": 1.43
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 90,
+          "lift": 13.34,
+          "depth": 0.91
+        },
+        {
+          "outlet": "scroll",
+          "stories": 14,
+          "lift": 10.71,
+          "depth": 1.15
+        },
+        {
+          "outlet": "siasat",
+          "stories": 57,
+          "lift": 9.65,
+          "depth": 0.65
+        },
+        {
+          "outlet": "the_print",
+          "stories": 58,
+          "lift": 7.66,
+          "depth": 0.55
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 11,
+          "lift": 4.58,
+          "depth": 1.67
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 47,
+          "lift": 2.57,
+          "depth": 0.82
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 25,
+          "lift": 1.65,
+          "depth": 1.14
+        },
+        {
+          "outlet": "the_tribune",
+          "stories": 11,
+          "lift": 1.47,
+          "depth": 1.83
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 101,
+          "lift": 0.88,
+          "depth": 1.81
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 14,
+          "lift": 0.46,
+          "depth": 2.54
+        }
+      ]
+    },
+    {
+      "topic_id": 40,
+      "name": "Religious Freedom Reports on India",
+      "category": "india_image",
+      "start": "2016-01-01",
+      "end": "2026-12-31",
+      "stories": 509,
+      "outlets": 15,
+      "hhi": 0.223,
+      "effective_outlets": 4.5,
+      "median_words": 650,
+      "top_outlets": [
+        [
+          "opindia-com",
+          148
+        ],
+        [
+          "siasat",
+          130
+        ],
+        [
+          "the_print",
+          127
+        ],
+        [
+          "countercurrents",
+          42
+        ],
+        [
+          "alt_news",
+          31
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "siasat",
+          "stories": 130,
+          "lift": 26.61,
+          "depth": 1.1
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 148,
+          "lift": 17.95,
+          "depth": 1.46
+        },
+        {
+          "outlet": "the_print",
+          "stories": 127,
+          "lift": 12.15,
+          "depth": 0.76
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 31,
+          "lift": 12.06,
+          "depth": 1.63
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 42,
+          "lift": 2.38,
+          "depth": 1.03
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 10,
+          "lift": 0.1,
+          "depth": 1.59
+        }
+      ]
+    },
+    {
+      "topic_id": 33,
+      "name": "Hindenburg Adani Report",
+      "category": "india_image",
+      "start": "2023-01-24",
+      "end": "2024-12-31",
+      "stories": 504,
+      "outlets": 23,
+      "hhi": 0.095,
+      "effective_outlets": 10.5,
+      "median_words": 553,
+      "top_outlets": [
+        [
+          "opindia-com",
+          76
+        ],
+        [
+          "the_print",
+          67
+        ],
+        [
+          "siasat",
+          66
+        ],
+        [
+          "hindustan_times",
+          59
+        ],
+        [
+          "the_wire",
+          40
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "ndtv",
+          "stories": 10,
+          "lift": 359.5,
+          "depth": 1.32
+        },
+        {
+          "outlet": "newslaundry",
+          "stories": 23,
+          "lift": 25.84,
+          "depth": 0.94
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 40,
+          "lift": 14.1,
+          "depth": 0.79
+        },
+        {
+          "outlet": "deccan_herald",
+          "stories": 22,
+          "lift": 4.6,
+          "depth": 0.71
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 76,
+          "lift": 2.59,
+          "depth": 1.37
+        },
+        {
+          "outlet": "siasat",
+          "stories": 66,
+          "lift": 2.53,
+          "depth": 0.99
+        },
+        {
+          "outlet": "the_print",
+          "stories": 67,
+          "lift": 2.39,
+          "depth": 0.63
+        },
+        {
+          "outlet": "the_hindu",
+          "stories": 17,
+          "lift": 2.14,
+          "depth": 1.93
+        },
+        {
+          "outlet": "hindustan_times",
+          "stories": 59,
+          "lift": 0.75,
+          "depth": 0.84
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 34,
+          "lift": 0.56,
+          "depth": 1.31
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 34,
+          "lift": 0.4,
+          "depth": 1.22
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 21,
+          "lift": 0.21,
+          "depth": 1.9
+        }
+      ]
+    },
+    {
+      "topic_id": 42,
+      "name": "Indian Diaspora and Foreign Elections",
+      "category": "india_image",
+      "start": "2019-01-01",
+      "end": "2026-12-31",
+      "stories": 497,
+      "outlets": 20,
+      "hhi": 0.269,
+      "effective_outlets": 3.7,
+      "median_words": 667,
+      "top_outlets": [
+        [
+          "the_print",
+          191
+        ],
+        [
+          "opindia-com",
+          164
+        ],
+        [
+          "siasat",
+          43
+        ],
+        [
+          "indian_express",
+          22
+        ],
+        [
+          "the_quint",
+          14
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "opindia-com",
+          "stories": 164,
+          "lift": 20.35,
+          "depth": 1.02
+        },
+        {
+          "outlet": "the_print",
+          "stories": 191,
+          "lift": 18.02,
+          "depth": 0.98
+        },
+        {
+          "outlet": "siasat",
+          "stories": 43,
+          "lift": 8.67,
+          "depth": 1.42
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 11,
+          "lift": 4.5,
+          "depth": 0.85
+        },
+        {
+          "outlet": "outlook",
+          "stories": 11,
+          "lift": 3.7,
+          "depth": 0.99
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 14,
+          "lift": 0.46,
+          "depth": 2.64
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 22,
+          "lift": 0.22,
+          "depth": 2.28
+        }
+      ]
+    },
+    {
+      "topic_id": 37,
+      "name": "Democracy Index Downgrades",
+      "category": "india_image",
+      "start": "2018-01-01",
+      "end": "2026-12-31",
+      "stories": 480,
+      "outlets": 12,
+      "hhi": 0.232,
+      "effective_outlets": 4.3,
+      "median_words": 881,
+      "top_outlets": [
+        [
+          "opindia-com",
+          133
+        ],
+        [
+          "siasat",
+          129
+        ],
+        [
+          "the_print",
+          128
+        ],
+        [
+          "countercurrents",
+          48
+        ],
+        [
+          "the_wire",
+          15
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "siasat",
+          "stories": 129,
+          "lift": 27.04,
+          "depth": 1.39
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 133,
+          "lift": 16.78,
+          "depth": 1.96
+        },
+        {
+          "outlet": "the_print",
+          "stories": 128,
+          "lift": 12.55,
+          "depth": 1.16
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 12,
+          "lift": 4.95,
+          "depth": 1.29
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 48,
+          "lift": 2.94,
+          "depth": 1.49
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 15,
+          "lift": 0.79,
+          "depth": 1.68
+        }
+      ]
+    },
+    {
+      "topic_id": 2,
+      "name": "Gujarat Riots",
+      "category": "communal",
+      "start": "2002-02-27",
+      "end": "2002-03-01",
+      "stories": 374,
+      "outlets": 10,
+      "hhi": 0.319,
+      "effective_outlets": 3.1,
+      "median_words": 461,
+      "top_outlets": [
+        [
+          "the_tribune",
+          190
+        ],
+        [
+          "toi",
+          69
+        ],
+        [
+          "the_hindu",
+          45
+        ],
+        [
+          "rediff",
+          38
+        ],
+        [
+          "tehelka",
+          9
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "the_tribune",
+          "stories": 190,
+          "lift": 0.75,
+          "depth": 1.93
+        },
+        {
+          "outlet": "the_hindu",
+          "stories": 45,
+          "lift": 0.49,
+          "depth": 1.36
+        }
+      ]
+    },
+    {
+      "topic_id": 14,
+      "name": "Farm Laws Protests",
+      "category": "economic_reform",
+      "start": "2020-09-01",
+      "end": "2021-11-19",
+      "stories": 358,
+      "outlets": 17,
+      "hhi": 0.434,
+      "effective_outlets": 2.3,
+      "median_words": 1021,
+      "top_outlets": [
+        [
+          "countercurrents",
+          225
+        ],
+        [
+          "toi",
+          67
+        ],
+        [
+          "opindia-com",
+          11
+        ],
+        [
+          "ndtv",
+          10
+        ],
+        [
+          "the_hindu",
+          8
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "countercurrents",
+          "stories": 225,
+          "lift": 2.43,
+          "depth": 1.24
+        },
+        {
+          "outlet": "toi",
+          "stories": 67,
+          "lift": 1.01,
+          "depth": 0.94
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 11,
+          "lift": 0.29,
+          "depth": 1.61
+        },
+        {
+          "outlet": "ndtv",
+          "stories": 10,
+          "lift": 0.24,
+          "depth": 1.24
+        }
+      ]
+    },
+    {
+      "topic_id": 23,
+      "name": "Tablighi Jamaat Controversy",
+      "category": "communal",
+      "start": "2020-03-30",
+      "end": "2021-03-31",
+      "stories": 358,
+      "outlets": 10,
+      "hhi": 0.517,
+      "effective_outlets": 1.9,
+      "median_words": 521,
+      "top_outlets": [
+        [
+          "opindia-com",
+          253
+        ],
+        [
+          "alt_news",
+          33
+        ],
+        [
+          "countercurrents",
+          22
+        ],
+        [
+          "toi",
+          21
+        ],
+        [
+          "the_hindu",
+          10
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "opindia-com",
+          "stories": 253,
+          "lift": 4.4,
+          "depth": 0.74
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 33,
+          "lift": 4.16,
+          "depth": 0.95
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 22,
+          "lift": 0.38,
+          "depth": 1.31
+        },
+        {
+          "outlet": "toi",
+          "stories": 21,
+          "lift": 0.36,
+          "depth": 0.67
+        },
+        {
+          "outlet": "the_hindu",
+          "stories": 10,
+          "lift": 0.22,
+          "depth": 1.19
+        }
+      ]
+    },
+    {
+      "topic_id": 11,
+      "name": "Article 370 Abrogation",
+      "category": "politics",
+      "start": "2019-08-05",
+      "end": "2019-08-05",
+      "stories": 356,
+      "outlets": 19,
+      "hhi": 0.148,
+      "effective_outlets": 6.8,
+      "median_words": 766,
+      "top_outlets": [
+        [
+          "the_print",
+          92
+        ],
+        [
+          "the_wire",
+          80
+        ],
+        [
+          "the_quint",
+          38
+        ],
+        [
+          "deccan_herald",
+          28
+        ],
+        [
+          "toi",
+          23
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "the_wire",
+          "stories": 80,
+          "lift": 4.72,
+          "depth": 1.0
+        },
+        {
+          "outlet": "toi",
+          "stories": 23,
+          "lift": 1.36,
+          "depth": 0.9
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 22,
+          "lift": 1.3,
+          "depth": 1.64
+        },
+        {
+          "outlet": "the_print",
+          "stories": 92,
+          "lift": 0.9,
+          "depth": 1.28
+        },
+        {
+          "outlet": "deccan_herald",
+          "stories": 28,
+          "lift": 0.55,
+          "depth": 1.5
+        },
+        {
+          "outlet": "hindustan_times",
+          "stories": 14,
+          "lift": 0.41,
+          "depth": 1.67
+        },
+        {
+          "outlet": "the_hindu",
+          "stories": 11,
+          "lift": 0.22,
+          "depth": 1.38
+        }
+      ]
+    },
+    {
+      "topic_id": 8,
+      "name": "Demonetisation",
+      "category": "economic_reform",
+      "start": "2016-11-08",
+      "end": "2016-12-30",
+      "stories": 354,
+      "outlets": 17,
+      "hhi": 0.461,
+      "effective_outlets": 2.2,
+      "median_words": 737,
+      "top_outlets": [
+        [
+          "the_quint",
+          236
+        ],
+        [
+          "ndtv",
+          34
+        ],
+        [
+          "frontline",
+          15
+        ],
+        [
+          "countercurrents",
+          14
+        ],
+        [
+          "toi",
+          12
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "the_quint",
+          "stories": 236,
+          "lift": 204.67,
+          "depth": 1.48
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 11,
+          "lift": 1.19,
+          "depth": 1.67
+        },
+        {
+          "outlet": "frontline",
+          "stories": 15,
+          "lift": 1.0,
+          "depth": 1.39
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 14,
+          "lift": 0.32,
+          "depth": 1.56
+        },
+        {
+          "outlet": "ndtv",
+          "stories": 34,
+          "lift": 0.16,
+          "depth": 1.72
+        }
+      ]
+    },
+    {
+      "topic_id": 10,
+      "name": "Pulwama Attack",
+      "category": "national_security",
+      "start": "2019-02-14",
+      "end": "2019-02-26",
+      "stories": 347,
+      "outlets": 19,
+      "hhi": 0.192,
+      "effective_outlets": 5.2,
+      "median_words": 684,
+      "top_outlets": [
+        [
+          "the_print",
+          129
+        ],
+        [
+          "toi",
+          50
+        ],
+        [
+          "the_wire",
+          49
+        ],
+        [
+          "deccan_herald",
+          25
+        ],
+        [
+          "ndtv",
+          18
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "ndtv",
+          "stories": 18,
+          "lift": 5.58,
+          "depth": 4.42
+        },
+        {
+          "outlet": "the_print",
+          "stories": 129,
+          "lift": 2.42,
+          "depth": 1.3
+        },
+        {
+          "outlet": "deccan_herald",
+          "stories": 25,
+          "lift": 1.55,
+          "depth": 1.2
+        },
+        {
+          "outlet": "livemint",
+          "stories": 13,
+          "lift": 1.34,
+          "depth": 0.74
+        },
+        {
+          "outlet": "toi",
+          "stories": 50,
+          "lift": 1.15,
+          "depth": 0.81
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 49,
+          "lift": 0.71,
+          "depth": 1.15
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 15,
+          "lift": 0.58,
+          "depth": 1.69
+        }
+      ]
+    },
+    {
+      "topic_id": 9,
+      "name": "GST Implementation",
+      "category": "economic_reform",
+      "start": "2017-07-01",
+      "end": "2017-07-01",
+      "stories": 338,
+      "outlets": 20,
+      "hhi": 0.103,
+      "effective_outlets": 9.7,
+      "median_words": 570,
+      "top_outlets": [
+        [
+          "livemint",
+          54
+        ],
+        [
+          "rediff",
+          50
+        ],
+        [
+          "toi",
+          48
+        ],
+        [
+          "hindustan_times",
+          39
+        ],
+        [
+          "the_quint",
+          33
+        ]
+      ],
+      "outlet_lift": []
+    },
+    {
+      "topic_id": 32,
+      "name": "BBC Modi Documentary Row",
+      "category": "india_image",
+      "start": "2023-01-17",
+      "end": "2023-12-31",
+      "stories": 308,
+      "outlets": 11,
+      "hhi": 0.364,
+      "effective_outlets": 2.7,
+      "median_words": 682,
+      "top_outlets": [
+        [
+          "the_print",
+          139
+        ],
+        [
+          "opindia-com",
+          121
+        ],
+        [
+          "countercurrents",
+          21
+        ],
+        [
+          "alt_news",
+          6
+        ],
+        [
+          "the_tribune",
+          6
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "the_print",
+          "stories": 139,
+          "lift": 3.58,
+          "depth": 0.86
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 121,
+          "lift": 2.52,
+          "depth": 1.02
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 21,
+          "lift": 0.27,
+          "depth": 1.06
+        }
+      ]
+    },
+    {
+      "topic_id": 21,
+      "name": "Cow Vigilantism and Lynchings",
+      "category": "communal",
+      "start": "2015-09-28",
+      "end": "2019-12-31",
+      "stories": 293,
+      "outlets": 18,
+      "hhi": 0.19,
+      "effective_outlets": 5.3,
+      "median_words": 844,
+      "top_outlets": [
+        [
+          "opindia-com",
+          107
+        ],
+        [
+          "countercurrents",
+          37
+        ],
+        [
+          "the_wire",
+          37
+        ],
+        [
+          "the_print",
+          30
+        ],
+        [
+          "alt_news",
+          30
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "opindia-com",
+          "stories": 107,
+          "lift": 33.18,
+          "depth": 1.13
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 30,
+          "lift": 25.9,
+          "depth": 1.11
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 37,
+          "lift": 3.49,
+          "depth": 1.3
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 37,
+          "lift": 1.88,
+          "depth": 1.05
+        },
+        {
+          "outlet": "the_print",
+          "stories": 30,
+          "lift": 1.62,
+          "depth": 1.38
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 11,
+          "lift": 0.15,
+          "depth": 0.79
+        }
+      ]
+    },
+    {
+      "topic_id": 25,
+      "name": "Prophet Remarks Row",
+      "category": "communal",
+      "start": "2022-05-26",
+      "end": "2022-12-31",
+      "stories": 265,
+      "outlets": 12,
+      "hhi": 0.662,
+      "effective_outlets": 1.5,
+      "median_words": 621,
+      "top_outlets": [
+        [
+          "opindia-com",
+          214
+        ],
+        [
+          "alt_news",
+          21
+        ],
+        [
+          "countercurrents",
+          16
+        ],
+        [
+          "the_quint",
+          3
+        ],
+        [
+          "the_tribune",
+          3
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "opindia-com",
+          "stories": 214,
+          "lift": 3.2,
+          "depth": 0.86
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 21,
+          "lift": 2.38,
+          "depth": 1.12
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 16,
+          "lift": 0.16,
+          "depth": 1.13
+        }
+      ]
+    },
+    {
+      "topic_id": 22,
+      "name": "Delhi Riots 2020",
+      "category": "communal",
+      "start": "2020-02-23",
+      "end": "2020-12-31",
+      "stories": 263,
+      "outlets": 11,
+      "hhi": 0.469,
+      "effective_outlets": 2.1,
+      "median_words": 573,
+      "top_outlets": [
+        [
+          "opindia-com",
+          172
+        ],
+        [
+          "alt_news",
+          42
+        ],
+        [
+          "countercurrents",
+          32
+        ],
+        [
+          "the_quint",
+          4
+        ],
+        [
+          "the_hindu",
+          3
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "alt_news",
+          "stories": 42,
+          "lift": 5.11,
+          "depth": 0.71
+        },
+        {
+          "outlet": "opindia-com",
+          "stories": 172,
+          "lift": 3.87,
+          "depth": 0.78
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 32,
+          "lift": 1.31,
+          "depth": 1.33
+        }
+      ]
+    },
+    {
+      "topic_id": 24,
+      "name": "Karnataka Hijab Row",
+      "category": "communal",
+      "start": "2022-01-01",
+      "end": "2022-12-31",
+      "stories": 231,
+      "outlets": 10,
+      "hhi": 0.63,
+      "effective_outlets": 1.6,
+      "median_words": 610,
+      "top_outlets": [
+        [
+          "opindia-com",
+          181
+        ],
+        [
+          "alt_news",
+          25
+        ],
+        [
+          "countercurrents",
+          15
+        ],
+        [
+          "the_quint",
+          3
+        ],
+        [
+          "toi",
+          2
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "opindia-com",
+          "stories": 181,
+          "lift": 7.17,
+          "depth": 0.88
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 25,
+          "lift": 6.32,
+          "depth": 0.76
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 15,
+          "lift": 0.33,
+          "depth": 1.11
+        }
+      ]
+    },
+    {
+      "topic_id": 38,
+      "name": "Farmers Protest International Reaction",
+      "category": "india_image",
+      "start": "2021-02-01",
+      "end": "2021-12-31",
+      "stories": 229,
+      "outlets": 3,
+      "hhi": 0.877,
+      "effective_outlets": 1.1,
+      "median_words": 696,
+      "top_outlets": [
+        [
+          "opindia-com",
+          214
+        ],
+        [
+          "alt_news",
+          14
+        ],
+        [
+          "countercurrents",
+          1
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "opindia-com",
+          "stories": 214,
+          "lift": 9.12,
+          "depth": 1.02
+        },
+        {
+          "outlet": "alt_news",
+          "stories": 14,
+          "lift": 4.21,
+          "depth": 0.68
+        }
+      ]
+    },
+    {
+      "topic_id": 17,
+      "name": "Electoral Bonds",
+      "category": "politics",
+      "start": "2024-02-15",
+      "end": "2024-04-12",
+      "stories": 207,
+      "outlets": 11,
+      "hhi": 0.259,
+      "effective_outlets": 3.9,
+      "median_words": 1116,
+      "top_outlets": [
+        [
+          "countercurrents",
+          84
+        ],
+        [
+          "the_wire",
+          45
+        ],
+        [
+          "indian_express",
+          39
+        ],
+        [
+          "the_quint",
+          21
+        ],
+        [
+          "hindustan_times",
+          4
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "indian_express",
+          "stories": 39,
+          "lift": 50.21,
+          "depth": 2.47
+        },
+        {
+          "outlet": "the_wire",
+          "stories": 45,
+          "lift": 12.87,
+          "depth": 1.27
+        },
+        {
+          "outlet": "the_quint",
+          "stories": 21,
+          "lift": 5.41,
+          "depth": 2.65
+        },
+        {
+          "outlet": "countercurrents",
+          "stories": 84,
+          "lift": 1.34,
+          "depth": 1.34
+        }
+      ]
+    },
+    {
+      "topic_id": 19,
+      "name": "Kandhamal Anti-Christian Violence",
+      "category": "communal",
+      "start": "2008-08-23",
+      "end": "2009-06-30",
+      "stories": 161,
+      "outlets": 8,
+      "hhi": 0.603,
+      "effective_outlets": 1.7,
+      "median_words": 349,
+      "top_outlets": [
+        [
+          "indian_express",
+          124
+        ],
+        [
+          "toi",
+          10
+        ],
+        [
+          "the_hindu",
+          9
+        ],
+        [
+          "sify",
+          5
+        ],
+        [
+          "hindustan_times",
+          5
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "toi",
+          "stories": 10,
+          "lift": 6.24,
+          "depth": 1.25
+        },
+        {
+          "outlet": "indian_express",
+          "stories": 124,
+          "lift": 0.8,
+          "depth": 0.9
+        }
+      ]
+    },
+    {
+      "topic_id": 6,
+      "name": "Nirbhaya Case",
+      "category": "social",
+      "start": "2012-12-16",
+      "end": "2013-09-13",
+      "stories": 148,
+      "outlets": 15,
+      "hhi": 0.293,
+      "effective_outlets": 3.4,
+      "median_words": 585,
+      "top_outlets": [
+        [
+          "the_hindu",
+          62
+        ],
+        [
+          "toi",
+          49
+        ],
+        [
+          "dna_india",
+          8
+        ],
+        [
+          "hindustan_times",
+          6
+        ],
+        [
+          "scroll",
+          6
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "toi",
+          "stories": 49,
+          "lift": 2.41,
+          "depth": 1.61
+        },
+        {
+          "outlet": "the_hindu",
+          "stories": 62,
+          "lift": 0.62,
+          "depth": 1.09
+        }
+      ]
+    },
+    {
+      "topic_id": 3,
+      "name": "India Shining Campaign",
+      "category": "politics",
+      "start": "2003-01-01",
+      "end": "2004-05-13",
+      "stories": 127,
+      "outlets": 12,
+      "hhi": 0.415,
+      "effective_outlets": 2.4,
+      "median_words": 355,
+      "top_outlets": [
+        [
+          "the_tribune",
+          80
+        ],
+        [
+          "the_hindu",
+          9
+        ],
+        [
+          "toi",
+          8
+        ],
+        [
+          "sify",
+          7
+        ],
+        [
+          "rediff",
+          6
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "the_tribune",
+          "stories": 80,
+          "lift": 1.03,
+          "depth": 1.5
+        }
+      ]
+    },
+    {
+      "topic_id": 20,
+      "name": "Muzaffarnagar Riots",
+      "category": "communal",
+      "start": "2013-08-27",
+      "end": "2014-06-30",
+      "stories": 58,
+      "outlets": 8,
+      "hhi": 0.243,
+      "effective_outlets": 4.1,
+      "median_words": 489,
+      "top_outlets": [
+        [
+          "toi",
+          22
+        ],
+        [
+          "the_hindu",
+          16
+        ],
+        [
+          "rediff",
+          6
+        ],
+        [
+          "dna_india",
+          4
+        ],
+        [
+          "the_quint",
+          3
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "toi",
+          "stories": 22,
+          "lift": 3.57,
+          "depth": 1.04
+        },
+        {
+          "outlet": "the_hindu",
+          "stories": 16,
+          "lift": 0.42,
+          "depth": 1.03
+        }
+      ]
+    },
+    {
+      "topic_id": 15,
+      "name": "Pegasus Spyware",
+      "category": "national_security",
+      "start": "2021-07-18",
+      "end": "2021-08-01",
+      "stories": 44,
+      "outlets": 7,
+      "hhi": 0.384,
+      "effective_outlets": 2.6,
+      "median_words": 853,
+      "top_outlets": [
+        [
+          "countercurrents",
+          25
+        ],
+        [
+          "toi",
+          10
+        ],
+        [
+          "opindia-com",
+          3
+        ],
+        [
+          "economic_times",
+          2
+        ],
+        [
+          "rediff",
+          2
+        ]
+      ],
+      "outlet_lift": [
+        {
+          "outlet": "countercurrents",
+          "stories": 25,
+          "lift": 3.41,
+          "depth": 0.94
+        },
+        {
+          "outlet": "toi",
+          "stories": 10,
+          "lift": 0.53,
+          "depth": 1.08
+        }
+      ]
+    },
+    {
+      "topic_id": 18,
+      "name": "Babri Masjid Demolition",
+      "category": "communal",
+      "start": "1992-12-06",
+      "end": "1993-03-31",
+      "stories": 24,
+      "outlets": 3,
+      "hhi": 0.469,
+      "effective_outlets": 2.1,
+      "median_words": 562,
+      "top_outlets": [
+        [
+          "the_hindu",
+          13
+        ],
+        [
+          "toi",
+          10
+        ],
+        [
+          "boom_live",
+          1
+        ]
+      ],
+      "outlet_lift": []
+    }
+  ],
+  "summary": {
+    "topics_total": 43,
+    "topics_with_min_stories": 40,
+    "min_topic_stories": 80,
+    "median_outlets_per_topic": 17.0,
+    "median_effective_outlets": 4.2
+  },
+  "by_category": {
+    "communal": {
+      "topics": 14,
+      "stories": 7669,
+      "median_outlets": 14.5,
+      "median_effective_outlets": 4.8,
+      "median_words": 591
+    },
+    "economic_reform": {
+      "topics": 3,
+      "stories": 1050,
+      "median_outlets": 17,
+      "median_effective_outlets": 2.3,
+      "median_words": 737
+    },
+    "health": {
+      "topics": 1,
+      "stories": 2984,
+      "median_outlets": 28,
+      "median_effective_outlets": 6.1,
+      "median_words": 464
+    },
+    "india_image": {
+      "topics": 12,
+      "stories": 9061,
+      "median_outlets": 18.5,
+      "median_effective_outlets": 4.9,
+      "median_words": 665
+    },
+    "national_security": {
+      "topics": 3,
+      "stories": 2624,
+      "median_outlets": 17,
+      "median_effective_outlets": 1.6,
+      "median_words": 595
+    },
+    "politics": {
+      "topics": 6,
+      "stories": 2821,
+      "median_outlets": 16.0,
+      "median_effective_outlets": 3.8,
+      "median_words": 475
+    },
+    "social": {
+      "topics": 1,
+      "stories": 148,
+      "median_outlets": 15,
+      "median_effective_outlets": 3.4,
+      "median_words": 585
+    }
+  },
+  "outlet_category_lift": [
+    {
+      "outlet": "siasat",
+      "india_image": 10.07,
+      "communal": 12.88
+    },
+    {
+      "outlet": "opindia-com",
+      "india_image": 9.21,
+      "communal": 11.5
+    },
+    {
+      "outlet": "the_print",
+      "india_image": 11.03,
+      "communal": 10.79
+    },
+    {
+      "outlet": "alt_news",
+      "india_image": 4.72,
+      "communal": 5.71
+    },
+    {
+      "outlet": "the_tribune",
+      "india_image": 4.51,
+      "communal": 1.47
+    },
+    {
+      "outlet": "countercurrents",
+      "india_image": 0.81,
+      "communal": 1.44,
+      "politics": 1.34
+    },
+    {
+      "outlet": "the_quint",
+      "india_image": 0.91,
+      "communal": 1.04
+    },
+    {
+      "outlet": "the_wire",
+      "india_image": 0.79,
+      "communal": 1.03,
+      "politics": 4.72
+    },
+    {
+      "outlet": "indian_express",
+      "india_image": 0.22,
+      "communal": 0.63
+    },
+    {
+      "outlet": "the_hindu",
+      "india_image": 2.14,
+      "communal": 0.39,
+      "politics": 0.36
+    },
+    {
+      "outlet": "hindustan_times",
+      "india_image": 0.66,
+      "communal": 0.31,
+      "politics": 1.17
+    },
+    {
+      "outlet": "toi",
+      "india_image": 0.37,
+      "communal": 0.3,
+      "politics": 1.88
+    }
+  ]
+}

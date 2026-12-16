@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+title: "TAREEKH: Three Decades of Indian News with Audited, Evidence-Graded Dates"
+message: "If you use TAREEKH, please cite it as below."
+type: dataset
+version: "1.0"
+date-released: "2026-12-17"
+authors:
+  - family-names: "Banerji Seal"
+    given-names: "Shuvam"
+    email: "sbs22ms076@iiserkol.ac.in"
+    affiliation: "Indian Institute of Science Education and Research Kolkata"
+  - family-names: "Singh"
+    given-names: "Gautam"
+    affiliation: "Indian Institute of Science Education and Research Kolkata"
+  - family-names: "Sajjan"
+    given-names: "Youktik"
+    affiliation: "Indian Institute of Science Education and Research Kolkata"
+license: CC-BY-NC-SA-4.0
+url: "https://huggingface.co/datasets/ShuvBan/tareekh"
+repository-code: "https://github.com/Shuvam-Banerji-Seal/tareekh"
+repository-artifact: "https://huggingface.co/datasets/ShuvBan/tareekh"
+keywords:
+  - news collection
+  - India
+  - temporal information retrieval
+  - document dating
+  - web archives
+  - data provenance
+  - test collection
+preferred-citation:
+  type: conference-paper
+  title: "TAREEKH: Three Decades of Indian News with Audited, Evidence-Graded Dates"
+  authors:
+    - family-names: "Banerji Seal"
+      given-names: "Shuvam"
+    - family-names: "Singh"
+      given-names: "Gautam"
+    - family-names: "Sajjan"
+      given-names: "Youktik"
+  collection-title: "Companion Proceedings of the ACM Web Conference 2027 (under review)"
+  year: 2027

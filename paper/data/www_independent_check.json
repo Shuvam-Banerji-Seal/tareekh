@@ -1,0 +1,569 @@
+[
+ {
+  "macro": "DatMixedMaskedAcc",
+  "paper": "26.2",
+  "recomputed": 26.2,
+  "ok": true,
+  "note": "years no outlet supplies > half"
+ },
+ {
+  "macro": "DatMixedPrior",
+  "paper": "11.1",
+  "recomputed": 11.1,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "DatMixedYears",
+  "paper": "19",
+  "recomputed": 19,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "DatNOutlets",
+  "paper": "18",
+  "recomputed": 18,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "DatNTest",
+  "paper": "5{,}800",
+  "recomputed": 5800,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "DatNYears",
+  "paper": "29",
+  "recomputed": 29,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "DatOutletAcc",
+  "paper": "16.8",
+  "recomputed": 16.8,
+  "ok": true,
+  "note": "outlet prior recomputed (tie-break: earliest year)"
+ },
+ {
+  "macro": "DatTfidfLrMaskedAcc",
+  "paper": "30.9",
+  "recomputed": 30.9,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "DateEvPctEarlierCrawl",
+  "paper": "18.7",
+  "recomputed": 18.7,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "DateEvPctMetadata",
+  "paper": "0.3",
+  "recomputed": 0.3,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "DateEvPctPrintedDateline",
+  "paper": "1.3",
+  "recomputed": 1.3,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "DateEvPctSitemap",
+  "paper": "51.1",
+  "recomputed": 51.1,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "DateEvPctTextFree",
+  "paper": "77.2",
+  "recomputed": 77.2,
+  "ok": true,
+  "note": "URL + sitemap"
+ },
+ {
+  "macro": "DateEvPctUndated",
+  "paper": "2.6",
+  "recomputed": 2.6,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "DateEvPctUrl",
+  "paper": "26.1",
+  "recomputed": 26.1,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "ExclCloudflareLabyrinth",
+  "paper": "6{,}011",
+  "recomputed": 6011,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "ExclFabricated",
+  "paper": "1{,}940",
+  "recomputed": 1940,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "ExclSectionOrIndex",
+  "paper": "7{,}450",
+  "recomputed": 7450,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "ExclSharedBoilerplate",
+  "paper": "2{,}155",
+  "recomputed": 2155,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "JanOneAfter",
+  "paper": "1{,}614",
+  "recomputed": 1614,
+  "ok": true,
+  "note": "stories now dated 1 January"
+ },
+ {
+  "macro": "JudAgreePairs",
+  "paper": "540",
+  "recomputed": 540,
+  "ok": true,
+  "note": "repeat round pairs with a main grade"
+ },
+ {
+  "macro": "JudExactPct",
+  "paper": "90",
+  "recomputed": 90,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "JudKappa",
+  "paper": "0.84",
+  "recomputed": 0.84,
+  "ok": true,
+  "note": "unweighted Cohen's kappa"
+ },
+ {
+  "macro": "JudNdBmTwoFiveNdcg",
+  "paper": "0.563",
+  "recomputed": 0.563,
+  "ok": true,
+  "note": "run nd_bm25"
+ },
+ {
+  "macro": "JudNdDenseNdcg",
+  "paper": "0.535",
+  "recomputed": 0.535,
+  "ok": true,
+  "note": "run nd_dense"
+ },
+ {
+  "macro": "JudNdQwenNdcg",
+  "paper": "0.599",
+  "recomputed": 0.599,
+  "ok": true,
+  "note": "run nd_qwen"
+ },
+ {
+  "macro": "JudNdRmThreeLlmNdcg",
+  "paper": "0.755",
+  "recomputed": 0.755,
+  "ok": true,
+  "note": "run nd_rm3_llm"
+ },
+ {
+  "macro": "JudNdRmThreeNdcg",
+  "paper": "0.530",
+  "recomputed": 0.53,
+  "ok": true,
+  "note": "run nd_rm3"
+ },
+ {
+  "macro": "JudNdRmThreePriorNdcg",
+  "paper": "0.860",
+  "recomputed": 0.86,
+  "ok": true,
+  "note": "run nd_rm3_prior"
+ },
+ {
+  "macro": "JudNdRmThreeTfbNdcg",
+  "paper": "0.548",
+  "recomputed": 0.548,
+  "ok": true,
+  "note": "run nd_rm3_tfb"
+ },
+ {
+  "macro": "JudPoolPairs",
+  "paper": "6{,}044",
+  "recomputed": 6044,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "JudTdBmTwoFiveNdcg",
+  "paper": "0.568",
+  "recomputed": 0.568,
+  "ok": true,
+  "note": "run td_bm25"
+ },
+ {
+  "macro": "JudTdQwenNdcg",
+  "paper": "0.655",
+  "recomputed": 0.655,
+  "ok": true,
+  "note": "run td_qwen"
+ },
+ {
+  "macro": "JudTdRmThreeNdcg",
+  "paper": "0.525",
+  "recomputed": 0.525,
+  "ok": true,
+  "note": "run td_rm3"
+ },
+ {
+  "macro": "JudTdRmThreePriorNdcg",
+  "paper": "0.849",
+  "recomputed": 0.849,
+  "ok": true,
+  "note": "run td_rm3_prior"
+ },
+ {
+  "macro": "JudTdRmThreeTextNdcg",
+  "paper": "0.847",
+  "recomputed": 0.847,
+  "ok": true,
+  "note": "run td_rm3_text"
+ },
+ {
+  "macro": "NCellsThirty",
+  "paper": "434",
+  "recomputed": 434,
+  "ok": true,
+  "note": "(outlet, year) cells with >= 30, 1997-2026"
+ },
+ {
+  "macro": "NDuplicateCaptures",
+  "paper": "40{,}373",
+  "recomputed": 40373,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "NOutletsEnglish",
+  "paper": "72",
+  "recomputed": 72,
+  "ok": true,
+  "note": "majority-English outlets"
+ },
+ {
+  "macro": "NOutletsFifteenYears",
+  "paper": "10",
+  "recomputed": 10,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "NOutletsThousand",
+  "paper": "32",
+  "recomputed": 32,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "NOutletsWithStories",
+  "paper": "83",
+  "recomputed": 83,
+  "ok": true,
+  "note": "outlets other than 'Unknown'"
+ },
+ {
+  "macro": "NReleaseSensitive",
+  "paper": "13{,}412",
+  "recomputed": 13412,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "NRowsExcluded",
+  "paper": "34{,}031",
+  "recomputed": 34031,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "NRowsTotal",
+  "paper": "710{,}369",
+  "recomputed": 710369,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "NStories",
+  "paper": "635{,}965",
+  "recomputed": 635965,
+  "ok": true,
+  "note": "complete, non-duplicate rows"
+ },
+ {
+  "macro": "NStoriesEnglish",
+  "paper": "632{,}703",
+  "recomputed": 632703,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "NWordsMedian",
+  "paper": "373",
+  "recomputed": 373,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "PctAuthored",
+  "paper": "70.1",
+  "recomputed": 70.1,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "PctDated",
+  "paper": "97.4",
+  "recomputed": 97.4,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "PctRecentTwoYears",
+  "paper": "24",
+  "recomputed": 24,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "PctTitled",
+  "paper": "98.7",
+  "recomputed": 98.7,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "PctTopThreeOutlets",
+  "paper": "49",
+  "recomputed": 49,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "RefetchFetched",
+  "paper": "267",
+  "recomputed": 267,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "RefetchSampled",
+  "paper": "300",
+  "recomputed": 300,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "RelRobotsReadable",
+  "paper": "484{,}096",
+  "recomputed": 484096,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "RelRobotsUnread",
+  "paper": "23{,}923",
+  "recomputed": 23923,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "RetNRuns",
+  "paper": "13",
+  "recomputed": 13,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "RetNSubjectAreas",
+  "paper": "9",
+  "recomputed": 9,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "RetNTopics",
+  "paper": "56",
+  "recomputed": 56,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "SrcPctArchive",
+  "paper": "19.8",
+  "recomputed": 19.8,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "SrcPctLive",
+  "paper": "48.7",
+  "recomputed": 48.7,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "SrcPctSitemap",
+  "paper": "31.5",
+  "recomputed": 31.5,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "TrDatingAcc",
+  "paper": "27.9",
+  "recomputed": 27.9,
+  "ok": true,
+  "note": "MiniLM"
+ },
+ {
+  "macro": "TrDatingMixedAcc",
+  "paper": "22.0",
+  "recomputed": 22.0,
+  "ok": true,
+  "note": "MiniLM"
+ },
+ {
+  "macro": "TrDatingModernbertBaseAcc",
+  "paper": "38.4",
+  "recomputed": 38.4,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "TrDatingModernbertBaseMixedAcc",
+  "paper": "31.5",
+  "recomputed": 31.5,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "TrWireModernbertBaseAcc",
+  "paper": "70.3",
+  "recomputed": 70.3,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "WireCharLrMaskedAcc",
+  "paper": "58.1",
+  "recomputed": 58.1,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "WireNPerClass",
+  "paper": "500",
+  "recomputed": 500,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "WireOutletPriorAcc",
+  "paper": "28.1",
+  "recomputed": 28.1,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "WireTfidfLrMaskedAcc",
+  "paper": "59.1",
+  "recomputed": 59.1,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "WireTfidfLrRawAcc",
+  "paper": "63.7",
+  "recomputed": 63.7,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "WordsMillions",
+  "paper": "300",
+  "recomputed": 300,
+  "ok": true,
+  "note": ""
+ },
+ {
+  "macro": "_DatingGoldMatchesTable",
+  "paper": null,
+  "recomputed": 1,
+  "ok": null,
+  "note": "1 if the shipped gold equals dating_examples(test)"
+ },
+ {
+  "macro": "_EventsJsonKeys",
+  "paper": null,
+  "recomputed": 8,
+  "ok": null,
+  "note": ""
+ },
+ {
+  "macro": "_PoolFromRunsTop30",
+  "paper": null,
+  "recomputed": 6044,
+  "ok": null,
+  "note": "union of top-30 of the paper's runs (should equal the qrels)"
+ },
+ {
+  "macro": "_RefetchTextShare>=0.5",
+  "paper": null,
+  "recomputed": 98,
+  "ok": null,
+  "note": ""
+ },
+ {
+  "macro": "_RefetchTextShare>=0.8",
+  "paper": null,
+  "recomputed": 98,
+  "ok": null,
+  "note": ""
+ },
+ {
+  "macro": "_RefetchTextShare>=0.9",
+  "paper": null,
+  "recomputed": 98,
+  "ok": null,
+  "note": ""
+ },
+ {
+  "macro": "_WireGoldMatchesTable",
+  "paper": null,
+  "recomputed": 1,
+  "ok": null,
+  "note": "1 if the shipped gold equals wire_examples(test)"
+ }
+]

@@ -1,0 +1,238 @@
+"""Catalogue of tracked events: name, category, window, and matching keywords.
+
+Shared by link_articles.py (tagging the existing corpus) and
+collect_topic_articles.py (fetching new coverage), so a topic is defined once.
+
+`window` is the period the event was actually in the news, used both to bound
+collection and to reject keyword matches from long before the event existed.
+`scope` marks whether a topic is about events inside India ("domestic") or about
+how India is seen from outside ("international").
+"""
+
+TOPICS = [
+    # ---------------------------------------------------------------- religion
+    {
+        "name": "Babri Masjid Demolition",
+        "category": "communal",
+        "start": "1992-12-06", "end": "1993-03-31",
+        "description": "Demolition of the Babri Masjid in Ayodhya and the riots that followed",
+        "keywords": ["babri masjid", "babri demolition", "ayodhya demolition", "kar sevak"],
+        "scope": "domestic",
+    },
+    {
+        "name": "Kandhamal Anti-Christian Violence",
+        "category": "communal",
+        "start": "2008-08-23", "end": "2009-06-30",
+        "description": "Anti-Christian violence in Kandhamal, Odisha after the killing of Swami Laxmanananda",
+        "keywords": ["kandhamal", "anti-christian violence", "laxmanananda"],
+        "scope": "domestic",
+    },
+    {
+        "name": "Muzaffarnagar Riots",
+        "category": "communal",
+        "start": "2013-08-27", "end": "2014-06-30",
+        "description": "Communal riots in Muzaffarnagar and Shamli districts of Uttar Pradesh",
+        "keywords": ["muzaffarnagar riot", "muzaffarnagar violence", "muzaffarnagar clash"],
+        "scope": "domestic",
+    },
+    {
+        "name": "Cow Vigilantism and Lynchings",
+        "category": "communal",
+        "start": "2015-09-28", "end": "2019-12-31",
+        "description": "Dadri lynching and the wider wave of cow-protection vigilante violence",
+        "keywords": ["cow vigilant", "gau rakshak", "dadri lynching", "lynching over beef",
+                      "beef lynching", "mob lynching"],
+        "scope": "domestic",
+    },
+    {
+        "name": "Delhi Riots 2020",
+        "category": "communal",
+        "start": "2020-02-23", "end": "2020-12-31",
+        "description": "Communal violence in North East Delhi during the anti-CAA protests",
+        "keywords": ["delhi riots", "northeast delhi violence", "north east delhi riot"],
+        "scope": "domestic",
+    },
+    {
+        "name": "Tablighi Jamaat Controversy",
+        "category": "communal",
+        "start": "2020-03-30", "end": "2021-03-31",
+        "description": "Coverage blaming the Tablighi Jamaat gathering for spreading COVID-19",
+        "keywords": ["tablighi jamaat", "markaz nizamuddin", "corona jihad"],
+        "scope": "domestic",
+    },
+    {
+        "name": "Karnataka Hijab Row",
+        "category": "communal",
+        "start": "2022-01-01", "end": "2022-12-31",
+        "description": "Ban on hijab in Karnataka classrooms and the resulting court battle",
+        "keywords": ["hijab row", "hijab ban", "hijab verdict", "udupi hijab"],
+        "scope": "domestic",
+    },
+    {
+        "name": "Prophet Remarks Row",
+        "category": "communal",
+        "start": "2022-05-26", "end": "2022-12-31",
+        "description": "Nupur Sharma's remarks on the Prophet and the domestic and Gulf reaction",
+        "keywords": ["nupur sharma", "prophet remark", "prophet muhammad remark"],
+        "scope": "domestic",
+    },
+    {
+        "name": "Manipur Ethnic Violence",
+        "category": "communal",
+        "start": "2023-05-03", "end": "2025-12-31",
+        "description": "Meitei-Kuki ethnic and religious violence in Manipur",
+        "keywords": ["manipur violence", "manipur ethnic", "kuki meitei", "meitei kuki",
+                      "manipur clash", "manipur unrest"],
+        "scope": "domestic",
+    },
+    {
+        "name": "Gyanvapi Mosque Dispute",
+        "category": "communal",
+        "start": "2021-08-01", "end": "2026-12-31",
+        "description": "Legal dispute and survey over the Gyanvapi mosque in Varanasi",
+        "keywords": ["gyanvapi", "kashi vishwanath dispute"],
+        "scope": "domestic",
+    },
+    {
+        "name": "Anti-Conversion Laws",
+        "category": "communal",
+        "start": "2020-11-01", "end": "2026-12-31",
+        "description": "State anti-conversion ordinances and the 'love jihad' campaign",
+        "keywords": ["anti-conversion law", "love jihad", "religious conversion law",
+                      "freedom of religion act"],
+        "scope": "domestic",
+    },
+    {
+        "name": "Waqf Amendment Act",
+        "category": "communal",
+        "start": "2024-08-01", "end": "2026-12-31",
+        "description": "Amendment of the Waqf Act and Muslim organisations' opposition to it",
+        "keywords": ["waqf amendment", "waqf bill", "waqf board law", "waqf act"],
+        "scope": "domestic",
+    },
+    {
+        "name": "Church Attacks and Christian Persecution",
+        "category": "communal",
+        "start": "2014-01-01", "end": "2026-12-31",
+        "description": "Attacks on churches, pastors and Christian institutions across states",
+        "keywords": ["church attack", "attack on christians", "pastor attacked",
+                      "christian persecution"],
+        "scope": "domestic",
+    },
+    {
+        "name": "Bulldozer Demolitions",
+        "category": "communal",
+        "start": "2022-04-01", "end": "2026-12-31",
+        "description": "Demolition drives targeting homes and shops of riot-accused, largely Muslim",
+        "keywords": ["bulldozer justice", "bulldozer action", "bulldozer demolition",
+                      "demolition drive"],
+        "scope": "domestic",
+    },
+
+    # --------------------------------------------------- India seen from abroad
+    {
+        "name": "BBC Modi Documentary Row",
+        "category": "india_image",
+        "start": "2023-01-17", "end": "2023-12-31",
+        "description": "BBC documentary on Modi and Gujarat 2002, its ban and the BBC tax surveys",
+        "keywords": ["bbc documentary", "india: the modi question", "bbc tax survey"],
+        "scope": "international",
+    },
+    {
+        "name": "Hindenburg Adani Report",
+        "category": "india_image",
+        "start": "2023-01-24", "end": "2024-12-31",
+        "description": "Hindenburg Research's fraud allegations against the Adani Group",
+        "keywords": ["hindenburg", "adani group fraud", "adani shares crash", "adani stock rout"],
+        "scope": "international",
+    },
+    {
+        "name": "Canada Nijjar Killing Row",
+        "category": "india_image",
+        "start": "2023-06-18", "end": "2025-12-31",
+        "description": "Canada's allegation of Indian involvement in Hardeep Singh Nijjar's killing",
+        "keywords": ["nijjar", "canada india row", "trudeau india allegation", "khalistani nijjar"],
+        "scope": "international",
+    },
+    {
+        "name": "Pannun Assassination Plot",
+        "category": "india_image",
+        "start": "2023-11-29", "end": "2026-12-31",
+        "description": "US indictment over an alleged plot to kill Gurpatwant Singh Pannun",
+        "keywords": ["pannun", "murder-for-hire plot", "gurpatwant singh"],
+        "scope": "international",
+    },
+    {
+        "name": "Press Freedom Rankings",
+        "category": "india_image",
+        "start": "2014-01-01", "end": "2026-12-31",
+        "description": "India's standing in the RSF World Press Freedom Index and reactions to it",
+        "keywords": ["press freedom index", "reporters without borders", "world press freedom",
+                      "press freedom ranking"],
+        "scope": "international",
+    },
+    {
+        "name": "Democracy Index Downgrades",
+        "category": "india_image",
+        "start": "2018-01-01", "end": "2026-12-31",
+        "description": "V-Dem, Freedom House and EIU downgrades of Indian democracy and the government's rebuttals",
+        "keywords": ["electoral autocracy", "freedom house india", "v-dem", "democracy index",
+                      "partly free"],
+        "scope": "international",
+    },
+    {
+        "name": "Farmers Protest International Reaction",
+        "category": "india_image",
+        "start": "2021-02-01", "end": "2021-12-31",
+        "description": "Global celebrity and parliamentary reaction to the farmers' protest and India's response",
+        "keywords": ["rihanna tweet", "greta thunberg toolkit", "toolkit case",
+                      "international reaction farmers"],
+        "scope": "international",
+    },
+    {
+        "name": "G20 New Delhi Summit",
+        "category": "india_image",
+        "start": "2023-09-01", "end": "2023-10-31",
+        "description": "India's G20 presidency and the New Delhi leaders' summit",
+        "keywords": ["g20 summit", "g20 presidency", "g20 new delhi", "bharat mandapam"],
+        "scope": "international",
+    },
+    {
+        "name": "Religious Freedom Reports on India",
+        "category": "india_image",
+        "start": "2016-01-01", "end": "2026-12-31",
+        "description": "USCIRF, US State Department and HRW reports on religious freedom in India",
+        "keywords": ["uscirf", "religious freedom report", "country of particular concern",
+                      "human rights watch india", "amnesty india report"],
+        "scope": "international",
+    },
+    {
+        "name": "Operation Sindoor",
+        "category": "india_image",
+        "start": "2025-05-07", "end": "2025-12-31",
+        "description": "Indian strikes on Pakistan after the Pahalgam attack and the global reaction",
+        "keywords": ["operation sindoor", "pahalgam attack", "india pakistan strike"],
+        "scope": "international",
+    },
+    {
+        "name": "Indian Diaspora and Foreign Elections",
+        "category": "india_image",
+        "start": "2019-01-01", "end": "2026-12-31",
+        "description": "Howdy Modi, Namaste Trump and diaspora politics abroad",
+        "keywords": ["howdy modi", "namaste trump", "indian diaspora vote", "diaspora rally"],
+        "scope": "international",
+    },
+    {
+        "name": "India Fastest Growing Economy Narrative",
+        "category": "india_image",
+        "start": "2015-01-01", "end": "2026-12-31",
+        "description": "Coverage of India's growth rate, GDP rankings and the 'bright spot' framing",
+        "keywords": ["fastest growing major economy", "fastest-growing economy",
+                      "fifth largest economy", "third largest economy", "bright spot"],
+        "scope": "international",
+    },
+]
+
+
+def keyword_map():
+    return {t["name"]: t["keywords"] for t in TOPICS}

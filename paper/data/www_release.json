@@ -1,0 +1,1153 @@
+{
+ "file": "tareekh-v1.0.sqlite",
+ "sqlite_bytes": 3848896512,
+ "zst_file": "tareekh-v1.0.sqlite.zst",
+ "zst_bytes": 695849573,
+ "zst_sha256": "2506f0a1a1c087e1a3a0484518b66558407a6168c35cfaa5c2c74431ef4c76b2",
+ "tables": {
+  "artefacts": 839,
+  "dating_examples": 42080,
+  "meta": 11,
+  "outlets": 139,
+  "provenance": 1722629,
+  "retrieval_judgments": 8317,
+  "retrieval_pool": 6044,
+  "retrieval_qrels": 6044,
+  "retrieval_runs": 1253016,
+  "retrieval_topics": 56,
+  "retrieval_windows": 112,
+  "stories": 710369,
+  "wire_examples": 28027
+ },
+ "meta": {
+  "name": "TAREEKH: three decades of the Indian English-language press, dated with evidence",
+  "version": "1.0",
+  "homepage": "https://huggingface.co/datasets/ShuvBan/tareekh",
+  "code": "https://github.com/Shuvam-Banerji-Seal/tareekh",
+  "built_at": "2026-12-16 20:23:27 (events artefact refreshed)",
+  "licence_data": "CC BY-NC-SA 4.0 for metadata, date evidence, provenance, exclusion labels, task files, topics, runs, grades and documentation; story text remains its publishers' copyright, redistributed for non-commercial research and text-and-data mining only",
+  "licence_code": "MIT",
+  "export_manifest_code": "{\"indb\": {\"commit\": \"2105976cf17b09f607f31f1523da7c9e556e03a2\", \"uncommitted_changes\": false}, \"paper\": {\"commit\": \"06e70f5eb6617ddcbca2c9a1035ad73f9e25318d\", \"uncommitted_changes\": false}}",
+  "build_commit": "97c5c8f74a3ea549c35b16d16b8c38261caddfb4",
+  "counts": "{\"stories_rows\": 710369, \"stories\": 635965, \"outlets\": 139, \"provenance_rows\": 1722629}",
+  "usable_story_filter": "is_complete = 1 AND duplicate_of IS NULL"
+ },
+ "stories_rows": 710369,
+ "stories": 635965,
+ "excluded_rows": 34031,
+ "duplicate_rows": 40373,
+ "exclusion_reasons": {
+  "junk_first_pass": 8482,
+  "section_or_index": 7450,
+  "cloudflare_labyrinth": 6011,
+  "shared_boilerplate": 2155,
+  "archive_crawl_notice": 2132,
+  "video_or_cartoon": 2113,
+  "fabricated": 1940,
+  "author_bio": 1608,
+  "sponsored_or_press_release": 916,
+  "repeated_boilerplate": 322,
+  "whole_page_dump": 282,
+  "site_page": 266,
+  "legacy_font": 116,
+  "comment_page": 85,
+  "too_short": 60,
+  "non_news_source": 49,
+  "nav_only": 44
+ },
+ "text_withheld": {
+  "decoy": 6011,
+  "fabricated": 1940
+ },
+ "languages": {
+  "en": 632703,
+  "hi": 2889,
+  "mr": 139,
+  "te": 131,
+  "kn": 68,
+  "gu": 32,
+  "bn": 3
+ },
+ "byline_types": {
+  "none": 190078,
+  "person": 183315,
+  "wire": 97551,
+  "house": 96547,
+  "desk": 68474
+ },
+ "date_evidence": {
+  "sitemap": 324784,
+  "url": 166199,
+  "earlier_crawl": 118882,
+  "undated": 16421,
+  "printed_dateline": 8055,
+  "metadata": 1624
+ },
+ "sensitive_topic_stories": 13412,
+ "words_total": 300493818,
+ "words_median": 373,
+ "route_totals": {
+  "publisher": 309801,
+  "archive": 125691,
+  "sitemap": 200473
+ },
+ "by_year_route": {
+  "1997": {
+   "archive": 3525,
+   "publisher": 5
+  },
+  "1998": {
+   "archive": 3206
+  },
+  "1999": {
+   "archive": 3145,
+   "publisher": 1
+  },
+  "2000": {
+   "archive": 5588,
+   "publisher": 15468
+  },
+  "2001": {
+   "publisher": 14426,
+   "archive": 3028,
+   "sitemap": 394
+  },
+  "2002": {
+   "publisher": 16822,
+   "archive": 2410,
+   "sitemap": 4462
+  },
+  "2003": {
+   "archive": 5384,
+   "publisher": 17593,
+   "sitemap": 3950
+  },
+  "2004": {
+   "archive": 5005,
+   "publisher": 9317,
+   "sitemap": 4503
+  },
+  "2005": {
+   "publisher": 5636,
+   "archive": 12275,
+   "sitemap": 4617
+  },
+  "2006": {
+   "archive": 3360,
+   "publisher": 42,
+   "sitemap": 5148
+  },
+  "2007": {
+   "publisher": 166,
+   "archive": 3996,
+   "sitemap": 4489
+  },
+  "2008": {
+   "archive": 3205,
+   "publisher": 247,
+   "sitemap": 4853
+  },
+  "2009": {
+   "publisher": 53425,
+   "archive": 3059,
+   "sitemap": 4520
+  },
+  "2010": {
+   "publisher": 25,
+   "archive": 3686,
+   "sitemap": 8033
+  },
+  "2011": {
+   "publisher": 26,
+   "archive": 3849,
+   "sitemap": 9148
+  },
+  "2012": {
+   "publisher": 1221,
+   "archive": 3478,
+   "sitemap": 9778
+  },
+  "2013": {
+   "publisher": 29,
+   "archive": 8914,
+   "sitemap": 10380
+  },
+  "2014": {
+   "publisher": 106,
+   "archive": 9172,
+   "sitemap": 9789
+  },
+  "2015": {
+   "publisher": 119,
+   "archive": 5665,
+   "sitemap": 10690
+  },
+  "2016": {
+   "publisher": 2621,
+   "archive": 1886,
+   "sitemap": 11730
+  },
+  "2017": {
+   "publisher": 2380,
+   "archive": 2258,
+   "sitemap": 11418
+  },
+  "2018": {
+   "publisher": 595,
+   "archive": 2319,
+   "sitemap": 11272
+  },
+  "2019": {
+   "publisher": 2022,
+   "archive": 6769,
+   "sitemap": 9173
+  },
+  "2020": {
+   "publisher": 1204,
+   "archive": 2165,
+   "sitemap": 10905
+  },
+  "2021": {
+   "publisher": 2992,
+   "archive": 449,
+   "sitemap": 10762
+  },
+  "2022": {
+   "publisher": 2130,
+   "archive": 523,
+   "sitemap": 11648
+  },
+  "2023": {
+   "publisher": 3147,
+   "archive": 954,
+   "sitemap": 11505
+  },
+  "2024": {
+   "publisher": 14048,
+   "archive": 149,
+   "sitemap": 6683
+  },
+  "2025": {
+   "publisher": 48519,
+   "sitemap": 5539,
+   "archive": 157
+  },
+  "2026": {
+   "publisher": 94866,
+   "archive": 5,
+   "sitemap": 5084
+  }
+ },
+ "by_year_evidence": {
+  "1997": {
+   "earlier_crawl": 3494,
+   "url": 32,
+   "printed_dateline": 4
+  },
+  "1998": {
+   "url": 3065,
+   "earlier_crawl": 137,
+   "printed_dateline": 4
+  },
+  "1999": {
+   "earlier_crawl": 319,
+   "url": 2825,
+   "printed_dateline": 2
+  },
+  "2000": {
+   "url": 20895,
+   "earlier_crawl": 154,
+   "printed_dateline": 7
+  },
+  "2001": {
+   "earlier_crawl": 1977,
+   "url": 15402,
+   "printed_dateline": 75,
+   "sitemap": 394
+  },
+  "2002": {
+   "earlier_crawl": 130,
+   "url": 18736,
+   "printed_dateline": 363,
+   "metadata": 95,
+   "sitemap": 4370
+  },
+  "2003": {
+   "earlier_crawl": 3899,
+   "url": 18983,
+   "printed_dateline": 90,
+   "metadata": 134,
+   "sitemap": 3821
+  },
+  "2004": {
+   "earlier_crawl": 3017,
+   "url": 11246,
+   "printed_dateline": 51,
+   "metadata": 174,
+   "sitemap": 4337
+  },
+  "2005": {
+   "earlier_crawl": 400,
+   "printed_dateline": 242,
+   "url": 17265,
+   "sitemap": 4497,
+   "metadata": 124
+  },
+  "2006": {
+   "earlier_crawl": 913,
+   "printed_dateline": 226,
+   "url": 2254,
+   "sitemap": 5121,
+   "metadata": 36
+  },
+  "2007": {
+   "earlier_crawl": 1523,
+   "printed_dateline": 121,
+   "url": 2508,
+   "sitemap": 4452,
+   "metadata": 47
+  },
+  "2008": {
+   "earlier_crawl": 1671,
+   "printed_dateline": 106,
+   "url": 1341,
+   "sitemap": 4830,
+   "metadata": 357
+  },
+  "2009": {
+   "url": 430,
+   "earlier_crawl": 2461,
+   "printed_dateline": 354,
+   "sitemap": 57742,
+   "metadata": 17
+  },
+  "2010": {
+   "earlier_crawl": 2846,
+   "printed_dateline": 392,
+   "url": 440,
+   "sitemap": 8035,
+   "metadata": 31
+  },
+  "2011": {
+   "earlier_crawl": 3154,
+   "url": 482,
+   "sitemap": 9153,
+   "printed_dateline": 185,
+   "metadata": 49
+  },
+  "2012": {
+   "earlier_crawl": 3929,
+   "printed_dateline": 225,
+   "url": 540,
+   "sitemap": 9742,
+   "metadata": 41
+  },
+  "2013": {
+   "earlier_crawl": 6947,
+   "printed_dateline": 286,
+   "url": 2801,
+   "sitemap": 9250,
+   "metadata": 39
+  },
+  "2014": {
+   "earlier_crawl": 7388,
+   "sitemap": 8349,
+   "url": 2616,
+   "printed_dateline": 688,
+   "metadata": 26
+  },
+  "2015": {
+   "earlier_crawl": 4033,
+   "sitemap": 9446,
+   "printed_dateline": 426,
+   "url": 2522,
+   "metadata": 47
+  },
+  "2016": {
+   "earlier_crawl": 3439,
+   "printed_dateline": 407,
+   "url": 2449,
+   "sitemap": 9901,
+   "metadata": 41
+  },
+  "2017": {
+   "sitemap": 9827,
+   "earlier_crawl": 2766,
+   "printed_dateline": 911,
+   "url": 2466,
+   "metadata": 86
+  },
+  "2018": {
+   "earlier_crawl": 722,
+   "sitemap": 9835,
+   "printed_dateline": 1393,
+   "url": 2210,
+   "metadata": 26
+  },
+  "2019": {
+   "earlier_crawl": 7281,
+   "url": 2354,
+   "sitemap": 8102,
+   "printed_dateline": 140,
+   "metadata": 87
+  },
+  "2020": {
+   "earlier_crawl": 2569,
+   "sitemap": 9482,
+   "url": 2066,
+   "printed_dateline": 124,
+   "metadata": 33
+  },
+  "2021": {
+   "earlier_crawl": 2466,
+   "sitemap": 9442,
+   "url": 2170,
+   "printed_dateline": 112,
+   "metadata": 13
+  },
+  "2022": {
+   "earlier_crawl": 2121,
+   "printed_dateline": 496,
+   "url": 2024,
+   "sitemap": 9647,
+   "metadata": 13
+  },
+  "2023": {
+   "earlier_crawl": 3700,
+   "sitemap": 9545,
+   "url": 2037,
+   "printed_dateline": 289,
+   "metadata": 35
+  },
+  "2024": {
+   "earlier_crawl": 6816,
+   "sitemap": 11789,
+   "url": 2092,
+   "printed_dateline": 136,
+   "metadata": 47
+  },
+  "2025": {
+   "earlier_crawl": 13293,
+   "sitemap": 38667,
+   "url": 2080,
+   "printed_dateline": 161,
+   "metadata": 14
+  },
+  "2026": {
+   "earlier_crawl": 25310,
+   "sitemap": 55008,
+   "url": 19588,
+   "printed_dateline": 37,
+   "metadata": 12
+  }
+ },
+ "by_year": {
+  "1997": 3530,
+  "1998": 3206,
+  "1999": 3146,
+  "2000": 21056,
+  "2001": 17848,
+  "2002": 23694,
+  "2003": 26927,
+  "2004": 18825,
+  "2005": 22528,
+  "2006": 8550,
+  "2007": 8651,
+  "2008": 8305,
+  "2009": 61004,
+  "2010": 11744,
+  "2011": 13023,
+  "2012": 14477,
+  "2013": 19323,
+  "2014": 19067,
+  "2015": 16474,
+  "2016": 16237,
+  "2017": 16056,
+  "2018": 14186,
+  "2019": 17964,
+  "2020": 14274,
+  "2021": 14203,
+  "2022": 14301,
+  "2023": 15606,
+  "2024": 20880,
+  "2025": 54215,
+  "2026": 99955
+ },
+ "dated_outside_span": 289,
+ "outlets": [
+  {
+   "outlet": "The Indian Express",
+   "stories": 122657,
+   "first": "1997",
+   "last": "2026",
+   "years_ge30": 21
+  },
+  {
+   "outlet": "The Times of India",
+   "stories": 96332,
+   "first": "1998",
+   "last": "2026",
+   "years_ge30": 26
+  },
+  {
+   "outlet": "The Tribune",
+   "stories": 93424,
+   "first": "1997",
+   "last": "2026",
+   "years_ge30": 18
+  },
+  {
+   "outlet": "Hindustan Times",
+   "stories": 52931,
+   "first": "1996",
+   "last": "2026",
+   "years_ge30": 27
+  },
+  {
+   "outlet": "Economic Times",
+   "stories": 49393,
+   "first": "2001",
+   "last": "2026",
+   "years_ge30": 26
+  },
+  {
+   "outlet": "The Hindu",
+   "stories": 37580,
+   "first": "1996",
+   "last": "2026",
+   "years_ge30": 27
+  },
+  {
+   "outlet": "Deccan Herald",
+   "stories": 34449,
+   "first": "1997",
+   "last": "2026",
+   "years_ge30": 25
+  },
+  {
+   "outlet": "The New Indian Express",
+   "stories": 28018,
+   "first": "2013",
+   "last": "2026",
+   "years_ge30": 14
+  },
+  {
+   "outlet": "ANI",
+   "stories": 16455,
+   "first": "2026",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "The Quint",
+   "stories": 15489,
+   "first": "2008",
+   "last": "2026",
+   "years_ge30": 8
+  },
+  {
+   "outlet": "Rediff",
+   "stories": 15312,
+   "first": "1996",
+   "last": "2022",
+   "years_ge30": 21
+  },
+  {
+   "outlet": "Sify",
+   "stories": 9658,
+   "first": "1997",
+   "last": "2009",
+   "years_ge30": 6
+  },
+  {
+   "outlet": "The Wire",
+   "stories": 7091,
+   "first": "2011",
+   "last": "2026",
+   "years_ge30": 9
+  },
+  {
+   "outlet": "Countercurrents",
+   "stories": 6900,
+   "first": "2016",
+   "last": "2026",
+   "years_ge30": 11
+  },
+  {
+   "outlet": "The Telegraph (India)",
+   "stories": 6663,
+   "first": "2000",
+   "last": "2023",
+   "years_ge30": 19
+  },
+  {
+   "outlet": "NDTV",
+   "stories": 5368,
+   "first": "1999",
+   "last": "2026",
+   "years_ge30": 21
+  },
+  {
+   "outlet": "The Print",
+   "stories": 3584,
+   "first": "2014",
+   "last": "2026",
+   "years_ge30": 7
+  },
+  {
+   "outlet": "Opindia",
+   "stories": 3252,
+   "first": "2014",
+   "last": "2026",
+   "years_ge30": 10
+  },
+  {
+   "outlet": "Firstpost",
+   "stories": 3024,
+   "first": "2007",
+   "last": "2026",
+   "years_ge30": 7
+  },
+  {
+   "outlet": "Deccan Chronicle",
+   "stories": 2985,
+   "first": "2024",
+   "last": "2026",
+   "years_ge30": 2
+  },
+  {
+   "outlet": "Medianama",
+   "stories": 2817,
+   "first": "2024",
+   "last": "2026",
+   "years_ge30": 3
+  },
+  {
+   "outlet": "LiveMint",
+   "stories": 2328,
+   "first": "2007",
+   "last": "2026",
+   "years_ge30": 12
+  },
+  {
+   "outlet": "Siasat",
+   "stories": 1922,
+   "first": "2023",
+   "last": "2026",
+   "years_ge30": 4
+  },
+  {
+   "outlet": "Moneycontrol",
+   "stories": 1826,
+   "first": "2007",
+   "last": "2026",
+   "years_ge30": 5
+  },
+  {
+   "outlet": "Tehelka",
+   "stories": 1665,
+   "first": "1995",
+   "last": "2017",
+   "years_ge30": 10
+  },
+  {
+   "outlet": "Outlook",
+   "stories": 1648,
+   "first": "1999",
+   "last": "2026",
+   "years_ge30": 9
+  },
+  {
+   "outlet": "India Today",
+   "stories": 1359,
+   "first": "2001",
+   "last": "2026",
+   "years_ge30": 10
+  },
+  {
+   "outlet": "Frontline",
+   "stories": 1237,
+   "first": "1995",
+   "last": "2026",
+   "years_ge30": 10
+  },
+  {
+   "outlet": "Scroll",
+   "stories": 1085,
+   "first": "2011",
+   "last": "2026",
+   "years_ge30": 5
+  },
+  {
+   "outlet": "The Hans India",
+   "stories": 1080,
+   "first": "2020",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "DNA India",
+   "stories": 1028,
+   "first": "2006",
+   "last": "2017",
+   "years_ge30": 7
+  },
+  {
+   "outlet": "Alt News",
+   "stories": 1005,
+   "first": "2017",
+   "last": "2026",
+   "years_ge30": 10
+  },
+  {
+   "outlet": "News18",
+   "stories": 691,
+   "first": "2024",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "The Asian Age",
+   "stories": 650,
+   "first": "2006",
+   "last": "2017",
+   "years_ge30": 5
+  },
+  {
+   "outlet": "NDTV Hindi",
+   "stories": 637,
+   "first": "2021",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Kashmir Observer",
+   "stories": 526,
+   "first": "2019",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Republic TV",
+   "stories": 443,
+   "first": "2023",
+   "last": "2026",
+   "years_ge30": 3
+  },
+  {
+   "outlet": "The Pioneer",
+   "stories": 419,
+   "first": "1997",
+   "last": "2017",
+   "years_ge30": 3
+  },
+  {
+   "outlet": "Aaj Tak",
+   "stories": 304,
+   "first": "2024",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "The Statesman",
+   "stories": 249,
+   "first": "1999",
+   "last": "2001",
+   "years_ge30": 2
+  },
+  {
+   "outlet": "The Ken",
+   "stories": 186,
+   "first": "2016",
+   "last": "2026",
+   "years_ge30": 2
+  },
+  {
+   "outlet": "The Week",
+   "stories": 157,
+   "first": "2018",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Business Standard",
+   "stories": 144,
+   "first": "1996",
+   "last": "2012",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Loksatta",
+   "stories": 140,
+   "first": "2026",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Punjab Kesari",
+   "stories": 133,
+   "first": "2016",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Dainik Bhaskar",
+   "stories": 124,
+   "first": "2026",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "The Shillong Times",
+   "stories": 112,
+   "first": "2024",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Greater Kashmir",
+   "stories": 111,
+   "first": "2026",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Ibn Live",
+   "stories": 98,
+   "first": "2011",
+   "last": "2011",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Kashmir Times",
+   "stories": 94,
+   "first": "2025",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "PTI",
+   "stories": 93,
+   "first": "2026",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Ground Report",
+   "stories": 93,
+   "first": "2024",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Eenadu",
+   "stories": 72,
+   "first": "2024",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Prajavani",
+   "stories": 67,
+   "first": "2024",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "The Caravan",
+   "stories": 62,
+   "first": "2014",
+   "last": "2026",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "Sabrang",
+   "stories": 60,
+   "first": "2018",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Newslaundry",
+   "stories": 59,
+   "first": "2022",
+   "last": "2026",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "Sakshi",
+   "stories": 56,
+   "first": "2026",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "The Morung Express",
+   "stories": 56,
+   "first": "2026",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Factly",
+   "stories": 51,
+   "first": "2015",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Open Magazine",
+   "stories": 51,
+   "first": "2016",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Kafila",
+   "stories": 48,
+   "first": "2009",
+   "last": "2025",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "The Probe",
+   "stories": 46,
+   "first": "2025",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "The Logical Indian",
+   "stories": 44,
+   "first": "2015",
+   "last": "2026",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "Amar Ujala",
+   "stories": 41,
+   "first": "2018",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "BBC Hindi",
+   "stories": 33,
+   "first": "2016",
+   "last": "2026",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "Times Now",
+   "stories": 32,
+   "first": "2026",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Divya Bhaskar",
+   "stories": 32,
+   "first": "2026",
+   "last": "2026",
+   "years_ge30": 1
+  },
+  {
+   "outlet": "Boom Live",
+   "stories": 26,
+   "first": "2022",
+   "last": "2026",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "EPW",
+   "stories": 26,
+   "first": "2017",
+   "last": "2026",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "Arunachal Times",
+   "stories": 26,
+   "first": "2026",
+   "last": "2026",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "Financial Express",
+   "stories": 25,
+   "first": "2014",
+   "last": "2014",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "The News Minute",
+   "stories": 15,
+   "first": "2016",
+   "last": "2025",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "Mathrubhumi",
+   "stories": 13,
+   "first": "2026",
+   "last": "2026",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "The Wire Science",
+   "stories": 13,
+   "first": "2020",
+   "last": "2024",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "Sikkim Express",
+   "stories": 10,
+   "first": "2022",
+   "last": "2026",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "LiveWire",
+   "stories": 8,
+   "first": "2021",
+   "last": "2021",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "United News of India",
+   "stories": 6,
+   "first": "2026",
+   "last": "2026",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "Inshorts",
+   "stories": 5,
+   "first": "2026",
+   "last": "2026",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "Feminism in India",
+   "stories": 5,
+   "first": "2025",
+   "last": "2025",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "Rajasthan Patrika",
+   "stories": 2,
+   "first": "2026",
+   "last": "2026",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "Naidunia",
+   "stories": 2,
+   "first": "2026",
+   "last": "2026",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "BBC",
+   "stories": 2,
+   "first": "2003",
+   "last": "2003",
+   "years_ge30": 0
+  },
+  {
+   "outlet": "Unknown",
+   "stories": 2,
+   "first": "2000",
+   "last": "2000",
+   "years_ge30": 0
+  }
+ ],
+ "outlets_with_stories": 84,
+ "dating": {
+  "dev": 2900,
+  "test": 5800,
+  "train": 29000,
+  "within_deccan_herald": 510,
+  "within_economic_times": 780,
+  "within_hindustan_times": 750,
+  "within_indian_express": 540,
+  "within_rediff": 510,
+  "within_the_telegraph": 510,
+  "within_toi": 780
+ },
+ "wire": {
+  "dev": 1750,
+  "test": 3500,
+  "train": 22777
+ },
+ "wire_labels_test": {
+  "staff": 500,
+  "Reuters": 500,
+  "PTI": 500,
+  "IANS": 500,
+  "AP": 500,
+  "ANI": 500,
+  "AFP": 500
+ },
+ "retrieval": {
+  "topics": 56,
+  "topics_collected_for_event": 11,
+  "categories": {
+   "sport": 8,
+   "security": 8,
+   "disaster": 7,
+   "politics": 6,
+   "law": 6,
+   "economy": 6,
+   "society": 5,
+   "science": 5,
+   "international": 5
+  },
+  "qrels": 6044,
+  "grades": {
+   "0": 2866,
+   "1": 1446,
+   "2": 1732
+  },
+  "pool": 6044,
+  "runs_in_paper": 13,
+  "runs_extra": 10,
+  "run_rows": 1253016,
+  "judgments": {
+   "blind": 548,
+   "blind_repeat": 548,
+   "dated": 548,
+   "main": 6044,
+   "predate": 81,
+   "repeat": 548
+  },
+  "rel_per_topic_min": 21,
+  "rel_per_topic_max": 115
+ },
+ "artefacts": 839,
+ "provenance_by_kind": {
+  "section_inference": 465574,
+  "text_repair": 338238,
+  "live": 226200,
+  "date_verification": 150887,
+  "byline_normalisation": 121669,
+  "malformed_url": 66420,
+  "date_correction": 64297,
+  "tribune_reparse": 55719,
+  "live_meta": 55472,
+  "section_normalisation": 42739,
+  "failed": 28047,
+  "date_recovery": 25532,
+  "author_recovery": 25512,
+  "text_repair_revert": 23290,
+  "title_recovery": 10497,
+  "wayback": 8781,
+  "stamp_strip": 5989,
+  "language_detection": 4238,
+  "no_byline": 1933,
+  "exclusion_review": 1581,
+  "URLError": 14
+ }
+}

@@ -1,0 +1,20 @@
+# the release file and everything unpacked from it
+/data/
+*.sqlite
+*.sqlite.zst
+*.db
+# LaTeX build products (the submitted PDF, www_sbs.pdf, is tracked)
+paper/latex/www/*.aux
+paper/latex/www/*.bbl
+paper/latex/www/*.blg
+paper/latex/www/*.fdb_latexmk
+paper/latex/www/*.fls
+paper/latex/www/*.log
+paper/latex/www/*.out
+# Python
+__pycache__/
+*.pyc
+.venv*/
+.env
+# copies the unpacker places at the working-repository paths
+docs/ecir/

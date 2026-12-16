@@ -1,0 +1,144 @@
+<!-- Rendered by pipeline/make_readme.py from docs/www/README.template.md; edit the template. -->
+# TAREEKH — three decades of Indian news with audited, evidence-graded dates
+
+*Tareekh* (Hindi–Urdu तारीख़ / تاریخ) means both **date** and **history**.
+
+TAREEKH is a collection of **635,965 news stories** from **83 Indian outlets**, nearly all
+dated 1997–2026 and in English. Every story records:
+- its source URL and how it was collected;
+- **what its publication date rests on**;
+- **every correction made to it**.
+
+It ships with three benchmarks that turn on time: document dating, wire-source
+attribution, and temporal ad hoc retrieval.
+
+| | |
+|---|---|
+| **Data** (one file, 696 MB) | https://huggingface.co/datasets/ShuvBan/tareekh |
+| **Paper** (WWW '27 resource track, under review) | [`paper/latex/www/www_sbs.pdf`](paper/latex/www/www_sbs.pdf) |
+| **Dataset card** | [`docs/DATASET_CARD.md`](docs/DATASET_CARD.md) |
+| **Datasheet** | [`docs/datasheet.md`](docs/datasheet.md) |
+| **Licence** | data CC BY-NC-SA 4.0 (story text remains its publishers' copyright); code MIT — see [`LICENSE`](LICENSE) |
+
+![TAREEKH by year: stories, collection route, and date evidence](paper/latex/www/figures/fig_timeline.png)
+
+## Quick start
+
+```bash
+git clone https://github.com/Shuvam-Banerji-Seal/tareekh && cd tareekh
+make venv            # Python environment (requirements.txt)
+make download        # data/release/www/tareekh-v1.0.sqlite.zst from Hugging Face
+make unpack          # decompress (3.85 GB SQLite) and lay out the task files
+sqlite3 data/release/www/tareekh-v1.0.sqlite "SELECT date_evidence, COUNT(*) FROM corpus GROUP BY 1;"
+```
+
+Count stories through the `corpus` view: `is_complete = 1 AND duplicate_of IS NULL`.
+Rows of `stories` also include the excluded rows and the duplicate captures, each
+labelled. The dataset card describes every table and column.
+
+## Every number and figure comes from a script
+
+The paper quotes **no hand-typed number**. Each count, share and score in
+`paper/latex/www/www_sbs.tex` is a LaTeX macro made by the scripts below, from the
+database or from the result files they write:
+
+| Step | Script | Output |
+|---|---|---|
+| Collection profile, audit counts | `paper/scripts/e01_ecir_profile.py` | `paper/data/ecir_profile.json` |
+| Dating baselines | `e03_dating.py`, `e13_transformer.py` (fine-tuning) | `ecir_dating.json`, `ecir_transformer.json` |
+| Retrieval runs, pool, grades, scores | `e05_retrieval.py`, `e16_pyserini.py`, `e06_dense.py`, `e19_query_dating.py`, `e18_assess.py`, `e11_eval_retrieval.py` | `ecir_retrieval.json`, `ecir_judged.json` |
+| Wire attribution | `e10_wire.py` | `ecir_wire.json` |
+| Re-fetch check against live and archived pages | `e17_refetch.py` | `ecir_refetch.json` |
+| Event coverage over time | `e21_events.py` | `ecir_events.json` |
+| All of the above → LaTeX macros | `e02_ecir_macros.py` | `paper/latex/ecir/numbers.tex` |
+| Profile of the **public release file** | `w01_release_profile.py` | `paper/data/www_release.json` |
+| Figure 2 (timeline) | `w02_www_figures.py` | `paper/latex/www/figures/fig_timeline.pdf` |
+| Numbers block and bibliography of the paper | `w03_www_numbers.py` | `www_sbs.tex` (preamble), `www_sbs.bib` |
+| Build gate (≤4 pages, no error, overfull box, undefined reference or BibTeX warning) | `w04_www_check.py` | — |
+| **Independent recomputation** from the public file | `w05_independent_check.py` | `paper/data/www_independent_check.json` |
+
+Figure 1 is drawn in TikZ inside the `.tex` from the same macros.
+
+`make verify` recomputes 74 of the paper's numbers from the downloaded file with
+fresh SQL, written independently of the scripts above. These include every
+nDCG@10 (from the shipped runs and qrels), every accuracy (from the shipped
+predictions) and the assessors' agreement. `make paper` rebuilds the PDF.
+Some scripts re-run models or fetch pages: `e03`, `e06`, `e13`, `e16`, `e17`,
+`e18`, `e19` and `e21`. Their results are shipped in the release file (table
+`artefacts`) and in `paper/data/`, and the build reads them rather than re-running
+them. See [`docs/CODE.md`](docs/CODE.md).
+
+## Repository layout
+
+```
+pipeline/            collection, extraction gates, dating, integrity and repair passes,
+                     release builder (build_www_release.py), card (make_dataset_card.py),
+                     unpacker (unpack_release.py)
+src/                 shared parsers and scraper helpers used by the pipeline
+archive/scrapers/    the earlier crawls' scripts, kept for audit (see archive/README.md;
+                     they carry old absolute paths and are not meant to be run)
+annotate/app.py      the hand-check site used for audit and grading sheets
+paper/scripts/       every analysis behind the paper (e*: analyses, w*: WWW paper build)
+paper/data/          the analyses' result files (JSON)
+paper/latex/www/     the paper: www_sbs.tex (single file), www_sbs.bib, figures/, PDF
+docs/                datasheet, dataset card, judging guidelines, code notes
+tools/               sync_public_repo.sh (how this repository is assembled)
+```
+
+## How the collection was built
+
+1. **Collect** through three routes. Internet Archive captures were found through
+   the CDX index, using per-outlet URL eras and sharded queries. Sitemaps came from
+   six publishers. Publisher pages were read by the project's earlier crawls (63% of
+   stories).
+2. **Extract and gate** with trafilatura. Pages this release collected need at
+   least 90 words. Index-like titles, known defect signatures and redirects are
+   refused.
+3. **Date by evidence**, in this order:
+   - the URL's date;
+   - the sitemap filing (a monthly `lastmod` only bounds the date);
+   - the printed dateline;
+   - page metadata, but never 1 January.
+
+   No date may fall more than a day after the page was read.
+4. **Audit and repair.** Each defect is measured before repair. Every change is a
+   provenance record holding the old value or a hash. Rows are excluded with a
+   reason, never deleted.
+
+Some of what the audit found:
+- Of 1 January dates that a printed dateline could check, 83.0% had the wrong year.
+- Sitemap `lastmod` stamps are edits, not publication dates.
+- 6,011 rows were decoy essays that Cloudflare's AI Labyrinth served to crawlers.
+
+The datasheet gives every count.
+
+## Ethics
+
+- Stories name people, some of them private. 13,412 stories on sexual offences or
+  juveniles are flagged (`sensitive_topic`). Do not use the collection to profile
+  individuals.
+- This release's sitemap collector obeyed `robots.txt`; the earlier crawls did not
+  consult it.
+- The retrieval grades come from an LLM and are not yet validated against human
+  assessors.
+- The collection over-represents English-language and national dailies.
+
+The paper's ethics section and the datasheet give the details.
+
+## Maintenance
+
+Releases are versioned (this is **1.0**). Report corrections, and ask for takedowns,
+through the issue tracker or at sbs22ms076@iiserkol.ac.in. Accepted corrections
+enter the next version as provenance records.
+
+## Citation
+
+```bibtex
+@inproceedings{banerjiseal2027tareekh,
+  title     = {{TAREEKH}: Three Decades of Indian News with Audited, Evidence-Graded Dates},
+  author    = {Banerji Seal, Shuvam and Singh, Gautam and Sajjan, Youktik},
+  booktitle = {Companion Proceedings of the ACM Web Conference 2027 (under review)},
+  year      = {2027},
+  url       = {https://huggingface.co/datasets/ShuvBan/tareekh}
+}
+```

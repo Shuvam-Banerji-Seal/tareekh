@@ -1,0 +1,238 @@
+{
+ "run_on": "2026-10-30",
+ "per_class": 60,
+ "seed": 29,
+ "match_threshold": 0.8,
+ "all": {
+  "sampled": 300,
+  "outcomes": {
+   "error": 31,
+   "fetched": 267,
+   "redirected": 1,
+   "gone": 1
+  },
+  "fetched": 267,
+  "text_match": 261,
+  "page_dated": 199,
+  "same_day": 194,
+  "same_year": 197
+ },
+ "archived": {
+  "sampled": 116,
+  "outcomes": {
+   "fetched": 95,
+   "error": 19,
+   "redirected": 1,
+   "gone": 1
+  },
+  "fetched": 95,
+  "text_match": 93,
+  "page_dated": 52,
+  "same_day": 48,
+  "same_year": 51
+ },
+ "live": {
+  "sampled": 184,
+  "outcomes": {
+   "error": 12,
+   "fetched": 172
+  },
+  "fetched": 172,
+  "text_match": 168,
+  "page_dated": 147,
+  "same_day": 146,
+  "same_year": 146
+ },
+ "by_evidence": {
+  "url": {
+   "sampled": 60,
+   "outcomes": {
+    "error": 9,
+    "fetched": 51
+   },
+   "fetched": 51,
+   "text_match": 47,
+   "page_dated": 17,
+   "same_day": 16,
+   "same_year": 17
+  },
+  "sitemap": {
+   "sampled": 60,
+   "outcomes": {
+    "fetched": 60
+   },
+   "fetched": 60,
+   "text_match": 60,
+   "page_dated": 59,
+   "same_day": 58,
+   "same_year": 58
+  },
+  "printed_dateline": {
+   "sampled": 60,
+   "outcomes": {
+    "error": 10,
+    "fetched": 49,
+    "redirected": 1
+   },
+   "fetched": 49,
+   "text_match": 47,
+   "page_dated": 40,
+   "same_day": 37,
+   "same_year": 39
+  },
+  "metadata": {
+   "sampled": 60,
+   "outcomes": {
+    "fetched": 59,
+    "error": 1
+   },
+   "fetched": 59,
+   "text_match": 59,
+   "page_dated": 51,
+   "same_day": 51,
+   "same_year": 51
+  },
+  "earlier_crawl": {
+   "sampled": 60,
+   "outcomes": {
+    "fetched": 48,
+    "error": 11,
+    "gone": 1
+   },
+   "fetched": 48,
+   "text_match": 48,
+   "page_dated": 32,
+   "same_day": 32,
+   "same_year": 32
+  }
+ },
+ "earlier_crawl_archived": {
+  "sampled": 56,
+  "outcomes": {
+   "fetched": 43,
+   "gone": 3,
+   "error": 10
+  },
+  "fetched": 43,
+  "text_match": 42,
+  "page_dated": 28,
+  "same_day": 20,
+  "same_year": 25
+ },
+ "stratified": {
+  "strata": {
+   "url": {
+    "sampled": 60,
+    "outcomes": {
+     "error": 9,
+     "fetched": 51
+    },
+    "fetched": 51,
+    "text_match": 47,
+    "page_dated": 17,
+    "same_day": 16,
+    "same_year": 17,
+    "weight": 166199
+   },
+   "sitemap": {
+    "sampled": 45,
+    "outcomes": {
+     "fetched": 45
+    },
+    "fetched": 45,
+    "text_match": 45,
+    "page_dated": 44,
+    "same_day": 44,
+    "same_year": 44,
+    "weight": 214981
+   },
+   "printed_dateline": {
+    "sampled": 60,
+    "outcomes": {
+     "error": 10,
+     "fetched": 49,
+     "redirected": 1
+    },
+    "fetched": 49,
+    "text_match": 47,
+    "page_dated": 40,
+    "same_day": 37,
+    "same_year": 39,
+    "weight": 8055
+   },
+   "earlier_crawl_archived": {
+    "sampled": 87,
+    "outcomes": {
+     "fetched": 68,
+     "gone": 4,
+     "error": 15
+    },
+    "fetched": 68,
+    "text_match": 67,
+    "page_dated": 37,
+    "same_day": 29,
+    "same_year": 34,
+    "weight": 56502
+   }
+  },
+  "same_day": 0.9493037701304703,
+  "same_year": 0.9892703135632822,
+  "same_day_ci": [
+   0.8697563899866716,
+   0.9713740940163461
+  ],
+  "left_out": {
+   "metadata": 1624,
+   "sitemap_page": 109803,
+   "earlier_crawl_live": 62380
+  },
+  "earlier_crawl_live": {
+   "sampled": 29,
+   "outcomes": {
+    "fetched": 23,
+    "error": 6
+   },
+   "fetched": 23,
+   "text_match": 23,
+   "page_dated": 23,
+   "same_day": 23,
+   "same_year": 23,
+   "weight": 62380
+  }
+ },
+ "independent": {
+  "sampled": 165,
+  "outcomes": {
+   "error": 19,
+   "fetched": 145,
+   "redirected": 1
+  },
+  "fetched": 145,
+  "text_match": 139,
+  "page_dated": 101,
+  "same_day": 97,
+  "same_year": 100,
+  "left_out_page_confirmed": 15,
+  "page_confirmed_ids": [
+   617559,
+   635570,
+   686041,
+   701837,
+   714949,
+   715180,
+   726902,
+   734620,
+   746877,
+   768429,
+   778302,
+   780131,
+   789518,
+   814392,
+   838632
+  ]
+ },
+ "recorded_capture": {
+  "archived_sampled": 172,
+  "with_capture": 28
+ }
+}
