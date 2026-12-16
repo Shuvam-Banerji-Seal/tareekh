@@ -20,7 +20,7 @@ attribution, and temporal ad hoc retrieval.
 | **Datasheet** | [`docs/datasheet.md`](docs/datasheet.md) |
 | **Licence** | data CC BY-NC-SA 4.0 (story text remains its publishers' copyright); code MIT — see [`LICENSE`](LICENSE) |
 
-![TAREEKH by year: stories, collection route, and date evidence](paper/latex/www/figures/fig_timeline.png)
+![TAREEKH by year, and two studies it enables](paper/latex/www/figures/fig_overview.png)
 
 ## Quick start
 

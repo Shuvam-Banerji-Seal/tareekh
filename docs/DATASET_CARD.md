@@ -44,7 +44,7 @@ tags:
 - **The data:** one file, [`tareekh-v1.0.sqlite.zst`](https://huggingface.co/datasets/ShuvBan/tareekh/blob/main/tareekh-v1.0.sqlite.zst) (696 MB compressed, 3.85 GB as SQLite)
 - **Licence:** CC BY-NC-SA 4.0 for the data (story text remains its publishers' copyright; see [Terms](#licence-and-terms)); MIT for the code
 
-![TAREEKH by year: stories, collection route, and date evidence](https://raw.githubusercontent.com/Shuvam-Banerji-Seal/tareekh/main/paper/latex/www/figures/fig_timeline.png)
+![TAREEKH by year, and two studies it enables](https://raw.githubusercontent.com/Shuvam-Banerji-Seal/tareekh/main/paper/latex/www/figures/fig_overview.png)
 
 ## At a glance
 

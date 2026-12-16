@@ -18,7 +18,7 @@ OUT = os.path.join(ROOT, "data/release/www/README.md")
 HF = "ShuvBan/tareekh"
 GH = "Shuvam-Banerji-Seal/tareekh"
 RB = {}
-FIG = f"https://raw.githubusercontent.com/{GH}/main/paper/latex/www/figures/fig_timeline.png"
+FIG = f"https://raw.githubusercontent.com/{GH}/main/paper/latex/www/figures/fig_overview.png"
 
 
 def macros():
@@ -90,7 +90,7 @@ def main():
     w("- **Licence:** CC BY-NC-SA 4.0 for the data (story text remains its publishers' copyright; "
       "see [Terms](#licence-and-terms)); MIT for the code")
     w("")
-    w(f"![TAREEKH by year: stories, collection route, and date evidence]({FIG})")
+    w(f"![TAREEKH by year, and two studies it enables]({FIG})")
     w("")
     w("## At a glance")
     w("")
