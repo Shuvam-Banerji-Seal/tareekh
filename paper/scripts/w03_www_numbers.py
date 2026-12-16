@@ -63,6 +63,10 @@ def release_macros(p):
         "RelRunRows": fmt_int(p["retrieval"]["run_rows"]),
         "RelExtraRuns": fmt_int(p["retrieval"]["runs_extra"]),
         "RelDatedOutsideSpan": fmt_int(p["dated_outside_span"]),
+        "RelExclRest": fmt_int(p["excluded_rows"] - sum(p["exclusion_reasons"].get(k, 0) for k in
+                                ("cloudflare_labyrinth", "shared_boilerplate", "fabricated"))),
+        "RelStoriesPctOfRows": f'{100 * p["stories"] / p["stories_rows"]:.1f}',
+        "RelCapturesPctOfRows": f'{100 * (p["stories_rows"] - p["excluded_rows"]) / p["stories_rows"]:.1f}',
         "RelStoriesRows": fmt_int(p["stories_rows"]),
         "RelStories": fmt_int(p["stories"]),
         "RelOutletsWithStories": fmt_int(p["outlets_with_stories"] - 1),  # less the 'Unknown' placeholder

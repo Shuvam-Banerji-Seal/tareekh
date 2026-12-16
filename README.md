@@ -59,7 +59,7 @@ database or from the result files they write:
 
 Figure 1 is drawn in TikZ inside the `.tex` from the same macros.
 
-`make verify` recomputes 74 of the paper's numbers from the downloaded file with
+`make verify` recomputes 72 of the paper's numbers from the downloaded file with
 fresh SQL, written independently of the scripts above. These include every
 nDCG@10 (from the shipped runs and qrels), every accuracy (from the shipped
 predictions) and the assessors' agreement. `make paper` rebuilds the PDF.
@@ -136,7 +136,7 @@ enter the next version as provenance records.
 ```bibtex
 @inproceedings{banerjiseal2027tareekh,
   title     = {{TAREEKH}: Three Decades of Indian News with Audited, Evidence-Graded Dates},
-  author    = {Banerji Seal, Shuvam and Singh, Gautam and Sajjan, Youktik},
+  author    = {Banerji Seal, Shuvam and Singh, Gautam and Sajjan, Youktik and Datta, Suchana and Roy, Dwaipayan},
   booktitle = {Companion Proceedings of the ACM Web Conference 2027 (under review)},
   year      = {2027},
   url       = {https://huggingface.co/datasets/ShuvBan/tareekh}

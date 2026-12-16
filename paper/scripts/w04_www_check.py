@@ -31,7 +31,8 @@ def main():
                       (r"Citation `[^']*' on page \d+ undefined", "undefined citation"),
                       (r"Undefined control sequence", "undefined macro"),
                       (r"There were undefined references", "undefined references"),
-                      (r"Label\(s\) may have changed", "labels changed (rerun)")):
+                      (r"Label\(s\) may have changed", "labels changed (rerun)"),
+                      (r"Class acmart Warning", "acmart template warning")):
         hits = re.findall(pat, log, flags=re.M)
         if hits:
             bad.append(f"{len(hits)} x {what}")

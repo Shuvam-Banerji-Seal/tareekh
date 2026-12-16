@@ -132,5 +132,106 @@ def main():
     print("wrote", out)
 
 
+# ---------------------------------------------------------------------------
+# fig_overview.pdf (full width): the collection and two studies it enables.
+#   (a) stories per year (log);  (b) what dated stories' dates rest on;
+#   (c) renamed places: the new name's share of stories naming either name
+#       (e07 drift data, the same counts as the Drift* macros), dotted at the
+#       official change;  (d) anniversaries: share of an event's later mentions
+#       in its own month, with 95% Wilson intervals, against chance (e21's
+#       selection: at least 100 later mentions, as in the anniversary macros).
+FIGDATA = os.path.join(HERE, "..", "data", "ecir_figdata.json")
+EVENTS = os.path.join(HERE, "..", "data", "ecir_events.json")
+RENAMES = [("calcutta", "kolkata", 2001), ("orissa", "odisha", 2011), ("bangalore", "bengaluru", 2014),
+           ("gurgaon", "gurugram", 2016), ("allahabad", "prayagraj", 2018)]   # as in e07_figures.py
+PLACE_COLOURS = ["#257de0", "#f47230", "#00b894", "#6a4ce2", "#ec4647"]
+ANNIV_MIN, ANNIV_SKIP = 100, ("tsunami", "kargil", "nirbhaya")               # as in e21_events.py
+
+
+def fig_overview(p):
+    fd = json.load(open(FIGDATA))["drift"]
+    st = json.load(open(EVENTS))["story"]
+    years = [int(y) for y in p["by_year"]]
+    fig, axes = plt.subplots(1, 4, figsize=(7.0, 1.2),
+                             gridspec_kw={"width_ratios": [1.0, 1.15, 1.25, 1.1], "wspace": 0.36})
+    a, b, c, d = axes
+    for ax in axes:
+        style(ax)
+
+    a.bar(years, [p["by_year"][str(y)] for y in years], width=0.8, color="#5c5b57",
+          edgecolor=SURFACE, linewidth=0.3)
+    a.set_yscale("log")
+    a.set_ylim(1500, 200000)
+    a.yaxis.set_major_locator(FixedLocator([1e3, 1e4, 1e5]))
+    a.yaxis.set_minor_locator(NullLocator())
+    a.yaxis.set_major_formatter(FuncFormatter(lambda v, _: {1e3: "1k", 1e4: "10k", 1e5: "100k"}.get(v, "")))
+    a.grid(axis="y", color=GRID, linewidth=0.5)
+    a.set_xticks([1997, 2010, 2026])
+    title(a, "(a) Stories per year")
+
+    ev_sh = []
+    for y in years:
+        e = {k: v for k, v in p["by_year_evidence"][str(y)].items() if k != "undated"}
+        n = max(sum(e.values()), 1)
+        ev_sh.append({k: 100 * v / n for k, v in e.items()})
+    stacked(b, years, ev_sh, EVIDENCE)
+    b.set_xticks([1997, 2010, 2026])
+    title(b, "(b) What dates rest on", y=1.04)
+    b.legend(loc="upper left", bbox_to_anchor=(0.0, -0.16), ncol=3, frameon=False, handlelength=0.8,
+             handleheight=0.8, columnspacing=0.6, borderaxespad=0, handletextpad=0.3, fontsize=5.6)
+
+    ends = []
+    for (old, new, change), col in zip(RENAMES, PLACE_COLOURS):
+        series = fd[f"{old}>{new}"]
+        xs = [int(y) for y in sorted(series, key=int) if sum(series[y]) >= 20]
+        ys = [100 * series[str(y)][0] / sum(series[str(y)]) for y in xs]
+        c.plot(xs, ys, color=col, linewidth=1.3, solid_capstyle="round")
+        cy = next((yy for xx, yy in zip(xs, ys) if xx >= change), None)
+        if cy is not None:
+            c.plot([change], [cy], marker="o", markersize=2.6, color=col, markeredgecolor=SURFACE,
+                   markeredgewidth=0.5, zorder=3)
+        ends.append((ys[-1], xs[-1], new.capitalize()))
+    # direct labels at the line ends, spread so that none overlap (min 9 points apart)
+    placed = []
+    for yv, xv, name in sorted(ends, reverse=True):
+        yl = min([yv] + [q - 9 for q in placed]) if placed else yv
+        placed.append(yl)
+        c.annotate(name, (xv, yv), xytext=(xv + 0.8, yl), textcoords="data", va="center",
+                   fontsize=5.6, color=INK)
+    c.set_xlim(1997, 2033)
+    c.set_xticks([2000, 2010, 2020])
+    c.set_ylim(0, 100)
+    c.yaxis.set_major_locator(FixedLocator([0, 50, 100]))
+    c.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
+    c.grid(axis="y", color=GRID, linewidth=0.5)
+    title(c, "(c) Renamed places: new name")
+
+    evs = sorted((e for k, e in st["events"].items() if e.get("anniversary_pct") is not None
+                  and int(e["later_mentions"]) >= ANNIV_MIN and k not in ANNIV_SKIP),
+                 key=lambda e: float(e["anniversary_pct"]))
+    for i, e in enumerate(evs):
+        pct, (lo, hi), null = float(e["anniversary_pct"]), e["anniversary_ci"], float(e["anniversary_null_pct"])
+        d.plot([lo, hi], [i, i], color="#257de0", linewidth=1.3, solid_capstyle="round")
+        d.plot([pct], [i], marker="o", markersize=3.4, color="#257de0", markeredgecolor=SURFACE,
+               markeredgewidth=0.5, zorder=3)
+        d.plot([null], [i], marker="|", markersize=7, color="#5c5b57", markeredgewidth=1.1, zorder=2)
+        d.text(0.4, i + 0.3, e["label"].replace(" attacks", ""), fontsize=5.8, color=INK, va="bottom")
+    d.set_yticks([])
+    d.set_ylim(-0.5, len(evs) - 0.1)
+    d.set_xlim(0, 20)
+    d.xaxis.set_major_locator(FixedLocator([0, 10, 20]))
+    d.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
+    d.grid(axis="x", color=GRID, linewidth=0.5)
+    d.tick_params(axis="y", length=0)
+    title(d, "(d) Anniversary returns")
+    d.set_xlabel("in its own month ($|$ = chance)", fontsize=5.8, labelpad=2)
+
+    out = os.path.join(OUT, "fig_overview.pdf")
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.02)
+    fig.savefig(out.replace(".pdf", ".png"), bbox_inches="tight", pad_inches=0.02, dpi=200)
+    print("wrote", out)
+
+
 if __name__ == "__main__":
     main()
+    fig_overview(json.load(open(DATA)))

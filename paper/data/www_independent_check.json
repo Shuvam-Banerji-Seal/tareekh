@@ -120,9 +120,9 @@
  },
  {
   "macro": "ExclSectionOrIndex",
-  "paper": "7{,}450",
+  "paper": null,
   "recomputed": 7450,
-  "ok": true,
+  "ok": null,
   "note": ""
  },
  {
@@ -505,9 +505,9 @@
  },
  {
   "macro": "WireTfidfLrRawAcc",
-  "paper": "63.7",
+  "paper": null,
   "recomputed": 63.7,
-  "ok": true,
+  "ok": null,
   "note": ""
  },
  {

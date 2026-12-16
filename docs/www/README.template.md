@@ -136,7 +136,7 @@ enter the next version as provenance records.
 ```bibtex
 @inproceedings{banerjiseal2027tareekh,
   title     = {{TAREEKH}: Three Decades of Indian News with Audited, Evidence-Graded Dates},
-  author    = {Banerji Seal, Shuvam and Singh, Gautam and Sajjan, Youktik},
+  author    = {Banerji Seal, Shuvam and Singh, Gautam and Sajjan, Youktik and Datta, Suchana and Roy, Dwaipayan},
   booktitle = {Companion Proceedings of the ACM Web Conference 2027 (under review)},
   year      = {2027},
   url       = {https://huggingface.co/datasets/ShuvBan/tareekh}

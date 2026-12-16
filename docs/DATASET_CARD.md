@@ -1,6 +1,8 @@
 ---
 pretty_name: "TAREEKH: Three Decades of Indian News with Audited, Evidence-Graded Dates"
-license: cc-by-nc-sa-4.0
+license: other
+license_name: tareekh-terms
+license_link: https://github.com/Shuvam-Banerji-Seal/tareekh/blob/main/LICENSE
 language:
 - en
 - hi
@@ -118,7 +120,7 @@ SHA-256 of `tareekh-v1.0.sqlite.zst`: `2506f0a1a1c087e1a3a0484518b66558407a6168c
 | `wire_examples` | 28,027 | wire attribution: split, label (staff or one of six agencies), outlet, year, text and masked text |
 | `retrieval_topics` | 56 | 56 TREC-style topics: event dates, category, title, description (dates removed / stated), narrative, date source |
 | `retrieval_qrels` | 6,044 | graded relevance (0–2) of each pooled (topic, story) pair |
-| `retrieval_runs` | 1,253,016 | the paper's runs (`in_paper = 1`) and extra runs, ranked lists of 1,000 |
+| `retrieval_runs` | 1,253,016 | the paper's runs (`in_paper = 1`) and exploratory runs (`in_paper = 0`), ranked lists of up to 1,000 |
 | `retrieval_judgments` | 8,317 | every assessor judgment, by round (main, repeat, blind, dated, …), with the assessor's rationale |
 | `retrieval_windows` | 112 | the time windows the LLM and feedback priors used |
 | `retrieval_pool` | 6,044 | the judged pool |
@@ -241,6 +243,8 @@ The three largest outlets hold 49% of the stories and 2025–26 alone 24%. Read 
 
 ### Languages, bylines, exclusions
 
+99.5% of stories are in English; the others are kept but left out of the tasks.
+
 | Language | Stories |
 |---|---:|
 | en | 632,703 |
@@ -348,7 +352,7 @@ A complete account, with every count, is in the datasheet (stored in the file as
 
 ## Ethics and sensitive content
 
-- Stories name people, some private. Indian law bars naming victims of sexual offences and juvenile offenders; 13,412 stories on such offences are flagged (`sensitive_topic = 1`). Do not use the collection to profile individuals.
+- Stories name people, some private. Indian law bars naming victims of sexual offences and children in conflict with the law; 13,412 stories on such offences are flagged (`sensitive_topic = 1`, by a word list, so with false positives and misses). Published names are not redacted: the text is the published record. Filter on the flag, do not re-identify anyone, and do not use the collection to profile individuals. Removal requests (issue tracker or sbs22ms076@iiserkol.ac.in) withhold the story's text from the next version and from the repository's history.
 - This release's sitemap collector obeyed `robots.txt`; the earlier crawls (63% of stories) did not consult it. Checked against today's `robots.txt`, none of the stories whose site's file could be read is on a path disallowed to all crawlers; 23,923 stories on 13 hosts could not be checked.
 - The retrieval topics were drafted with a language model and their dates checked against a cited source; the relevance grades are a model's and have not been validated against human assessors.
 - Coverage over-represents English and national dailies; it is not a sample of the Indian press.
@@ -368,7 +372,7 @@ Versioned releases (this is **1.0**; the `meta` table records the build commit).
 ```bibtex
 @inproceedings{banerjiseal2027tareekh,
   title     = {{TAREEKH}: Three Decades of Indian News with Audited, Evidence-Graded Dates},
-  author    = {Banerji Seal, Shuvam and Singh, Gautam and Sajjan, Youktik},
+  author    = {Banerji Seal, Shuvam and Singh, Gautam and Sajjan, Youktik and Datta, Suchana and Roy, Dwaipayan},
   booktitle = {Companion Proceedings of the ACM Web Conference 2027 (under review)},
   year      = {2027},
   url       = {https://huggingface.co/datasets/ShuvBan/tareekh}

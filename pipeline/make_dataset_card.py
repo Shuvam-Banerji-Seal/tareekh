@@ -61,7 +61,9 @@ def main():
     w = L.append
     w("---")
     w('pretty_name: "TAREEKH: Three Decades of Indian News with Audited, Evidence-Graded Dates"')
-    w("license: cc-by-nc-sa-4.0")
+    w("license: other")
+    w("license_name: tareekh-terms")
+    w(f"license_link: https://github.com/{GH}/blob/main/LICENSE")
     w("language:\n- en\n- hi\n- mr\n- te\n- kn\n- gu\n- bn")
     w("multilinguality: multilingual")
     w("size_categories:\n- 100K<n<1M")
@@ -175,7 +177,7 @@ def main():
         "wire_examples": "wire attribution: split, label (staff or one of six agencies), outlet, year, text and masked text",
         "retrieval_topics": "56 TREC-style topics: event dates, category, title, description (dates removed / stated), narrative, date source",
         "retrieval_qrels": "graded relevance (0–2) of each pooled (topic, story) pair",
-        "retrieval_runs": "the paper's runs (`in_paper = 1`) and extra runs, ranked lists of 1,000",
+        "retrieval_runs": "the paper's runs (`in_paper = 1`) and exploratory runs (`in_paper = 0`), ranked lists of up to 1,000",
         "retrieval_judgments": "every assessor judgment, by round (main, repeat, blind, dated, …), with the assessor's rationale",
         "retrieval_windows": "the time windows the LLM and feedback priors used",
         "retrieval_pool": "the judged pool",
@@ -248,6 +250,8 @@ def main():
       "15 or more years; compare over time within an outlet's dense years.")
     w("")
     w("### Languages, bylines, exclusions")
+    w("")
+    w(f"{pct(p['languages'].get('en', 0), S)} of stories are in English; the others are kept but left out of the tasks.")
     w("")
     w("| Language | Stories |\n|---|---:|")
     for k, v in p["languages"].items():
@@ -353,9 +357,12 @@ def main():
     w("")
     w("## Ethics and sensitive content")
     w("")
-    w(f"- Stories name people, some private. Indian law bars naming victims of sexual offences and juvenile "
-      f"offenders; {M['NReleaseSensitive']} stories on such offences are flagged (`sensitive_topic = 1`). "
-      "Do not use the collection to profile individuals.")
+    w(f"- Stories name people, some private. Indian law bars naming victims of sexual offences and children in "
+      f"conflict with the law; {M['NReleaseSensitive']} stories on such offences are flagged (`sensitive_topic = 1`, by a "
+      "word list, so with false positives and misses). Published names are not redacted: the text is the "
+      "published record. Filter on the flag, do not re-identify anyone, and do not use the collection to "
+      "profile individuals. Removal requests (issue tracker or sbs22ms076@iiserkol.ac.in) withhold the "
+      "story's text from the next version and from the repository's history.")
     w(f"- This release's sitemap collector obeyed `robots.txt`; the earlier crawls ({M['PctCollectorEarlier']}% of "
       "stories) did not consult it. Checked against today's `robots.txt`, none of the stories whose site's file "
       f"could be read is on a path disallowed to all crawlers; {n(RB['unread_stories'])} stories on "
@@ -382,7 +389,7 @@ def main():
     w("```bibtex")
     w("@inproceedings{banerjiseal2027tareekh,")
     w("  title     = {{TAREEKH}: Three Decades of Indian News with Audited, Evidence-Graded Dates},")
-    w("  author    = {Banerji Seal, Shuvam and Singh, Gautam and Sajjan, Youktik},")
+    w("  author    = {Banerji Seal, Shuvam and Singh, Gautam and Sajjan, Youktik and Datta, Suchana and Roy, Dwaipayan},")
     w("  booktitle = {Companion Proceedings of the ACM Web Conference 2027 (under review)},")
     w("  year      = {2027},")
     w(f"  url       = {{https://huggingface.co/datasets/{HF}}}")
