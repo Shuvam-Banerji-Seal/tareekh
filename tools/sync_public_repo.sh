@@ -29,6 +29,9 @@ copy archive/README.md
 for f in archive/scrapers/*; do copy "$f"; done
 copy tools/sync_public_repo.sh
 
+# the benchmarks' ground truth, as on Hugging Face
+rm -rf "$DEST/ground_truth"; cp -rp data/release/www/ground_truth "$DEST/ground_truth"
+
 # the analysis behind every number and figure of the papers
 copy paper/Makefile
 for f in paper/scripts/*.py; do copy "$f"; done

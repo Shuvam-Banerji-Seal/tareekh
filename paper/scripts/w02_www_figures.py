@@ -181,14 +181,15 @@ def fig_overview(p):
              handleheight=0.8, columnspacing=0.6, borderaxespad=0, handletextpad=0.3, fontsize=5.6)
 
     ends = []
+    drift = json.load(open(os.path.join(HERE, "..", "data", "www_drift.json")))["pairs"]   # w06: per-outlet means
     for (old, new, change), col in zip(RENAMES, PLACE_COLOURS):
-        series = fd[f"{old}>{new}"]
-        xs = [int(y) for y in sorted(series, key=int) if sum(series[y]) >= 20]
-        ys = [100 * series[str(y)][0] / sum(series[str(y)]) for y in xs]
+        series = drift[f"{old}>{new}"]["yearly"]
+        xs = [int(y) for y in sorted(series, key=int)]
+        ys = [series[str(y)]["share"] for y in xs]
         c.plot(xs, ys, color=col, linewidth=1.3, solid_capstyle="round")
         cy = next((yy for xx, yy in zip(xs, ys) if xx >= change), None)
         if cy is not None:
-            c.plot([change], [cy], marker="o", markersize=2.6, color=col, markeredgecolor=SURFACE,
+            c.plot([change], [cy], marker="o", markersize=4.2, color=col, markeredgecolor=SURFACE,
                    markeredgewidth=0.5, zorder=3)
         ends.append((ys[-1], xs[-1], new.capitalize()))
     # direct labels at the line ends, spread so that none overlap (min 9 points apart)
@@ -215,7 +216,8 @@ def fig_overview(p):
         d.plot([pct], [i], marker="o", markersize=3.4, color="#257de0", markeredgecolor=SURFACE,
                markeredgewidth=0.5, zorder=3)
         d.plot([null], [i], marker="|", markersize=7, color="#5c5b57", markeredgewidth=1.1, zorder=2)
-        d.text(0.4, i + 0.3, e["label"].replace(" attacks", ""), fontsize=5.8, color=INK, va="bottom")
+        name = {"26/11 attacks": "Mumbai attacks"}.get(e["label"], e["label"])
+        d.text(0.4, i + 0.3, f'{name} ({e["start"][:4]})', fontsize=5.8, color=INK, va="bottom")
     d.set_yticks([])
     d.set_ylim(-0.5, len(evs) - 0.1)
     d.set_xlim(0, 20)

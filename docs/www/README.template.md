@@ -36,6 +36,31 @@ Count stories through the `corpus` view: `is_complete = 1 AND duplicate_of IS NU
 Rows of `stories` also include the excluded rows and the duplicate captures, each
 labelled. The dataset card describes every table and column.
 
+## Ground truth
+
+The benchmarks' ground truth is in [`ground_truth/`](ground_truth/), the same files as in the
+dataset's `ground_truth/` folder on Hugging Face, written from the release file by
+`pipeline/export_ground_truth.py` (see [`ground_truth/README.md`](ground_truth/README.md)):
+
+- `retrieval/qrels.txt`: TREC qrels for the {RetNTopics} temporal retrieval topics,
+  {JudPoolPairs} pairs graded 0 (not relevant), 1 (partly) or 2 (relevant).
+- `retrieval/topics.dates_removed.txt` and `topics.dates_stated.txt`: the topics in TREC
+  form, as systems read them and as the grades follow; `topics.jsonl` adds each event's
+  dates and the source they were checked against.
+- `retrieval/judgments.jsonl`: every assessor judgment with its rationale, all rounds.
+- `retrieval/runs/*.run.gz`: the paper's 13 runs.
+- `dating/*.tsv` and `wire/*.tsv`: the gold labels of the dating and wire-attribution
+  splits.
+
+How the pairs were judged: the top {RetPoolDepth} stories of each run were pooled, and a
+Claude Haiku 5.5 assessor graded each pair against the topic's narrative under
+[`docs/judging_guidelines.md`](docs/judging_guidelines.md), shown the story's outlet,
+title and opening but not its date. A second assessor regraded {JudAgreePairs} pairs
+({JudExactPct}% exact agreement, Cohen's κ {JudKappa}); a human sample of
+{JudAuthorSample} pairs is being graded, so the qrels are silver until its agreement is
+published. Score a run with
+`python pipeline/evaluate_retrieval.py ground_truth/retrieval/qrels.txt your.run`.
+
 ## Every number and figure comes from a script
 
 The paper quotes **no hand-typed number**. Each count, share and score in
@@ -81,6 +106,7 @@ annotate/app.py      the hand-check site used for audit and grading sheets
 paper/scripts/       every analysis behind the paper (e*: analyses, w*: WWW paper build)
 paper/data/          the analyses' result files (JSON)
 paper/latex/www/     the paper: www_sbs.tex (single file), www_sbs.bib, figures/, PDF
+ground_truth/        qrels, topics, judgments, runs and task labels as plain files
 docs/                datasheet, dataset card, judging guidelines, code notes
 tools/               sync_public_repo.sh (how this repository is assembled)
 ```

@@ -1,0 +1,616 @@
+<top>
+<num> Number: T01
+<title> Pokhran nuclear tests
+
+<desc> Description:
+Find stories about India's Pokhran-II (Operation Shakti) nuclear weapon tests carried out at the Pokhran range in Rajasthan.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T02
+<title> Amartya Sen Nobel Prize
+
+<desc> Description:
+Find stories about the announcement that Amartya Sen had been awarded the Nobel Memorial Prize in Economic Sciences.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T03
+<title> Kargil war
+
+<desc> Description:
+Find stories about the armed conflict between India and Pakistan in the Kargil sector of Jammu and Kashmir to its end.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T04
+<title> Orissa super cyclone
+
+<desc> Description:
+Find stories about the super cyclone that made landfall on the Orissa (now Odisha) coast and the devastation and relief effort that followed.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T05
+<title> Clinton visit to India
+
+<desc> Description:
+Find stories about US President Bill Clinton's visit to India, which took him to New Delhi, Agra, Jaipur, Hyderabad and Mumbai.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T06
+<title> Chhattisgarh Uttaranchal Jharkhand statehood
+
+<desc> Description:
+Find stories about the creation of three new states: Chhattisgarh (), Uttaranchal, now Uttarakhand (), and Jharkhand ().
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T07
+<title> Gujarat earthquake
+
+<desc> Description:
+Find stories about the earthquake centred in Kutch district, Gujarat, on the morning and its aftermath.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T08
+<title> Parliament attack
+
+<desc> Description:
+Find stories about the armed attack on the Parliament complex in New Delhi.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T09
+<title> Godhra train fire Gujarat riots
+
+<desc> Description:
+Find stories about the fire on the Sabarmati Express at Godhra and the communal violence across Gujarat in the days that followed.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T10
+<title> NatWest Series final Lord's
+
+<desc> Description:
+Find stories about India's two-wicket win over England in the NatWest Series one-day final at Lord's.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T11
+<title> Kalpana Chawla Columbia disaster
+
+<desc> Description:
+Find stories about the break-up of Space Shuttle Columbia on re-entry, which killed its seven crew members, including India-born astronaut Kalpana Chawla.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T12
+<title> India Australia World Cup final
+
+<desc> Description:
+Find stories about the Cricket World Cup final at the Wanderers, Johannesburg, which Australia won against India by 125 runs.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T13
+<title> Lok Sabha election results
+
+<desc> Description:
+Find stories about the results of the Lok Sabha general election, counted, after which the Congress-led United Progressive Alliance formed the government with Manmohan Singh as Prime Minister.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T14
+<title> Indian Ocean tsunami
+
+<desc> Description:
+Find stories about the earthquake and tsunami and its impact on India, including Tamil Nadu, Andhra Pradesh, Kerala, Puducherry and the Andaman and Nicobar Islands.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T15
+<title> Mumbai floods
+
+<desc> Description:
+Find stories about the record rainfall that flooded Mumbai and brought the city to a standstill, and its immediate aftermath.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T16
+<title> Right to Information Act
+
+<desc> Description:
+Find stories about the Right to Information Act coming into force across India.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T17
+<title> Bush visit nuclear deal
+
+<desc> Description:
+Find stories about US President George W. Bush's visit to India and the civil nuclear agreement he and Prime Minister Manmohan Singh announced during it.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T18
+<title> Mumbai train blasts
+
+<desc> Description:
+Find stories about the seven bomb blasts on Mumbai suburban trains.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T19
+<title> Tata Steel Corus takeover
+
+<desc> Description:
+Find stories about Tata Steel winning the auction for Anglo-Dutch steelmaker Corus.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T20
+<title> World Twenty20 final Pakistan
+
+<desc> Description:
+Find stories about India's five-run win over Pakistan in the final of the inaugural ICC World Twenty20 at Johannesburg.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T21
+<title> Chandrayaan-1 launch
+
+<desc> Description:
+Find stories about the launch of Chandrayaan-1, India's first lunar mission, on a PSLV rocket from Sriharikota.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T22
+<title> Mumbai terror attacks Taj
+
+<desc> Description:
+Find stories about the coordinated attacks by ten gunmen in Mumbai, at sites including the Taj Mahal Palace and Trident hotels, Chhatrapati Shivaji Terminus and Nariman House.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T23
+<title> Satyam accounting fraud
+
+<desc> Description:
+Find stories about Satyam Computer Services chairman B. Ramalinga Raju's disclosure that the company's accounts had been falsified.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T24
+<title> UPA general election win
+
+<desc> Description:
+Find stories about the results of the Lok Sabha general election, counted and declared, which returned the Congress-led United Progressive Alliance to power.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T25
+<title> Ayodhya title suit verdict
+
+<desc> Description:
+Find stories about the Allahabad High Court's judgment in the Ayodhya title suits, which divided the disputed land into three parts.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T26
+<title> Commonwealth Games Delhi
+
+<desc> Description:
+Find stories about the XIX Commonwealth Games held in Delhi.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T27
+<title> India wins Cricket World Cup
+
+<desc> Description:
+Find stories about India's six-wicket win over Sri Lanka in the Cricket World Cup final at the Wankhede Stadium, Mumbai.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T28
+<title> Anna Hazare fast Lokpal
+
+<desc> Description:
+Find stories about Anna Hazare's hunger strike for a Jan Lokpal Bill that began with his detention in Delhi and ended at Ramlila Maidan.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T29
+<title> power grid failure blackout
+
+<desc> Description:
+Find stories about the collapse of India's northern, eastern and north-eastern power grids.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T30
+<title> Delhi gang rape protests
+
+<desc> Description:
+Find stories about the gang rape and assault of a young woman on a moving bus in Delhi, the protests it set off, and her death.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T31
+<title> Uttarakhand floods Kedarnath
+
+<desc> Description:
+Find stories about the flash floods and landslides in Uttarakhand, including the destruction at Kedarnath, and the rescue of stranded pilgrims that followed.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T32
+<title> Mangalyaan launch
+
+<desc> Description:
+Find stories about the launch of ISRO's Mars Orbiter Mission (Mangalyaan) on a PSLV rocket from Sriharikota.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T33
+<title> Lok Sabha results BJP majority
+
+<desc> Description:
+Find stories about the results of the Lok Sabha general election, declared, in which the BJP won a majority of seats and Narendra Modi became Prime Minister.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T34
+<title> Mangalyaan enters Mars orbit
+
+<desc> Description:
+Find stories about ISRO's Mars Orbiter Mission (Mangalyaan) entering orbit around Mars.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T35
+<title> Nepal earthquake
+
+<desc> Description:
+Find stories about the earthquake that struck Nepal, its effects in India, and India's rescue and relief effort in Nepal.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T36
+<title> NJAC struck down collegium
+
+<desc> Description:
+Find stories about the Supreme Court's judgment striking down the National Judicial Appointments Commission and upholding the collegium system of appointing judges.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T37
+<title> Sindhu Olympic silver
+
+<desc> Description:
+Find stories about P. V. Sindhu winning the silver medal in women's singles badminton at the Rio Olympics, after losing the final to Carolina Marín.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T38
+<title> demonetisation 500 1000 notes
+
+<desc> Description:
+Find stories about the government's announcement withdrawing the legal tender status of Rs 500 and Rs 1,000 banknotes, and its immediate effects.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T39
+<title> GST rollout
+
+<desc> Description:
+Find stories about the nationwide rollout of the Goods and Services Tax.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T40
+<title> triple talaq verdict
+
+<desc> Description:
+Find stories about the Supreme Court's judgment that set aside the practice of instant triple talaq.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T41
+<title> Kerala floods
+
+<desc> Description:
+Find stories about the floods and landslides in Kerala caused by the heavy rainfall, which peaked in the spells.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T42
+<title> Section 377 verdict
+
+<desc> Description:
+Find stories about the Supreme Court's judgment in Navtej Singh Johar v. Union of India, which decriminalised consensual sexual acts between adults of the same sex under Section 377.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T43
+<title> Pulwama attack
+
+<desc> Description:
+Find stories about the suicide car-bomb attack on a CRPF convoy at Lethapora in Pulwama district, Jammu and Kashmir.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T44
+<title> Ayodhya verdict Supreme Court
+
+<desc> Description:
+Find stories about the Supreme Court's judgment in the Ayodhya title dispute.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T45
+<title> nationwide lockdown
+
+<desc> Description:
+Find stories about the nationwide COVID-19 lockdown in India announced and extended in phases.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T46
+<title> Galwan valley clash
+
+<desc> Description:
+Find stories about the clash between Indian and Chinese troops in the Galwan Valley, eastern Ladakh, on the night, in which soldiers on both sides were killed.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T47
+<title> COVID vaccination drive launch
+
+<desc> Description:
+Find stories about the launch of India's COVID-19 vaccination drive, beginning with health-care workers.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T48
+<title> Neeraj Chopra javelin gold
+
+<desc> Description:
+Find stories about Neeraj Chopra winning the men's javelin throw gold medal at the Tokyo Olympics in the final.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T49
+<title> Ukraine evacuation Indian students
+
+<desc> Description:
+Find stories about Operation Ganga, the Indian government's evacuation of its citizens, mostly students, from Ukraine through neighbouring countries.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T50
+<title> presidential election result
+
+<desc> Description:
+Find stories about the counting of votes in the presidential election and the declaration of Droupadi Murmu as President-elect.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T51
+<title> Chandrayaan-3 Moon landing
+
+<desc> Description:
+Find stories about the soft landing of Chandrayaan-3's lander near the Moon's south pole.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T52
+<title> G20 summit New Delhi
+
+<desc> Description:
+Find stories about the G20 leaders' summit hosted by India at Bharat Mandapam, New Delhi.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T53
+<title> Lok Sabha results NDA third term
+
+<desc> Description:
+Find stories about the results of the Lok Sabha general election, declared, after which the BJP-led National Democratic Alliance formed the government and Narendra Modi began a third term.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T54
+<title> T20 World Cup final
+
+<desc> Description:
+Find stories about India's seven-run win over South Africa in the final of the ICC Men's T20 World Cup at Bridgetown, Barbados.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T55
+<title> Operation Sindoor
+
+<desc> Description:
+Find stories about India's strikes on sites in Pakistan and Pakistan-administered Kashmir under Operation Sindoor, launched, and the military exchanges that continued until the cessation of hostilities.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+
+<top>
+<num> Number: T56
+<title> Air India Ahmedabad crash
+
+<desc> Description:
+Find stories about the crash of Air India Flight 171, a Boeing 787-8 bound for London Gatwick, shortly after take-off from Ahmedabad.
+
+<narr> Narrative:
+Judged against the narrative of this topic in topics.dates_stated.txt, which states the event's dates; systems should not read it.
+</top>
+

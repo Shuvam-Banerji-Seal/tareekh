@@ -104,7 +104,16 @@ Always count **stories** through the `corpus` view (or `is_complete = 1 AND dupl
 ```
 ShuvBan/tareekh
 ├── README.md                      this card
-└── tareekh-v1.0.sqlite.zst     the whole release, one zstd-compressed SQLite database
+├── tareekh-v1.0.sqlite.zst     the whole release, one zstd-compressed SQLite database
+└── ground_truth/                  the benchmarks' gold labels and judgments as plain files
+    ├── retrieval/qrels.txt          TREC qrels (topic 0 article_id grade)
+    ├── retrieval/topics.*.txt       TREC topics, dates removed / dates stated
+    ├── retrieval/topics.jsonl       every topic field, with event dates and reference source
+    ├── retrieval/judgments.jsonl    every assessor judgment, all rounds, with rationale
+    ├── retrieval/runs/*.run.gz      the paper's 13 runs (TREC run format)
+    ├── dating/<split>.tsv           article_id, gold year, outlet
+    ├── wire/<split>.tsv             article_id, label, outlet, year
+    ├── README.md, SHA256SUMS
 ```
 
 SHA-256 of `tareekh-v1.0.sqlite.zst`: `2506f0a1a1c087e1a3a0484518b66558407a6168c35cfaa5c2c74431ef4c76b2`
@@ -312,7 +321,7 @@ Of 710,369 rows, 34,031 are excluded (each with its reason) and 40,373 are dupli
 |---|---:|---:|
 | BM25 | 0.563 | 0.568 |
 | BM25 + RM3 | 0.530 | 0.525 |
-| Dense (all-MiniLM-L6-v2) | 0.535 | – |
+| Dense (all-MiniLM-L6-v2) | 0.535 | 0.544 |
 | Qwen3-Reranker-0.6B over RM3 | 0.599 | 0.655 |
 | RM3 + prior from the feedback window | 0.548 | – |
 | RM3 + prior from an LLM's date for the event | **0.755** | – |
@@ -320,6 +329,15 @@ Of 710,369 rows, 34,031 are excluded (each with its reason) and 40,373 are dupli
 | RM3 + prior from the event's dates (oracle) | 0.860 | 0.849 |
 
 With dates removed, only the LLM-dated prior beats BM25 significantly among non-oracle runs (Holm-corrected p=0.001). Dating an event from the collection itself is the open problem.
+
+### Ground truth
+
+Every benchmark's ground truth is in the database (`retrieval_qrels`, `retrieval_topics`, `retrieval_judgments`, `retrieval_runs`, `dating_examples`, `wire_examples`) and, as plain files, in [`ground_truth/`](ground_truth/), written from the database by `pipeline/export_ground_truth.py` and checked by its `SHA256SUMS`. The same folder is in the GitHub repository.
+
+- **Retrieval qrels.** `ground_truth/retrieval/qrels.txt` holds 6,044 graded pairs over 56 topics. How they were judged: the top 30 stories of each of 13 runs were pooled; a Claude Haiku 5.5 assessor graded each pair 0–2 against the topic's narrative under the released guidelines (`docs/judging_guidelines.md` on GitHub), shown the topic and the story's outlet, title and opening but not its date. A prompt that graded a mere mention 0, against the narratives of 41 topics, was corrected and those topics regraded; the qrels hold the corrected grades. A second assessor regraded a stratified sample of 540 pairs: 90% exact agreement, Cohen's κ 0.84, which measures consistency between model assessors, not validity. **Human validation:** annotators working alone are grading a stratified sample of 336 pairs; their agreement with the model will be added to this card and the next version. Until then the qrels are silver.
+- **Topics.** `topics.dates_removed.txt` is what systems read; `topics.dates_stated.txt` is what the grades follow; `topics.jsonl` adds each event's start and end dates, subject area and reference source.
+- **Runs.** The 13 runs the paper reports, so any score in the table above can be recomputed: `python pipeline/evaluate_retrieval.py ground_truth/retrieval/qrels.txt run.txt` (nDCG@10 with grades as gains, P@10, and the judged share of the top ten, which a new system should report because the pool was built from these runs).
+- **Dating and wire labels.** `dating/<split>.tsv` (gold year from a URL date or sitemap filing) and `wire/<split>.tsv` (label from a typed byline); join `article_id` to `corpus` or the task tables for text.
 
 ## How it was built and audited
 

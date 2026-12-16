@@ -1,0 +1,616 @@
+<top>
+<num> Number: T01
+<title> Pokhran nuclear tests
+
+<desc> Description:
+Find stories about India's Pokhran-II (Operation Shakti) nuclear weapon tests carried out at the Pokhran range in Rajasthan on 11 and 13 May 1998.
+
+<narr> Narrative:
+A relevant story reports on the May 1998 tests, the government's announcement that India was a nuclear weapons state, or the immediate domestic and international reaction, including sanctions and Pakistan's tests later that month. A story that mentions the 1998 tests only as background, for example in coverage of later nuclear policy, is partially relevant. Stories about the 1974 Pokhran-I test, missile tests, or nuclear energy in general are not relevant.
+</top>
+
+<top>
+<num> Number: T02
+<title> Amartya Sen Nobel Prize
+
+<desc> Description:
+Find stories about the announcement on 14 October 1998 that Amartya Sen had been awarded the Nobel Memorial Prize in Economic Sciences.
+
+<narr> Narrative:
+A relevant story reports the award, profiles Sen and his work on welfare economics in the context of the prize, or covers reactions and the December 1998 award ceremony. A story that cites Sen as a 'Nobel laureate' in passing while covering other matters is partially relevant. Stories about other Nobel prizes, including Abhijit Banerjee's 2019 economics prize, or about Sen's later public commentary are not relevant.
+</top>
+
+<top>
+<num> Number: T03
+<title> Kargil war
+
+<desc> Description:
+Find stories about the 1999 armed conflict between India and Pakistan in the Kargil sector of Jammu and Kashmir, from early May to its end on 26 July 1999.
+
+<narr> Narrative:
+A relevant story reports on the fighting, the recapture of positions such as Tololing and Tiger Hill, casualties, diplomacy during the conflict, or its immediate aftermath. A story that refers to Kargil only as background, such as a later Kargil Vijay Diwas anniversary piece or a profile of a veteran, is partially relevant. Stories about other India-Pakistan hostilities, such as the 2016 surgical strikes, 2019 Balakot strike or 2025 conflict, are not relevant.
+</top>
+
+<top>
+<num> Number: T04
+<title> Orissa super cyclone
+
+<desc> Description:
+Find stories about the super cyclone that made landfall on the Orissa (now Odisha) coast on 29 October 1999 and the devastation and relief effort that followed.
+
+<narr> Narrative:
+A relevant story reports on the cyclone's landfall, the storm surge, the death toll, damage in districts such as Jagatsinghpur and Kendrapara, or rescue and relief operations in the following weeks. A story that mentions the 1999 super cyclone only as a benchmark, for example when a later storm approaches Odisha, is partially relevant. Stories about other cyclones, such as Phailin (2013), Fani (2019) or Amphan (2020), are not relevant.
+</top>
+
+<top>
+<num> Number: T05
+<title> Clinton visit to India
+
+<desc> Description:
+Find stories about US President Bill Clinton's visit to India from 19 to 25 March 2000, which took him to New Delhi, Agra, Jaipur, Hyderabad and Mumbai.
+
+<narr> Narrative:
+A relevant story reports on the visit's programme, Clinton's talks with Prime Minister Vajpayee, the documents signed, his address to Parliament, or analysis of what the visit meant for India-US relations. A story that mentions the visit only in passing, for example in coverage of his stop in Pakistan, is partially relevant. Stories about visits by other US presidents, such as George W. Bush (2006), Barack Obama (2010, 2015) or Donald Trump (2020), are not relevant.
+</top>
+
+<top>
+<num> Number: T06
+<title> Chhattisgarh Uttaranchal Jharkhand statehood
+
+<desc> Description:
+Find stories about the creation of three new states in November 2000: Chhattisgarh (1 November), Uttaranchal, now Uttarakhand (9 November), and Jharkhand (15 November).
+
+<narr> Narrative:
+A relevant story reports on the formation of any of the three states, the swearing-in of their first governments, or the division of assets, capitals and administrative services that accompanied it. A story that mentions the states' creation in 2000 only as background is partially relevant. Stories about the formation of Telangana in 2014, other statehood demands, or routine politics in these states are not relevant.
+</top>
+
+<top>
+<num> Number: T07
+<title> Gujarat earthquake
+
+<desc> Description:
+Find stories about the earthquake centred in Kutch district, Gujarat, on the morning of 26 January 2001 and its aftermath.
+
+<narr> Narrative:
+A relevant story reports on the earthquake's damage in Bhuj, Anjar, Ahmedabad and elsewhere, the death toll, rescue and relief work, or reconstruction in the following months. A story that mentions the 2001 earthquake only as background, such as an anniversary piece or a reference in coverage of building codes, is partially relevant. Stories about other earthquakes, such as the 2005 Kashmir or 2015 Nepal earthquakes, are not relevant.
+</top>
+
+<top>
+<num> Number: T08
+<title> Parliament attack
+
+<desc> Description:
+Find stories about the armed attack on the Parliament complex in New Delhi on 13 December 2001.
+
+<narr> Narrative:
+A relevant story reports on the attack, the security personnel and attackers killed, the investigation and arrests, or the India-Pakistan military standoff that followed. A story that mentions the 2001 attack only as background, for example in coverage of the later trial or of Afzal Guru's 2013 execution, is partially relevant. Stories about the Lok Sabha security breach of 13 December 2023 or other attacks on government buildings are not relevant.
+</top>
+
+<top>
+<num> Number: T09
+<title> Godhra train fire Gujarat riots
+
+<desc> Description:
+Find stories about the fire on the Sabarmati Express at Godhra on 27 February 2002 and the communal violence across Gujarat in the days that followed.
+
+<narr> Narrative:
+A relevant story reports on the train fire, the violence that began on 28 February, the curfews, army deployment, relief camps, or official and political responses in the following weeks. A story that refers back to the 2002 events only as background, such as coverage of later commission reports, court verdicts or anniversaries, is partially relevant. Stories about communal violence in other places or years are not relevant.
+</top>
+
+<top>
+<num> Number: T10
+<title> NatWest Series final Lord's
+
+<desc> Description:
+Find stories about India's two-wicket win over England in the NatWest Series one-day final at Lord's on 13 July 2002.
+
+<narr> Narrative:
+A relevant story reports on or analyses the final, including the chase and the batting of Yuvraj Singh and Mohammad Kaif, or the reactions to the win. A story that mentions the final only in passing, for example in a later profile of a player, is partially relevant. Stories about other tri-series finals, the 1983 World Cup final at Lord's, or other India-England matches are not relevant.
+</top>
+
+<top>
+<num> Number: T11
+<title> Kalpana Chawla Columbia disaster
+
+<desc> Description:
+Find stories about the break-up of Space Shuttle Columbia on re-entry on 1 February 2003, which killed its seven crew members, including India-born astronaut Kalpana Chawla.
+
+<narr> Narrative:
+A relevant story reports on the accident, Chawla's death, tributes and reactions in India, or the investigation into the cause. A story that mentions Chawla or the Columbia disaster only as background, for example in coverage of later spaceflights or institutions named after her, is partially relevant. Stories about her 1997 first flight, the 1986 Challenger accident, or other Indian-origin astronauts are not relevant.
+</top>
+
+<top>
+<num> Number: T12
+<title> India Australia World Cup final
+
+<desc> Description:
+Find stories about the 2003 Cricket World Cup final at the Wanderers, Johannesburg, on 23 March 2003, which Australia won against India by 125 runs.
+
+<narr> Narrative:
+A relevant story reports on or analyses the final, previews it in the days just before, or covers reactions to India's defeat. A story that mentions the 2003 final only in passing is partially relevant. Stories about other World Cup finals, including the 2011 final and the 2023 India-Australia final, are not relevant.
+</top>
+
+<top>
+<num> Number: T13
+<title> Lok Sabha election results
+
+<desc> Description:
+Find stories about the results of the 2004 Lok Sabha general election, counted on 13 May 2004, after which the Congress-led United Progressive Alliance formed the government with Manmohan Singh as Prime Minister.
+
+<narr> Narrative:
+A relevant story reports on the counting and results, analyses the outcome, or covers the government formation that directly followed, including Manmohan Singh's swearing-in on 22 May 2004. A story about the 2004 campaign or polling phases, or one that mentions the result only as background, is partially relevant. Stories about the 1999, 2009, 2014 or 2024 general elections, or about state assembly elections, are not relevant.
+</top>
+
+<top>
+<num> Number: T14
+<title> Indian Ocean tsunami
+
+<desc> Description:
+Find stories about the earthquake and tsunami of 26 December 2004 and its impact on India, including Tamil Nadu, Andhra Pradesh, Kerala, Puducherry and the Andaman and Nicobar Islands.
+
+<narr> Narrative:
+A relevant story reports on the tsunami, the deaths and damage along India's coasts, the rescue and relief effort, or rehabilitation in the following weeks. A story that mentions the 2004 tsunami only as background, such as an anniversary piece or coverage of the later warning system, is partially relevant. Stories about other tsunamis, such as the 2011 Japan tsunami, or about routine tsunami warnings are not relevant.
+</top>
+
+<top>
+<num> Number: T15
+<title> Mumbai floods
+
+<desc> Description:
+Find stories about the record rainfall of 26 July 2005 that flooded Mumbai and brought the city to a standstill, and its immediate aftermath.
+
+<narr> Narrative:
+A relevant story reports on the deluge, deaths, stranded commuters, the disruption of trains, flights, banking and telecommunications, or the clean-up and inquiry in the following days. A story that mentions '26 July' only as a benchmark during a later monsoon is partially relevant. Stories about monsoon flooding in Mumbai in other years, or about floods elsewhere in India, are not relevant.
+</top>
+
+<top>
+<num> Number: T16
+<title> Right to Information Act
+
+<desc> Description:
+Find stories about the Right to Information Act, 2005 coming into force across India on 12 October 2005.
+
+<narr> Narrative:
+A relevant story reports on the Act taking effect, explains its provisions and procedures, or covers the first applications and the setting up of information commissions. A story about the bill's passage in mid-2005, or one that cites the Act only as background, is partially relevant. Stories about individual RTI disclosures in later years, the 2019 amendment, or state-level information laws enacted before 2005 are not relevant.
+</top>
+
+<top>
+<num> Number: T17
+<title> Bush visit nuclear deal
+
+<desc> Description:
+Find stories about US President George W. Bush's visit to India from 1 to 3 March 2006 and the civil nuclear agreement he and Prime Minister Manmohan Singh announced during it.
+
+<narr> Narrative:
+A relevant story reports on the visit, the talks in New Delhi and Hyderabad, the plan to separate civilian and military nuclear facilities, or reactions to the agreement. A story that mentions the March 2006 visit only as background is partially relevant. Stories about the July 2005 joint statement, the 2008 trust vote or Nuclear Suppliers Group waiver, or visits by other US presidents are not relevant.
+</top>
+
+<top>
+<num> Number: T18
+<title> Mumbai train blasts
+
+<desc> Description:
+Find stories about the seven bomb blasts on Mumbai suburban trains on 11 July 2006.
+
+<narr> Narrative:
+A relevant story reports on the blasts, the casualties, the restoration of rail services, or the investigation and arrests that followed. A story that mentions the 2006 blasts only as background, such as coverage of the trial verdicts in later years, is partially relevant. Stories about other attacks in Mumbai, such as the 1993 serial blasts, the 2003 blasts, the 2008 attacks or the 2011 blasts, are not relevant.
+</top>
+
+<top>
+<num> Number: T19
+<title> Tata Steel Corus takeover
+
+<desc> Description:
+Find stories about Tata Steel winning the auction for Anglo-Dutch steelmaker Corus on 31 January 2007.
+
+<narr> Narrative:
+A relevant story reports on the auction against Brazil's CSN, the price and financing of the deal, or market and political reactions. A story that cites the Corus deal only as background, for example in coverage of other Indian overseas acquisitions, is partially relevant. Stories about Tata Motors' acquisition of Jaguar Land Rover, the later restructuring of Tata Steel's European operations, or other steel industry news are not relevant.
+</top>
+
+<top>
+<num> Number: T20
+<title> World Twenty20 final Pakistan
+
+<desc> Description:
+Find stories about India's five-run win over Pakistan in the final of the inaugural ICC World Twenty20 at Johannesburg on 24 September 2007.
+
+<narr> Narrative:
+A relevant story reports on or analyses the final, previews it in the days just before, or covers the team's return and celebrations. A story that mentions the 2007 title only in passing is partially relevant. Stories about later T20 World Cups, including India's 2024 title, or about other India-Pakistan matches are not relevant.
+</top>
+
+<top>
+<num> Number: T21
+<title> Chandrayaan-1 launch
+
+<desc> Description:
+Find stories about the launch of Chandrayaan-1, India's first lunar mission, on a PSLV rocket from Sriharikota on 22 October 2008.
+
+<narr> Narrative:
+A relevant story reports on the launch, the mission's objectives and instruments, or its early milestones in the following weeks, such as lunar orbit insertion and the Moon Impact Probe. A story that mentions Chandrayaan-1 only as background, for example in coverage of its 2009 water findings, is partially relevant. Stories about Chandrayaan-2 (2019), Chandrayaan-3 (2023) or other ISRO launches are not relevant.
+</top>
+
+<top>
+<num> Number: T22
+<title> Mumbai terror attacks Taj
+
+<desc> Description:
+Find stories about the coordinated attacks by ten gunmen in Mumbai from 26 to 29 November 2008, at sites including the Taj Mahal Palace and Trident hotels, Chhatrapati Shivaji Terminus and Nariman House.
+
+<narr> Narrative:
+A relevant story reports on the attacks, the security operations, the victims, the capture of Ajmal Kasab, or the immediate political and diplomatic fallout. A story that mentions 26/11 only as background, such as coverage of Kasab's trial or later anniversaries, is partially relevant. Stories about other attacks in Mumbai, such as the 1993, 2003, 2006 or 2011 bombings, are not relevant.
+</top>
+
+<top>
+<num> Number: T23
+<title> Satyam accounting fraud
+
+<desc> Description:
+Find stories about Satyam Computer Services chairman B. Ramalinga Raju's disclosure on 7 January 2009 that the company's accounts had been falsified.
+
+<narr> Narrative:
+A relevant story reports on Raju's confession and resignation, the fall in Satyam's shares, the arrests and investigations, or the government's steps to rescue the company in the following weeks. A story that mentions the Satyam case only as background, for example in coverage of the later trial or of other corporate frauds, is partially relevant. Stories about other accounting frauds or general IT industry news are not relevant.
+</top>
+
+<top>
+<num> Number: T24
+<title> UPA general election win
+
+<desc> Description:
+Find stories about the results of the 2009 Lok Sabha general election, counted and declared on 16 May 2009, which returned the Congress-led United Progressive Alliance to power.
+
+<narr> Narrative:
+A relevant story reports on the counting and results, analyses the outcome, or covers the government formation that directly followed, including Manmohan Singh's swearing-in for a second term on 22 May 2009. A story about the 2009 campaign or polling phases, or one that mentions the result only as background, is partially relevant. Stories about the 2004, 2014 or 2024 general elections, or about state assembly elections, are not relevant.
+</top>
+
+<top>
+<num> Number: T25
+<title> Ayodhya title suit verdict
+
+<desc> Description:
+Find stories about the Allahabad High Court's judgment of 30 September 2010 in the Ayodhya title suits, which divided the disputed land into three parts.
+
+<narr> Narrative:
+A relevant story reports on the judgment and its reasoning, the security arrangements around its delivery, or the reactions and appeals that directly followed. A story that mentions the 2010 judgment only as background is partially relevant. Stories about the Supreme Court's 2019 Ayodhya judgment, the 1992 demolition, or later temple construction are not relevant.
+</top>
+
+<top>
+<num> Number: T26
+<title> Commonwealth Games Delhi
+
+<desc> Description:
+Find stories about the XIX Commonwealth Games held in Delhi from 3 to 14 October 2010.
+
+<narr> Narrative:
+A relevant story reports on the opening or closing ceremonies, events and results, Indian medal winners, or the conduct of the Games while they were under way. A story about preparations and controversies before the Games, or one that mentions them only as background, is partially relevant. Stories about other Commonwealth Games, such as Manchester 2002, Glasgow 2014 or Birmingham 2022, or about corruption cases heard in later years, are not relevant.
+</top>
+
+<top>
+<num> Number: T27
+<title> India wins Cricket World Cup
+
+<desc> Description:
+Find stories about India's six-wicket win over Sri Lanka in the 2011 Cricket World Cup final at the Wankhede Stadium, Mumbai, on 2 April 2011.
+
+<narr> Narrative:
+A relevant story reports on or analyses the final, previews it in the days just before, or covers the celebrations and reactions. A story that mentions the 2011 win only in passing, for example in a later player profile, is partially relevant. Stories about other World Cup finals, such as 1983, 2003 or 2023, or about T20 World Cups are not relevant.
+</top>
+
+<top>
+<num> Number: T28
+<title> Anna Hazare fast Lokpal
+
+<desc> Description:
+Find stories about Anna Hazare's hunger strike for a Jan Lokpal Bill that began with his detention in Delhi on 16 August 2011 and ended at Ramlila Maidan on 28 August 2011.
+
+<narr> Narrative:
+A relevant story reports on his detention, the fast at Ramlila Maidan, the protests in support, or the parliamentary debate and resolution that preceded the end of the fast. A story about the Lokpal issue in general that mentions the August fast only in passing is partially relevant. Stories about his April 2011 fast at Jantar Mantar, his December 2011 fast in Mumbai, or the Lokpal Act passed in 2013 are not relevant.
+</top>
+
+<top>
+<num> Number: T29
+<title> power grid failure blackout
+
+<desc> Description:
+Find stories about the collapse of India's northern, eastern and north-eastern power grids on 30 and 31 July 2012.
+
+<narr> Narrative:
+A relevant story reports on the outages, their effect on trains, hospitals and businesses, the restoration of supply, or the inquiry into their cause. A story that mentions the July 2012 blackouts only as background, for example in coverage of power-sector reform, is partially relevant. Stories about routine power cuts, other grid failures, or electricity shortages in general are not relevant.
+</top>
+
+<top>
+<num> Number: T30
+<title> Delhi gang rape protests
+
+<desc> Description:
+Find stories about the gang rape and assault of a young woman on a moving bus in Delhi on 16 December 2012, the protests it set off, and her death on 29 December 2012.
+
+<narr> Narrative:
+A relevant story reports on the crime, the arrests, the protests in Delhi and elsewhere, her treatment and death, or the immediate government response. A story that refers back to the case, for example in coverage of the trial, the 2013 criminal law amendment or the 2020 executions, is partially relevant. Stories about other sexual assault cases or about crimes against women in general are not relevant.
+</top>
+
+<top>
+<num> Number: T31
+<title> Uttarakhand floods Kedarnath
+
+<desc> Description:
+Find stories about the flash floods and landslides in Uttarakhand on 16 and 17 June 2013, including the destruction at Kedarnath, and the rescue of stranded pilgrims that followed.
+
+<narr> Narrative:
+A relevant story reports on the floods, the deaths and missing, the damage to Kedarnath and other pilgrimage towns, or the rescue and relief operations in the following weeks. A story that mentions the 2013 disaster only as background, for example in coverage of the Kedarnath temple's reconstruction, is partially relevant. Stories about other floods in Uttarakhand, such as the 2021 Chamoli flood, or about the annual Char Dham yatra are not relevant.
+</top>
+
+<top>
+<num> Number: T32
+<title> Mangalyaan launch
+
+<desc> Description:
+Find stories about the launch of ISRO's Mars Orbiter Mission (Mangalyaan) on a PSLV rocket from Sriharikota on 5 November 2013.
+
+<narr> Narrative:
+A relevant story reports on the launch, the mission's cost and objectives, or the spacecraft's orbit-raising manoeuvres and departure for Mars in the following weeks. A story that mentions the launch only as background is partially relevant. Stories about the spacecraft's entry into Mars orbit on 24 September 2014, or about other ISRO missions, are not relevant.
+</top>
+
+<top>
+<num> Number: T33
+<title> Lok Sabha results BJP majority
+
+<desc> Description:
+Find stories about the results of the 2014 Lok Sabha general election, declared on 16 May 2014, in which the BJP won a majority of seats and Narendra Modi became Prime Minister.
+
+<narr> Narrative:
+A relevant story reports on the counting and results, analyses the outcome, or covers the government formation that directly followed, including the swearing-in on 26 May 2014. A story about the 2014 campaign or polling phases, or one that mentions the result only as background, is partially relevant. Stories about the 2009, 2019 or 2024 general elections, or about state assembly elections, are not relevant.
+</top>
+
+<top>
+<num> Number: T34
+<title> Mangalyaan enters Mars orbit
+
+<desc> Description:
+Find stories about ISRO's Mars Orbiter Mission (Mangalyaan) entering orbit around Mars on 24 September 2014.
+
+<narr> Narrative:
+A relevant story reports on the orbit insertion, the significance of reaching Mars on the first attempt, reactions, or the first images sent back in the following days. A story that mentions the Mars mission only as background is partially relevant. Stories about the mission's launch in November 2013, or about other ISRO missions, are not relevant.
+</top>
+
+<top>
+<num> Number: T35
+<title> Nepal earthquake
+
+<desc> Description:
+Find stories about the earthquake that struck Nepal on 25 April 2015, its effects in India, and India's rescue and relief effort in Nepal.
+
+<narr> Narrative:
+A relevant story reports on the earthquake and its casualties, damage in Kathmandu and elsewhere, tremors and deaths in Indian states, the evacuation of Indians, or Indian relief operations in the following weeks. A story that mentions the 2015 earthquake only as background is partially relevant. Stories about other earthquakes in the Himalaya or elsewhere, or about India-Nepal relations in general, are not relevant.
+</top>
+
+<top>
+<num> Number: T36
+<title> NJAC struck down collegium
+
+<desc> Description:
+Find stories about the Supreme Court's judgment of 16 October 2015 striking down the National Judicial Appointments Commission and upholding the collegium system of appointing judges.
+
+<narr> Narrative:
+A relevant story reports on the judgment and its reasoning, the government's and legal community's reactions, or the follow-up hearings on improving the collegium system. A story that mentions the NJAC judgment only as background, for example in later coverage of judicial appointments, is partially relevant. Stories about the passage of the NJAC Act in 2014, individual judicial appointments, or other constitutional cases are not relevant.
+</top>
+
+<top>
+<num> Number: T37
+<title> Sindhu Olympic silver
+
+<desc> Description:
+Find stories about P. V. Sindhu winning the silver medal in women's singles badminton at the Rio Olympics, after losing the final to Carolina Marín on 19 August 2016.
+
+<narr> Narrative:
+A relevant story reports on or analyses the final, covers her semi-final win just before it, or reports reactions and her homecoming. A story that mentions the Rio silver only in passing is partially relevant. Stories about her Tokyo 2020 bronze or World Championship results, or about other Indian Olympic medals, are not relevant.
+</top>
+
+<top>
+<num> Number: T38
+<title> demonetisation 500 1000 notes
+
+<desc> Description:
+Find stories about the government's announcement on 8 November 2016 withdrawing the legal tender status of Rs 500 and Rs 1,000 banknotes, and its immediate effects.
+
+<narr> Narrative:
+A relevant story reports on the announcement, the queues at banks and ATMs, withdrawal and exchange limits, the introduction of new notes, or the economic effects in the weeks that followed. A story that mentions demonetisation only as background, for example in later economic data or retrospectives, is partially relevant. Stories about the 2023 withdrawal of Rs 2,000 notes, the 1978 demonetisation, or currency matters in general are not relevant.
+</top>
+
+<top>
+<num> Number: T39
+<title> GST rollout
+
+<desc> Description:
+Find stories about the nationwide rollout of the Goods and Services Tax on 1 July 2017.
+
+<narr> Narrative:
+A relevant story reports on the launch, including the midnight session of Parliament, the new tax rates, or businesses' and consumers' early experience of the new system. A story that mentions the GST rollout only as background is partially relevant. Stories about the constitutional amendment passed in 2016, later GST rate revisions, or monthly collection figures are not relevant.
+</top>
+
+<top>
+<num> Number: T40
+<title> triple talaq verdict
+
+<desc> Description:
+Find stories about the Supreme Court's judgment of 22 August 2017 that set aside the practice of instant triple talaq.
+
+<narr> Narrative:
+A relevant story reports on the judgment and the judges' opinions, the petitioners, or reactions from the government, religious bodies and women's groups. A story that mentions the 2017 judgment only as background is partially relevant. Stories about the triple talaq bills debated in Parliament in later years, the 2019 law, or other personal law cases are not relevant.
+</top>
+
+<top>
+<num> Number: T41
+<title> Kerala floods
+
+<desc> Description:
+Find stories about the floods and landslides in Kerala caused by the heavy rainfall of August 2018, which peaked in the spells of 8 to 10 and 15 to 17 August.
+
+<narr> Narrative:
+A relevant story reports on the floods, the opening of dam shutters, the deaths and evacuations, rescue and relief operations, or the damage assessment in the following weeks. A story that mentions the 2018 floods only as background is partially relevant. Stories about floods or landslides in Kerala in other years, such as 2019 or the 2024 Wayanad landslides, are not relevant.
+</top>
+
+<top>
+<num> Number: T42
+<title> Section 377 verdict
+
+<desc> Description:
+Find stories about the Supreme Court's judgment of 6 September 2018 in Navtej Singh Johar v. Union of India, which decriminalised consensual sexual acts between adults of the same sex under Section 377.
+
+<narr> Narrative:
+A relevant story reports on the judgment and its reasoning, the petitioners, or the celebrations and reactions that followed. A story that mentions the 2018 judgment only as background, for example in coverage of later LGBTQ rights cases, is partially relevant. Stories about the Delhi High Court's 2009 judgment, the Supreme Court's 2013 judgment that restored Section 377, or the 2023 same-sex marriage case are not relevant.
+</top>
+
+<top>
+<num> Number: T43
+<title> Pulwama attack
+
+<desc> Description:
+Find stories about the suicide car-bomb attack on a CRPF convoy at Lethapora in Pulwama district, Jammu and Kashmir, on 14 February 2019.
+
+<narr> Narrative:
+A relevant story reports on the attack, the personnel killed, the investigation, or the government's immediate diplomatic and security response. A story that mentions the attack only as the trigger for other events, such as the 26 February Balakot airstrike or later anniversary pieces, is partially relevant. Stories about other attacks on security forces in Jammu and Kashmir, such as the 2016 Uri attack, are not relevant.
+</top>
+
+<top>
+<num> Number: T44
+<title> Ayodhya verdict Supreme Court
+
+<desc> Description:
+Find stories about the Supreme Court's judgment of 9 November 2019 in the Ayodhya title dispute.
+
+<narr> Narrative:
+A relevant story reports on the judgment and its directions, the security arrangements around its delivery, or the reactions and review petitions that directly followed. A story that mentions the 2019 judgment only as background is partially relevant. Stories about the Allahabad High Court's 2010 judgment, the 1992 demolition, or the 2020 and 2024 temple ceremonies are not relevant.
+</top>
+
+<top>
+<num> Number: T45
+<title> nationwide lockdown
+
+<desc> Description:
+Find stories about the nationwide COVID-19 lockdown in India announced on 24 March 2020 and extended in phases until 31 May 2020.
+
+<narr> Narrative:
+A relevant story reports on the lockdown orders and their extensions, the movement of migrant workers, the effect on livelihoods and supply chains, or the relief measures announced during it. A story that mentions the 2020 lockdown only as background is partially relevant. Stories about state or local lockdowns during the 2021 second wave, the later unlock phases, or lockdowns in other countries are not relevant.
+</top>
+
+<top>
+<num> Number: T46
+<title> Galwan valley clash
+
+<desc> Description:
+Find stories about the clash between Indian and Chinese troops in the Galwan Valley, eastern Ladakh, on the night of 15 June 2020, in which soldiers on both sides were killed.
+
+<narr> Narrative:
+A relevant story reports on the clash, the soldiers killed, official statements, or the immediate diplomatic and military fallout, including the app bans and boycott calls that followed. A story that mentions Galwan only as background, for example in later coverage of disengagement talks, is partially relevant. Stories about other India-China border incidents, such as the 2017 Doklam standoff or the 2022 Tawang clash, are not relevant.
+</top>
+
+<top>
+<num> Number: T47
+<title> COVID vaccination drive launch
+
+<desc> Description:
+Find stories about the launch of India's COVID-19 vaccination drive on 16 January 2021, beginning with health-care workers.
+
+<narr> Narrative:
+A relevant story reports on the launch, the vaccines used, the first recipients, or early problems and adverse-event reports in the following days. A story about the emergency-use approvals just before the launch, or one that mentions it only as background, is partially relevant. Stories about later vaccination milestones, vaccine shortages during the second wave, or other immunisation programmes are not relevant.
+</top>
+
+<top>
+<num> Number: T48
+<title> Neeraj Chopra javelin gold
+
+<desc> Description:
+Find stories about Neeraj Chopra winning the men's javelin throw gold medal at the Tokyo Olympics in the final on 7 August 2021.
+
+<narr> Narrative:
+A relevant story reports on or analyses the final, covers his qualifying round just before it, or reports reactions, rewards and his homecoming. A story that mentions the Tokyo gold only in passing is partially relevant. Stories about his later results, such as the 2023 World Championships gold or the Paris 2024 silver, or about Abhinav Bindra's 2008 gold, are not relevant.
+</top>
+
+<top>
+<num> Number: T49
+<title> Ukraine evacuation Indian students
+
+<desc> Description:
+Find stories about Operation Ganga, the Indian government's evacuation of its citizens, mostly students, from Ukraine through neighbouring countries between 26 February and 11 March 2022.
+
+<narr> Narrative:
+A relevant story reports on the evacuation flights, the students' journeys to the borders, the ministers sent to coordinate, or the death of an Indian student in Kharkiv during this period. A story that mentions the evacuation only as background, for example in later coverage of the students' education, is partially relevant. Stories about other evacuations, such as the Vande Bharat Mission (2020), Afghanistan (2021) or Sudan (2023), or about the Russia-Ukraine war in general, are not relevant.
+</top>
+
+<top>
+<num> Number: T50
+<title> presidential election result
+
+<desc> Description:
+Find stories about the counting of votes in the 2022 presidential election and the declaration of Droupadi Murmu as President-elect on 21 July 2022.
+
+<narr> Narrative:
+A relevant story reports on the counting and result, profiles Murmu as President-elect, or covers reactions and her swearing-in on 25 July 2022. A story about the nominations or the campaign before the 18 July poll is partially relevant. Stories about earlier presidential elections, such as those of 2002, 2007, 2012 or 2017, or about the August 2022 vice-presidential election are not relevant.
+</top>
+
+<top>
+<num> Number: T51
+<title> Chandrayaan-3 Moon landing
+
+<desc> Description:
+Find stories about the soft landing of Chandrayaan-3's lander near the Moon's south pole on 23 August 2023.
+
+<narr> Narrative:
+A relevant story reports on the landing, the descent sequence, reactions, or the lander's and rover's first results in the following days. A story about the 14 July 2023 launch or the approach to the Moon that does not cover the landing, or one that mentions the landing only as background, is partially relevant. Stories about Chandrayaan-1, Chandrayaan-2's 2019 landing attempt, or other countries' lunar missions are not relevant.
+</top>
+
+<top>
+<num> Number: T52
+<title> G20 summit New Delhi
+
+<desc> Description:
+Find stories about the G20 leaders' summit hosted by India at Bharat Mandapam, New Delhi, on 9 and 10 September 2023.
+
+<narr> Narrative:
+A relevant story reports on the summit, the adoption of the New Delhi Leaders' Declaration, the admission of the African Union as a member, or bilateral meetings held on its sidelines. A story about the year-long G20 presidency or ministerial meetings that mentions the summit only in passing is partially relevant. Stories about G20 summits hosted by other countries, or about meetings held during India's presidency elsewhere, are not relevant.
+</top>
+
+<top>
+<num> Number: T53
+<title> Lok Sabha results NDA third term
+
+<desc> Description:
+Find stories about the results of the 2024 Lok Sabha general election, declared on 4 June 2024, after which the BJP-led National Democratic Alliance formed the government and Narendra Modi began a third term.
+
+<narr> Narrative:
+A relevant story reports on the counting and results, analyses the outcome, or covers the government formation that directly followed, including the swearing-in on 9 June 2024. A story about the 2024 campaign or polling phases, or one that mentions the result only as background, is partially relevant. Stories about the 2014 or 2019 general elections, or about state assembly elections, are not relevant.
+</top>
+
+<top>
+<num> Number: T54
+<title> T20 World Cup final
+
+<desc> Description:
+Find stories about India's seven-run win over South Africa in the final of the 2024 ICC Men's T20 World Cup at Bridgetown, Barbados, on 29 June 2024.
+
+<narr> Narrative:
+A relevant story reports on or analyses the final, previews it in the days just before, or covers the celebrations and the team's return. A story that mentions the 2024 title only in passing is partially relevant. Stories about other T20 World Cups, including India's 2007 title, or about other cricket finals are not relevant.
+</top>
+
+<top>
+<num> Number: T55
+<title> Operation Sindoor
+
+<desc> Description:
+Find stories about India's strikes on sites in Pakistan and Pakistan-administered Kashmir under Operation Sindoor, launched on 7 May 2025, and the military exchanges that continued until the cessation of hostilities on 10 May 2025.
+
+<narr> Narrative:
+A relevant story reports on the strikes, the cross-border shelling and drone and missile exchanges, official briefings, or the ceasefire announced on 10 May 2025. A story about the 22 April 2025 Pahalgam attack, or one that mentions the operation only as background, is partially relevant. Stories about earlier India-Pakistan hostilities, such as the 2016 surgical strikes or the 2019 Balakot strike, are not relevant.
+</top>
+
+<top>
+<num> Number: T56
+<title> Air India Ahmedabad crash
+
+<desc> Description:
+Find stories about the crash of Air India Flight 171, a Boeing 787-8 bound for London Gatwick, shortly after take-off from Ahmedabad on 12 June 2025.
+
+<narr> Narrative:
+A relevant story reports on the crash, the victims on board and on the ground, rescue and identification efforts, or the investigation in the following weeks. A story that mentions the crash only as background, for example in later coverage of aviation safety, is partially relevant. Stories about other air accidents, such as the 2010 Mangalore or 2020 Kozhikode crashes, are not relevant.
+</top>
+

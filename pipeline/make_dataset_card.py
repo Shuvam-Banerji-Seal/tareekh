@@ -161,7 +161,16 @@ def main():
     w("```")
     w(f"{HF}")
     w("├── README.md                      this card")
-    w(f"└── {p['zst_file']}     the whole release, one zstd-compressed SQLite database")
+    w(f"├── {p['zst_file']}     the whole release, one zstd-compressed SQLite database")
+    w("└── ground_truth/                  the benchmarks' gold labels and judgments as plain files")
+    w("    ├── retrieval/qrels.txt          TREC qrels (topic 0 article_id grade)")
+    w("    ├── retrieval/topics.*.txt       TREC topics, dates removed / dates stated")
+    w("    ├── retrieval/topics.jsonl       every topic field, with event dates and reference source")
+    w("    ├── retrieval/judgments.jsonl    every assessor judgment, all rounds, with rationale")
+    w("    ├── retrieval/runs/*.run.gz      the paper's 13 runs (TREC run format)")
+    w("    ├── dating/<split>.tsv           article_id, gold year, outlet")
+    w("    ├── wire/<split>.tsv             article_id, label, outlet, year")
+    w("    ├── README.md, SHA256SUMS")
     w("```")
     w("")
     w(f"SHA-256 of `{p['zst_file']}`: `{p['zst_sha256']}`")
@@ -304,7 +313,7 @@ def main():
     w("| Retrieval (nDCG@10) | Dates removed | Dates stated |\n|---|---:|---:|")
     w(f"| BM25 | {M['JudNdBmTwoFiveNdcg']} | {M['JudTdBmTwoFiveNdcg']} |")
     w(f"| BM25 + RM3 | {M['JudNdRmThreeNdcg']} | {M['JudTdRmThreeNdcg']} |")
-    w(f"| Dense (all-MiniLM-L6-v2) | {M['JudNdDenseNdcg']} | – |")
+    w(f"| Dense (all-MiniLM-L6-v2) | {M['JudNdDenseNdcg']} | {M['JudDenseMinilmNdcg']} |")
     w(f"| Qwen3-Reranker-0.6B over RM3 | {M['JudNdQwenNdcg']} | {M['JudTdQwenNdcg']} |")
     w(f"| RM3 + prior from the feedback window | {M['JudNdRmThreeTfbNdcg']} | – |")
     w(f"| RM3 + prior from an LLM's date for the event | **{M['JudNdRmThreeLlmNdcg']}** | – |")
@@ -313,6 +322,33 @@ def main():
     w("")
     w("With dates removed, only the LLM-dated prior beats BM25 significantly among non-oracle runs "
       f"(Holm-corrected {M['JudNdRmThreeLlmHolmP']}). Dating an event from the collection itself is the open problem.")
+    w("")
+    w("### Ground truth")
+    w("")
+    w("Every benchmark's ground truth is in the database (`retrieval_qrels`, `retrieval_topics`, "
+      "`retrieval_judgments`, `retrieval_runs`, `dating_examples`, `wire_examples`) and, as plain files, "
+      "in [`ground_truth/`](ground_truth/), written from the database by `pipeline/export_ground_truth.py` "
+      "and checked by its `SHA256SUMS`. The same folder is in the GitHub repository.")
+    w("")
+    w(f"- **Retrieval qrels.** `ground_truth/retrieval/qrels.txt` holds {n(p['retrieval']['qrels'])} graded pairs "
+      f"over {p['retrieval']['topics']} topics. How they were judged: the top {M['RetPoolDepth']} stories of each of "
+      f"{p['retrieval']['runs_in_paper']} runs were pooled; a Claude Haiku 5.5 assessor graded each pair 0–2 against "
+      "the topic's narrative under the released guidelines (`docs/judging_guidelines.md` on GitHub), shown the topic "
+      "and the story's outlet, title and opening but not its date. A prompt that graded a mere mention 0, against "
+      f"the narratives of {M['JudRegradedTopics']} topics, was corrected and those topics regraded; the qrels hold "
+      f"the corrected grades. A second assessor regraded a stratified sample of {M['JudAgreePairs']} pairs: "
+      f"{M['JudExactPct']}% exact agreement, Cohen's κ {M['JudKappa']}, which measures consistency between model "
+      "assessors, not validity. **Human validation:** annotators working alone are grading a stratified sample of "
+      f"{M['JudAuthorSample']} pairs; their agreement with the model will be added to this card and the next version. "
+      "Until then the qrels are silver.")
+    w("- **Topics.** `topics.dates_removed.txt` is what systems read; `topics.dates_stated.txt` is what the grades "
+      "follow; `topics.jsonl` adds each event's start and end dates, subject area and reference source.")
+    w(f"- **Runs.** The {p['retrieval']['runs_in_paper']} runs the paper reports, so any score in the table above "
+      "can be recomputed: `python pipeline/evaluate_retrieval.py ground_truth/retrieval/qrels.txt run.txt` "
+      "(nDCG@10 with grades as gains, P@10, and the judged share of the top ten, which a new system should report "
+      "because the pool was built from these runs).")
+    w("- **Dating and wire labels.** `dating/<split>.tsv` (gold year from a URL date or sitemap filing) and "
+      "`wire/<split>.tsv` (label from a typed byline); join `article_id` to `corpus` or the task tables for text.")
     w("")
     w("## How it was built and audited")
     w("")

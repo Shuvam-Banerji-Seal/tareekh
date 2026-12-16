@@ -64,16 +64,16 @@
  },
  {
   "macro": "DateEvPctMetadata",
-  "paper": "0.3",
+  "paper": null,
   "recomputed": 0.3,
-  "ok": true,
+  "ok": null,
   "note": ""
  },
  {
   "macro": "DateEvPctPrintedDateline",
-  "paper": "1.3",
+  "paper": null,
   "recomputed": 1.3,
-  "ok": true,
+  "ok": null,
   "note": ""
  },
  {
