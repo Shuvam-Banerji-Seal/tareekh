@@ -48,6 +48,21 @@ def macro_defs(path):
     return out
 
 
+def evidence_eras(p):
+    """The years in which URL dates, then sitemap filings, are the commonest evidence
+    of dated stories: one unbroken run each, checked, for the text's 'URL dates carry
+    A-B and sitemap filings C on'."""
+    lead = {}
+    for y, e in p["by_year_evidence"].items():
+        e = {k: v for k, v in e.items() if k != "undated"}
+        lead[int(y)] = max(e, key=e.get)
+    url = sorted(y for y, k in lead.items() if k == "url")
+    site = sorted(y for y, k in lead.items() if k == "sitemap")
+    assert url == list(range(url[0], url[-1] + 1)), "URL-led years are not one run"
+    assert site == list(range(site[0], max(lead) + 1)), "sitemap-led years do not run to the end"
+    return {"RelUrlLeadFirst": str(url[0]), "RelUrlLeadLast": str(url[-1]), "RelSitemapLeadFrom": str(site[0])}
+
+
 def release_macros(p):
     gb = lambda b: f"{b / 1e9:.2f}"
     rb = json.load(open(ROBOTS))
@@ -108,6 +123,7 @@ def release_macros(p):
         "RelDriftEvOutletsMax": str(max(v["recent_outlets_url_sitemap"] for v in dr.values())),
         "RelEvOutletsMin": str(min(evs["story"]["outlets_per_year"].values())),
         "RelEvOutletsMax": str(max(evs["story"]["outlets_per_year"].values())),
+        **evidence_eras(p),
         "RelLoroMaxUp": f"{math.ceil(1000 * max(v['ndcg10_drop'] for v in jd['leave_one_run_out'].values())) / 1000:.3f}",
         "RelLfoDenseJudged": f"{100 * min(v['judged10'] for v in jd['leave_family_out']['dense'].values()):.0f}",
         "RelDriftPrayagrajRecent": f"{rec['prayagraj']:.0f}",
