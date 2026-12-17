@@ -51,6 +51,7 @@ cp -p docs/ecir/datasheet.md "$DEST/docs/datasheet.md"
 cp -p docs/ecir/datasheet.template.md "$DEST/docs/datasheet.template.md"
 { printf '%s\n\n' '> These are the guidelines as the assessors received them, when the collection was still called INDB; paths name the working repository. The Haiku and DeepSeek assessors read their grading section (`data/ecir/tasks/retrieval/assess/guidelines.v2.md` in the working repository; stored in the release file'"'"'s `artefacts`).'; cat docs/ecir/judging_guidelines.md; } > "$DEST/docs/judging_guidelines.md"
 cp -p docs/www/public/CODE.md "$DEST/docs/CODE.md"
+cp -p docs/www/STYLE_CHECK.md "$DEST/docs/WWW_CALL_CHECK.md"
 cp -p data/release/www/README.md "$DEST/docs/DATASET_CARD.md"
 mkdir -p "$DEST/docs/www"; cp -p docs/www/README.template.md "$DEST/docs/www/README.template.md"
 copy requirements.txt
