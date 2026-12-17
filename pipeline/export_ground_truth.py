@@ -247,7 +247,8 @@ def readme(c, files, extra):
     ds = extra.get("deepseek-v4.1-flash", {})
     nds = sum(1 for k in ds if k.startswith("round"))
     ds_text = (f"- `retrieval/judgments/deepseek-v4.1-flash/round01.jsonl` ... `round{nds:02d}.jsonl`: {nds} independent "
-               "rounds by DeepSeek V4.1 Flash (through TokenRouter), each grading every pooled pair under the same "
+               "rounds by DeepSeek V4.1 Flash (through TokenRouter), each grading the pooled pairs (a few failed batches "
+               "left 10 to 20 pairs ungraded in some rounds) under the same "
                "guidelines, topic text and story openings as the Haiku round, the date withheld, the stories "
                "reshuffled and the answers sampled (temperature 0.7) per round; `majority.jsonl` holds the plurality "
                "grade of the rounds with the vote counts (a tie goes to the lower of the tied grades); `raw/` holds every request "

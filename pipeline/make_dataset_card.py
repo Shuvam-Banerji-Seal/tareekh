@@ -402,14 +402,15 @@ def main():
       "because the pool was built from these runs).")
     w("- **Every judgment.** `retrieval/judgments/claude-haiku-5-5/<round>.jsonl` (main, repeat, blind, "
       "blind_repeat, dated, predate) and `retrieval/judgments/deepseek-v4.1-flash/` (independent rounds and their "
-      "majority), each with the assessor's rationale; `retrieval/judged_pairs.jsonl` lines them up per pair.")
+      "plurality vote), each with the assessor's rationale; `retrieval/judged_pairs.jsonl` lines them up per pair.")
     rp = os.path.join(ROOT, "paper/data/www_rigor.json")
     if os.path.exists(rp):
         rg = json.load(open(rp))
         dsr, ag = rg.get("deepseek_rounds", {}), rg["agreement_haiku_majority"]
         lf = rg["prior_family_held_out"]["haiku"]
         w(f"- **A second assessor family.** {dsr.get('rounds')} independent rounds of DeepSeek V4.1 Flash graded the "
-          "whole pool under the same conditions (guidelines, topic, story openings, date withheld), each with the "
+          f"pool ({dsr.get('pairs_all_rounds'):,} pairs in all {dsr.get('rounds')} rounds; a few failed batches left 10 to 20 "
+          "pairs ungraded in some rounds) under the same conditions (guidelines, topic, story openings, date withheld), each with the "
           "stories reshuffled and answers sampled at temperature 0.7 (`paper/scripts/e22_assess_open.py`). The rounds "
           f"agree among themselves at Fleiss' κ {dsr.get('fleiss_kappa'):.2f} ({dsr.get('unanimous_pct'):.0f}% of pairs "
           f"unanimous); their plurality vote (ties to the lower grade) agrees with the qrels at Cohen's κ {ag['kappa']:.2f} ({ag['exact_pct']:.0f}% "

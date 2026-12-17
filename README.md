@@ -49,7 +49,7 @@ dataset's `ground_truth/` folder on Hugging Face, written from the release file 
   dates and the source they were checked against.
 - `retrieval/judgments/<assessor>/<round>.jsonl`: every assessor judgment with its rationale:
   Claude Haiku 5.5 (main, repeat, blind, dated, ...) and DeepSeek V4.1 Flash (independent
-  rounds and their majority vote).
+  rounds and their plurality vote).
 - `retrieval/runs/*.run.gz`: the paper's 13 runs.
 - `dating/*.jsonl` and `wire/*.jsonl`: the gold labels of the dating and wire-attribution
   splits.
@@ -61,7 +61,7 @@ title and opening but not its date. A second assessor regraded 540 pairs
 (90% exact agreement, Cohen's κ 0.84); a human sample of
 336 pairs has been drawn for human grading (none graded yet), so the qrels
 are silver until its agreement is published. As a check on the assessor, 10 independent rounds of DeepSeek V4.1 Flash
-graded the whole pool under the same conditions; they agree among themselves at Fleiss'
+graded the pool (5,960 pairs in all ten) under the same conditions; they agree among themselves at Fleiss'
 κ 0.88, their plurality vote agrees with the qrels at κ 0.84, the run order holds
 (Kendall's τ 0.95) and the same comparisons with BM25 are significant
 (`paper/scripts/w07_retrieval_rigor.py`). Score a run with
