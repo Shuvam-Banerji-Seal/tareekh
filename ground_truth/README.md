@@ -6,9 +6,9 @@ viewer shows it) and, for retrieval, in TREC formats. Written by
 `pipeline/export_ground_truth.py`; `SHA256SUMS` checks every file. Story ids are the
 release's `article_id`: join them to the `corpus` view of `tareekh-v1.0.sqlite` for text.
 
-All relevance grades here are made by language models (silver). A stratified sample of 336
-pairs has been drawn for human grading (none graded at this release); its agreement will be
-added in the next version.
+The qrels and every assessor round below are made by language models (silver). `human/`
+holds what five annotators answered on samples of the qrels, the stories and the wire labels,
+with an AI assistant's help (see Human annotations).
 
 ## Temporal ad hoc retrieval (56 topics)
 
@@ -43,3 +43,27 @@ URL date or a sitemap filing, never from the text.
 
 `wire/<split>.jsonl`: `article_id`, `label` (AFP, ANI, AP, IANS, PTI, Reuters, staff), `outlet`, `year`. Train
 22,777, dev 1,750, test 3,500. Labels come from typed bylines.
+
+## Human annotations (`human/`)
+
+Five annotators, named here only as `ann1` to `ann5`, each filled a CSV sheet (the instructions
+and guidelines they had: `human/INSTRUCTIONS.txt`); the sheets came back on 17 December 2026.
+One row per answer; `role` is `first` for the item's own annotator and `second` for the blind
+second opinion that every third item received; `notes` are the annotators' own.
+
+- `human/relevance.jsonl`: 448 grades (0-2, against the narrative, with `unsure`) of the
+  336 qrels pairs of a sample stratified by event window and model grade (`stratum`:
+  `inside` the window; `outside_relevant` or `outside_not_relevant` by the qrels grade).
+- `human/audit.jsonl`: 528 checks of 396 stories, 33 from each route x era stratum
+  (`route`, `era`), against their pages: a single story (`is_story`), the headline
+  (`title_ok`), the complete text (`body_ok`: y, partial, n) and the publication date
+  (`date_ok`); `judged_record_sha1` fingerprints the record shown.
+- `human/byline.jsonl`: 266 checks of 200 wire-task test stories spread over the
+  labels: is the `label` right (`label_correct`), and if not, who wrote it (`true_source`).
+
+**How they were made.** The instructions asked annotators not to use AI tools. Afterwards
+they reported that they had used an AI assistant to understand the stories and had decided
+each answer themselves. Where two annotators answered the same item they agree on 111 of
+112 grades, 127 of 132 body checks and 66 of 66 label checks, and 33 notes recur
+word for word across annotators, so the assistant likely shaped many answers. Read these as
+AI-assisted human checks, not independent human judgments.

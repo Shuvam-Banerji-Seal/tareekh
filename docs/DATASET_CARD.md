@@ -1,5 +1,5 @@
 ---
-pretty_name: "TAREEKH: Three Decades of Indian News with Audited, Evidence-Graded Dates"
+pretty_name: "TAREEKH: Three Decades of Indian News with Evidence-Graded Dates and Temporal Retrieval Benchmarks"
 license: other
 license_name: tareekh-terms
 license_link: https://github.com/Shuvam-Banerji-Seal/tareekh/blob/main/LICENSE
@@ -104,6 +104,18 @@ configs:
   data_files:
   - split: test
     path: data/judgments_deepseek_majority/test.parquet
+- config_name: human_relevance
+  data_files:
+  - split: test
+    path: data/human_relevance/test.parquet
+- config_name: human_audit
+  data_files:
+  - split: test
+    path: data/human_audit/test.parquet
+- config_name: human_byline
+  data_files:
+  - split: test
+    path: data/human_byline/test.parquet
 - config_name: dating
   data_files:
   - split: train
@@ -212,7 +224,7 @@ ShuvBan/tareekh
 │   ├── other_rows/part-*.parquet      excluded rows (with reason) and duplicate captures
 │   ├── outlets/outlets.parquet
 │   ├── provenance/part-*.parquet      how each field was obtained or changed
-│   └── retrieval_*/, judgments_*/, dating*/, wire/   Parquet copies of the ground_truth/ tables
+│   └── retrieval_*/, judgments_*/, human_*/, dating*/, wire/   Parquet copies of the ground_truth/ tables
 └── ground_truth/                      every gold label and assessor judgment, JSON Lines (+ TREC)
     ├── retrieval/topics.jsonl         topics, all fields; topics.dates_{removed,stated}.txt in TREC form
     ├── retrieval/qrels.jsonl          the graded pairs behind the results; qrels.txt in TREC form
@@ -220,6 +232,10 @@ ShuvBan/tareekh
     ├── retrieval/judgments/claude-haiku-5-5/<round>.jsonl     main, repeat, blind, dated, ...
     ├── retrieval/judgments/deepseek-v4.1-flash/round<NN>.jsonl, majority.jsonl
     ├── retrieval/runs/*.run.gz        the paper's runs, TREC run format
+    ├── human/relevance.jsonl          five annotators' grades of a stratified sample of qrels pairs
+    ├── human/audit.jsonl              their hand audit of sampled stories against the pages
+    ├── human/byline.jsonl             their check of the wire task's source labels
+    ├── human/INSTRUCTIONS.txt         the instructions and guidelines they had
     ├── dating/<split>.jsonl           article_id, gold year, outlet
     ├── wire/<split>.jsonl             article_id, label, outlet, year
     └── README.md, SHA256SUMS
@@ -232,9 +248,10 @@ from datasets import load_dataset
 stories = load_dataset('ShuvBan/tareekh', 'corpus', split='train')            # 635k stories with text
 qrels   = load_dataset('ShuvBan/tareekh', 'retrieval_qrels', split='test')
 pairs   = load_dataset('ShuvBan/tareekh', 'retrieval_judged_pairs', split='test')
+human   = load_dataset('ShuvBan/tareekh', 'human_relevance', split='test')    # annotators' grades
 ```
 
-The Parquet and JSON Lines files hold the same rows as the SQLite file's tables, with one addition: the ten DeepSeek V4.1 Flash judgment rounds and their plurality vote were made after the v1.0 file and live only in `ground_truth/` and the `judgments_deepseek*` configs. The SQLite file adds the task tables with text, the stored artefacts and the build metadata.
+The Parquet and JSON Lines files hold the same rows as the SQLite file's tables, with two additions made after the v1.0 file, which live only in `ground_truth/` and their configs: the ten DeepSeek V4.1 Flash judgment rounds with their plurality vote (`judgments_deepseek*`), and the annotators' answers (`ground_truth/human/`, `human_*`). The SQLite file adds the task tables with text, the stored artefacts and the build metadata.
 
 SHA-256 of `tareekh-v1.0.sqlite.zst`: `2506f0a1a1c087e1a3a0484518b66558407a6168c35cfaa5c2c74431ef4c76b2`
 
@@ -454,13 +471,14 @@ With dates removed, only the LLM-dated prior beats BM25 significantly among non-
 
 Every benchmark's ground truth is in the database (`retrieval_qrels`, `retrieval_topics`, `retrieval_judgments`, `retrieval_runs`, `dating_examples`, `wire_examples`) and, as plain files, in [`ground_truth/`](ground_truth/), written from the database by `pipeline/export_ground_truth.py` and checked by its `SHA256SUMS`. The same folder is in the GitHub repository.
 
-- **Retrieval qrels.** `ground_truth/retrieval/qrels.jsonl` (and `qrels.txt`, TREC) holds 6,044 graded pairs over 56 topics. How they were judged: the top 30 stories of each of 13 runs were pooled; a Claude Haiku 5.5 assessor graded each pair 0–2 against the topic's narrative under the released guidelines (`docs/judging_guidelines.md` on GitHub), shown the topic and the story's outlet, title and opening but not its date. A prompt that graded a mere mention 0, against the narratives of 41 topics, was corrected and those topics regraded; the qrels hold the corrected grades. A second Haiku assessor regraded a stratified sample of 540 pairs: 90% exact agreement, unweighted Cohen's κ 0.84, which measures consistency between model assessors, not validity. **Human validation:** a stratified sample of 336 pairs has been drawn for annotators working alone (none graded at this release); their agreement with the model will be added to this card and the next version. Until then the qrels are silver.
+- **Retrieval qrels.** `ground_truth/retrieval/qrels.jsonl` (and `qrels.txt`, TREC) holds 6,044 graded pairs over 56 topics. How they were judged: the top 30 stories of each of 13 runs were pooled; a Claude Haiku 5.5 assessor graded each pair 0–2 against the topic's narrative under the released guidelines (`docs/judging_guidelines.md` on GitHub), shown the topic and the story's outlet, title and opening but not its date. A prompt that graded a mere mention 0, against the narratives of 41 topics, was corrected and those topics regraded; the qrels hold the corrected grades. A second Haiku assessor regraded a stratified sample of 540 pairs: 90% exact agreement, unweighted Cohen's κ 0.84, which measures consistency between model assessors, not validity. **Human check (AI-assisted):** five annotators graded a sample of 336 pairs, stratified by event window and model grade; they agree with the qrels at Cohen's κ 0.82 (88% exact). By their own account they read the stories with an AI assistant's help, though the instructions asked them not to use AI tools, so this is an AI-assisted check, not independent human validation (see *Human annotations* below), and the qrels remain silver.
 - **Topics.** `topics.dates_removed.txt` is what systems read; `topics.dates_stated.txt` is what the grades follow; `topics.jsonl` adds each event's start and end dates, subject area and reference source.
 - **Runs.** The 13 runs the paper reports, so any score in the table above can be recomputed: `python pipeline/evaluate_retrieval.py ground_truth/retrieval/qrels.txt run.txt` (nDCG@10 with grades as gains, P@10, and the judged share of the top ten, which a new system should report because the pool was built from these runs).
 - **Every judgment.** `retrieval/judgments/claude-haiku-5-5/<round>.jsonl` (main, repeat, blind, blind_repeat, dated, predate) and `retrieval/judgments/deepseek-v4.1-flash/` (independent rounds and their plurality vote), each with the assessor's rationale; `retrieval/judged_pairs.jsonl` lines them up per pair.
 - **A second assessor family.** 10 independent rounds of DeepSeek V4.1 Flash graded the pool (5,960 pairs in all 10 rounds; a few failed batches left 10 to 20 pairs ungraded in some rounds) under the same conditions (guidelines, topic, story openings, date withheld), each with the stories reshuffled and answers sampled at temperature 0.7 (`paper/scripts/e24_assess_open.py`). The rounds agree among themselves at Fleiss' κ 0.88 (80% of pairs unanimous); their plurality vote (ties to the lower grade) agrees with the qrels at Cohen's κ 0.84 (90% exact). Under the plurality qrels the run order holds (Kendall's τ 0.95) and the same comparisons with BM25 are significant (`paper/scripts/w07_retrieval_rigor.py`, which recomputes every score from these files).
 - **Pool bias.** With the prior family's own stories left out of the pool, the LLM-dated prior still scores 0.699 against BM25's 0.571 (paired randomization p = 0.003), with 82% of its top ten judged.
-- **Dating and wire labels.** `dating/<split>.jsonl` (gold year from a URL date or sitemap filing) and `wire/<split>.jsonl` (label from a typed byline); join `article_id` to `corpus` or the task tables for text.
+- **Human annotations** (`ground_truth/human/`, configs `human_relevance`, `human_audit`, `human_byline`). Five annotators, named only `ann1` to `ann5`, filled CSV sheets returned on 17 December 2026, every third item with a blind second annotator (`role`). The instructions (`human/INSTRUCTIONS.txt`) asked them not to use AI tools; afterwards they reported that they had used an AI assistant to understand the stories and had decided each answer themselves. *Relevance:* 448 grades of the 336 sampled pairs; the first grades agree with the qrels at κ 0.82 (88% exact) and with the DeepSeek plurality at κ 0.90. *Hand audit:* 528 checks of 396 stories (33 per route × era stratum) against their pages; weighted to the collection, 2.2% are not stories, and of the stories 3.6% have a wrong title, 53.9% (95% CI 47.7–60.0) a body that is incomplete or mixed with other text, and 5.3% (1.7–8.9) a date that disagrees with the one the page prints. *Wire labels:* 80.5% of 200 test labels are right (95% CI 74.5–85.4), most errors being agency labels on staff stories. Where two annotators answered the same item they agree on 111 of 112 grades, 127 of 132 body checks and 66 of 66 label checks, and 33 notes recur word for word across annotators: the assistant likely shaped many answers, so read these as AI-assisted checks, not independent human judgments (`paper/scripts/w09_human_agreement.py`).
+- **Dating and wire labels.** `dating/<split>.jsonl` (gold year from a URL date or sitemap filing) and `wire/<split>.jsonl` (label from a typed byline; see the label check above); join `article_id` to `corpus` or the task tables for text.
 
 ## How it was built and audited
 
@@ -495,7 +513,7 @@ A complete account, with every count, is in the datasheet (stored in the file as
 
 - Stories name people, some private. Indian law bars naming victims of sexual offences and children in conflict with the law; 13,412 stories on such offences are flagged (`sensitive_topic = 1`, by a word list, so with false positives and misses). Published names are not redacted: the text is the published record. Filter on the flag, do not re-identify anyone, and do not use the collection to profile individuals. Removal requests (issue tracker or sbs22ms076@iiserkol.ac.in) withhold the story's text from the next version and from the repository's history.
 - **Collection compliance.** This release's sitemap collector obeyed `robots.txt`; its Tribune re-parse, the archive collector's live fallback (71 stories), its recovery passes and the earlier crawls (63% of stories) did not consult it, and crawls sent a browser's, a research bot's or a library's User-Agent until 30 October 2026, then their own (`INDB-research`). For stories read from publishers' own hosts (archive and Common Crawl copies aside), the `robots.txt` rules for all crawlers (`*`) as of 1 November 2026 disallow none of those whose site's file could be read; for 23,923 stories on 13 hosts the file could not be read (most answered 403). Those stories are included. A publisher's opt-out is honoured as a removal request: the text is withheld from the next version.
-- The retrieval topics were drafted with a language model and their dates checked against a cited source; the relevance grades are a model's and have not been validated against human assessors.
+- The retrieval topics were drafted with a language model and their dates checked against a cited source; the relevance grades are a model's, checked by annotators who used an AI assistant, not by independent human assessors.
 - Coverage over-represents English and national dailies; it is not a sample of the Indian press.
 
 ## Limitations
@@ -510,14 +528,14 @@ A complete account, with every count, is in the datasheet (stored in the file as
 - **Versions:** numbered releases (this is **1.0**); the `meta` table records the build commit and the card gives the file's SHA-256. Each version stays downloadable from this repository's history, except text removed on request.
 - **Corrections:** open an issue at https://github.com/Shuvam-Banerji-Seal/tareekh/issues. Accepted corrections enter the next version as provenance records, so earlier experiments stay reproducible.
 - **Removal requests** (publishers, or people named in a story): an issue, or privately by e-mail to the maintainer. The story's text is withheld from the next version and from the repository history; the removal is recorded in the provenance table.
-- **Planned:** the human agreement on the qrels sample, more topics and judgments, and the Indian-language press.
+- **Planned:** independent human judgments, more topics and judgments, and the Indian-language press.
 
 ## Citation
 
 ```bibtex
 @inproceedings{banerjiseal2027tareekh,
-  title     = {{TAREEKH}: Three Decades of Indian News with Audited, Evidence-Graded Dates},
-  author    = {Banerji Seal, Shuvam and Singh, Gautam and Sajjan, Youktik and Datta, Suchana and Roy, Dwaipayan},
+  title     = {{TAREEKH}: Three Decades of Indian News with Evidence-Graded Dates and Temporal Retrieval Benchmarks},
+  author    = {Banerji Seal, Shuvam and Datta, Suchana and Singh, Gautam and Sajjan, Youktik and Roy, Dwaipayan},
   booktitle = {Companion Proceedings of the ACM Web Conference 2027 (under review)},
   year      = {2027},
   url       = {https://huggingface.co/datasets/ShuvBan/tareekh}

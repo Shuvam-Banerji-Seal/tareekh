@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "TAREEKH: Three Decades of Indian News with Audited, Evidence-Graded Dates"
+title: "TAREEKH: Three Decades of Indian News with Evidence-Graded Dates and Temporal Retrieval Benchmarks"
 message: "If you use TAREEKH, please cite it as below."
 type: dataset
 version: "1.0"
@@ -9,15 +9,15 @@ authors:
     given-names: "Shuvam"
     email: "sbs22ms076@iiserkol.ac.in"
     affiliation: "Indian Institute of Science Education and Research Kolkata"
+  - family-names: "Datta"
+    given-names: "Suchana"
+    affiliation: "University College Dublin"
   - family-names: "Singh"
     given-names: "Gautam"
     affiliation: "Indian Institute of Science Education and Research Kolkata"
   - family-names: "Sajjan"
     given-names: "Youktik"
     affiliation: "Indian Institute of Science Education and Research Kolkata"
-  - family-names: "Datta"
-    given-names: "Suchana"
-    affiliation: "University College Dublin"
   - family-names: "Roy"
     given-names: "Dwaipayan"
     affiliation: "Indian Institute of Science Education and Research Kolkata"
@@ -35,16 +35,16 @@ keywords:
   - test collection
 preferred-citation:
   type: conference-paper
-  title: "TAREEKH: Three Decades of Indian News with Audited, Evidence-Graded Dates"
+  title: "TAREEKH: Three Decades of Indian News with Evidence-Graded Dates and Temporal Retrieval Benchmarks"
   authors:
     - family-names: "Banerji Seal"
       given-names: "Shuvam"
+    - family-names: "Datta"
+      given-names: "Suchana"
     - family-names: "Singh"
       given-names: "Gautam"
     - family-names: "Sajjan"
       given-names: "Youktik"
-    - family-names: "Datta"
-      given-names: "Suchana"
     - family-names: "Roy"
       given-names: "Dwaipayan"
   collection-title: "Companion Proceedings of the ACM Web Conference 2027 (under review)"

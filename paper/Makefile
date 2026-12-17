@@ -165,10 +165,13 @@ data/www_release.json: scripts/w01_release_profile.py $(wildcard $(RELEASE_FILE)
 	cd scripts && $(PY) w01_release_profile.py
 $(WWW)/figures/fig_timeline.pdf: data/www_release.json scripts/w02_www_figures.py
 	cd scripts && $(PY) w02_www_figures.py
-www: data/www_release.json $(WWW)/figures/fig_timeline.pdf
+data/www_human.json: scripts/w09_human_agreement.py $(wildcard ../data/release/www/ground_truth/human/*.jsonl)
+	cd scripts && $(PY) w09_human_agreement.py
+# the paper is the co-authors' layout on Overleaf: WWW-27-resource/www-main.tex, which
+# inputs its sections from the same folder; it compiles from latex/www (figures/ there)
+www: data/www_release.json data/www_human.json $(WWW)/figures/fig_timeline.pdf
 	cd scripts && $(PY) w03_www_numbers.py
-	cd $(WWW) && latexmk -pdf -interaction=nonstopmode www_sbs.tex >/dev/null || true
-	cd $(WWW) && pdflatex -interaction=nonstopmode www_sbs.tex >/dev/null || true
+	cd $(WWW) && BIBINPUTS=WWW-27-resource: latexmk -pdf -interaction=nonstopmode WWW-27-resource/www-main.tex >/dev/null || true
 	@$(MAKE) --no-print-directory www-check
 www-check:
 	@$(PY) scripts/w04_www_check.py

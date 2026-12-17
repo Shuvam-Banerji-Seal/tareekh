@@ -1,0 +1,77 @@
+% \emph{Tareekh} (Hindi--Urdu \emph{t\={a}r\={\i}kh}) means both \emph{date} and
+% \emph{history}, and news retrieval needs both: events recur, names drift (a 1998
+% story's \emph{Calcutta} is a 2008 story's \emph{Kolkata}), and every temporal method,
+% from recency ranking to document dating, assumes it knows when a story was written
+% \cite{campos2014survey}. Long multi-outlet news can be rebuilt from web archives and
+% publishers' sitemaps, but its dates fail quietly: extraction libraries fall back to a
+% placeholder \cite{barbaresi2020htmldate}, archived pages lack a date or are not as
+% they were \cite{salaheldeen2013carbon,ainsworth2015only}, a sitemap's \emph{lastmod}
+% is an edit, and bot defences serve decoys \cite{cloudflare2025labyrinth}, each
+% plausible and wrong.
+
+% The news collections that retrieval uses offer length or breadth, rarely both: one
+% newspaper over two decades (the New York Times, 1987--2007 \cite{sandhaus2008nyt}) or
+% 2012--17 (the Washington Post \cite{soboroff2018trec}), 361 sources over
+% one year \cite{gruppi2022nelagt}, or seven newswires \cite{parker2011gigaword}.
+% Archives such as GDELT \cite{leetaru2013gdelt}, Media Cloud \cite{roberts2021media} and
+% CC-News-En \cite{mackenzie2020ccnews} span many outlets over years with dates as
+% published, crawled or guessed; temporal evaluations such as NTCIR Temporalia
+% \cite{joho2014temporalia} take document dates as given; and India's closest retrieval
+% precedent, FIRE, built its first collections from news of 2004--07
+% \cite{majumder2010fire}. None grades each story's date by its evidence or measures how
+% such dates fail.
+
+% We release \Res{} with four contributions: (1)~a collection from \NOutletsWithStories{}
+% outlets (\NOutletsEnglish{} mostly English) in which each date is graded by its
+% evidence, or flagged as resting on none, and each repair this release made is logged
+% (Section~\ref{sec:build}); (2)~a measurement of how the Web misdates news
+% (extraction placeholders, sitemap edit stamps, crawl dates, bot-defence decoys), each
+% with its signature, prevalence and repair, a sample checked against the pages
+% (Section~\ref{sec:audit}); (3)~three benchmarks (dating, wire attribution and temporal retrieval with topics and
+% LLM-graded judgments; Sections~\ref{sec:resource}--\ref{sec:tasks}); and (4)~two studies it enables
+% (Section~\ref{sec:studies}). It serves temporal IR, builders of crawlers and archives, and
+% studies of Indian news over time.
+
+
+\Res{} (Hindi--Urdu \emph{t\={a}r\={\i}kh}) means both \emph{date} and \emph{history}.
+Dates are fundamental to news retrieval: events recur, place names change, and the language used to describe them evolves. 
+For example, searching for \emph{Calcutta} may miss stories published after the city was renamed \emph{Kolkata}. 
+Without reliable publication dates, search systems tend to miss relevant coverage, confuse events, and fail to trace changes in news over time. 
+Accurate dating is therefore essential for temporal information retrieval, including recency ranking, event retrieval, and document dating~\cite{campos2014survey}.
+
+However, dates extracted from the Web are not necessarily reliable. 
+Date-extraction tools may assign default dates when publication dates cannot be identified~\cite{barbaresi2021trafilatura}. 
+In many cases, archived pages may be incomplete or differ from their original versions~\cite{ainsworth2015only,salaheldeen2013carbon}. 
+On the other hand, sitemap timestamps may indicate page modification rather than publication; crawlers may record collection dates; and bot-defence systems may serve fabricated pages to automated visitors~\cite{cloudflare2025labyrinth}. 
+Such errors often produce plausible-looking dates and can remain undetected in released collections. 
+Without information about the evidence supporting each date, researchers cannot readily assess date reliability or determine how dating errors affect retrieval and longitudinal analysis.
+
+Existing news collections provide different combinations of temporal coverage and source diversity, but do not address this provenance problem. 
+The New York Times corpus covers 1987--2007 from a single newspaper~\cite{sandhaus2008nyt}, while the Washington Post collection covers 2012--2017~\cite{soboroff2018trec}.
+NELA-GT-2022 includes 361 sources but covers only one year~\cite{gruppi2022nelagt}, whereas English Gigaword provides news from seven newswires~\cite{parker2011gigaword}. 
+Web-based resources such as GDELT~\cite{leetaru2013gdelt}, Media Cloud~\cite{roberts2021media}, and CC-News-En~\cite{mackenzie2020ccnews} offer broader, multi-year coverage, but dates may represent publication, crawling, or inferred times. 
+Likewise, temporal evaluation initiatives such as NTCIR Temporalia use document dates as provided, without evaluating the evidence behind them~\cite{joho2014temporalia}. 
+For Indian news, FIRE provides an important retrieval precedent, with early collections covering 2004--2007~\cite{majumder2010fire}. 
+Despite these efforts, there remains a need for a long-term, cross-publisher news resource that records the provenance of dates and supports systematic auditing of date and page errors.
+
+\input{WWW-27-resource/schematic}
+
+To mitigate this gap, we present \Res{}, a collection of \NStories{} news stories from \NOutletsWithStories{} Indian news sources, spanning 1997--2026.
+\Res{} treats publication dates as evidence-backed metadata.
+Each story is accompanied by its URL, collection route, date evidence, and a record of corrections made during collection and auditing. 
+When no supporting date evidence is identified, \Res{} records that explicitly. 
+We also audit the collected pages and dates to identify, quantify, and repair common web-collection failures. 
+The resulting resource supports not only temporal retrieval experiments but also the study of how news coverage and language change over time.
+Our contributions are four-fold:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{A provenance-rich news collection.} We release \NStories{} stories from \NOutletsWithStories{} Indian news sources, with publication dates, supporting evidence, collection routes, and correction histories (Section~2).
+    \item \textbf{An empirical audit of web-collection errors.} We identify and quantify failures such as placeholder dates, misleading sitemap timestamps, crawl dates, and bot-defence decoys. We document their signatures and treatment, and validate a sample against source pages (Section~3).
+    \item \textbf{Three research benchmarks.} We provide tasks for document dating, newswire attribution, and temporal ad hoc retrieval. The retrieval benchmark includes \RetNTopics{} event-based topics and \JudPoolPairs{} graded topic--story pairs, with topics both with and without event dates to evaluate retrieval with known or inferred time windows (Sections~4--5).
+    \item \textbf{Longitudinal studies.} We demonstrate two applications: tracking the adoption of renamed place names and measuring the recurrence of news coverage around event anniversaries (Section~6).
+\end{enumerate}
+
+\Res{} supports research in temporal information retrieval, news collection and auditing, and longitudinal analysis of Indian news. We release its metadata, provenance records, and annotations under CC BY-NC-SA 4.0, and the code under the MIT licence. 
+% The underlying news text remains the property of its respective publishers.
+
+

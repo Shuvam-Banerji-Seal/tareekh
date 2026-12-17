@@ -65,7 +65,8 @@ def viewer_configs():
     cfg("outlets", [("train", "data/outlets/*.parquet")])
     cfg("provenance", [("train", "data/provenance/*.parquet")])
     for name in ("retrieval_topics", "retrieval_qrels", "retrieval_judged_pairs", "judgments_claude_haiku",
-                 "judgments_deepseek", "judgments_deepseek_majority", "dating", "dating_within_outlet", "wire"):
+                 "judgments_deepseek", "judgments_deepseek_majority", "human_relevance", "human_audit", "human_byline",
+                 "dating", "dating_within_outlet", "wire"):
         sp = sorted(os.path.basename(f)[:-8] for f in _g.glob(os.path.join(rel, "data", name, "*.parquet")))
         order = {"train": 0, "dev": 1, "test": 2, "main": 0}
         sp.sort(key=lambda x: (order.get(x, 5), x))
@@ -91,7 +92,7 @@ def main():
     L = []
     w = L.append
     w("---")
-    w('pretty_name: "TAREEKH: Three Decades of Indian News with Audited, Evidence-Graded Dates"')
+    w('pretty_name: "TAREEKH: Three Decades of Indian News with Evidence-Graded Dates and Temporal Retrieval Benchmarks"')
     w("license: other")
     w("license_name: tareekh-terms")
     w(f"license_link: https://github.com/{GH}/blob/main/LICENSE")
@@ -199,7 +200,7 @@ def main():
     w("│   ├── other_rows/part-*.parquet      excluded rows (with reason) and duplicate captures")
     w("│   ├── outlets/outlets.parquet")
     w("│   ├── provenance/part-*.parquet      how each field was obtained or changed")
-    w("│   └── retrieval_*/, judgments_*/, dating*/, wire/   Parquet copies of the ground_truth/ tables")
+    w("│   └── retrieval_*/, judgments_*/, human_*/, dating*/, wire/   Parquet copies of the ground_truth/ tables")
     w("└── ground_truth/                      every gold label and assessor judgment, JSON Lines (+ TREC)")
     w("    ├── retrieval/topics.jsonl         topics, all fields; topics.dates_{removed,stated}.txt in TREC form")
     w("    ├── retrieval/qrels.jsonl          the graded pairs behind the results; qrels.txt in TREC form")
@@ -207,6 +208,10 @@ def main():
     w("    ├── retrieval/judgments/claude-haiku-5-5/<round>.jsonl     main, repeat, blind, dated, ...")
     w("    ├── retrieval/judgments/deepseek-v4.1-flash/round<NN>.jsonl, majority.jsonl")
     w("    ├── retrieval/runs/*.run.gz        the paper's runs, TREC run format")
+    w("    ├── human/relevance.jsonl          five annotators' grades of a stratified sample of qrels pairs")
+    w("    ├── human/audit.jsonl              their hand audit of sampled stories against the pages")
+    w("    ├── human/byline.jsonl             their check of the wire task's source labels")
+    w("    ├── human/INSTRUCTIONS.txt         the instructions and guidelines they had")
     w("    ├── dating/<split>.jsonl           article_id, gold year, outlet")
     w("    ├── wire/<split>.jsonl             article_id, label, outlet, year")
     w("    └── README.md, SHA256SUMS")
@@ -220,11 +225,13 @@ def main():
     w(f"stories = load_dataset('{HF}', 'corpus', split='train')            # 635k stories with text")
     w(f"qrels   = load_dataset('{HF}', 'retrieval_qrels', split='test')")
     w(f"pairs   = load_dataset('{HF}', 'retrieval_judged_pairs', split='test')")
+    w(f"human   = load_dataset('{HF}', 'human_relevance', split='test')    # annotators' grades")
     w("```")
     w("")
-    w("The Parquet and JSON Lines files hold the same rows as the SQLite file's tables, with one addition: the ten "
-      "DeepSeek V4.1 Flash judgment rounds and their plurality vote were made after the v1.0 file and live only in "
-      "`ground_truth/` and the `judgments_deepseek*` configs. The SQLite file adds the task tables with text, the "
+    w("The Parquet and JSON Lines files hold the same rows as the SQLite file's tables, with two additions made "
+      "after the v1.0 file, which live only in `ground_truth/` and their configs: the ten DeepSeek V4.1 Flash judgment "
+      "rounds with their plurality vote (`judgments_deepseek*`), and the annotators' answers (`ground_truth/human/`, "
+      "`human_*`). The SQLite file adds the task tables with text, the "
       "stored artefacts and the build metadata.")
     w("")
     w(f"SHA-256 of `{p['zst_file']}`: `{p['zst_sha256']}`")
@@ -392,10 +399,11 @@ def main():
       f"the narratives of {M['JudRegradedTopics']} topics, was corrected and those topics regraded; the qrels hold "
       f"the corrected grades. A second Haiku assessor regraded a stratified sample of {M['JudAgreePairs']} pairs: "
       f"{M['JudExactPct']}% exact agreement, unweighted Cohen's κ {M['JudKappa']}, which measures consistency between model "
-      "assessors, not validity. **Human validation:** a stratified sample of "
-      f"{M['JudAuthorSample']} pairs has been drawn for annotators working alone (none graded at this release); "
-      "their agreement with the model will be added to this card and the next version. "
-      "Until then the qrels are silver.")
+      "assessors, not validity. **Human check (AI-assisted):** five annotators graded a sample of "
+      f"{M['JudAuthorSample']} pairs, stratified by event window and model grade; they agree with the qrels at "
+      f"Cohen's κ {M['JudAuthorKappa']} ({M['JudAuthorExactPct']}% exact). By their own account they read the stories "
+      "with an AI assistant's help, though the instructions asked them not to use AI tools, so this is an "
+      "AI-assisted check, not independent human validation (see *Human annotations* below), and the qrels remain silver.")
     w("- **Topics.** `topics.dates_removed.txt` is what systems read; `topics.dates_stated.txt` is what the grades "
       "follow; `topics.jsonl` adds each event's start and end dates, subject area and reference source.")
     w(f"- **Runs.** The {p['retrieval']['runs_in_paper']} runs the paper reports, so any score in the table above "
@@ -422,8 +430,32 @@ def main():
         w(f"- **Pool bias.** With the prior family's own stories left out of the pool, the LLM-dated prior still scores "
           f"{lf['nd_rm3_llm']['ndcg10']:.3f} against BM25's {lf['nd_bm25']['ndcg10']:.3f} (paired randomization "
           f"p = {lf['nd_rm3_llm']['p_vs_bm25']:.3f}), with {100 * lf['nd_rm3_llm']['judged10']:.0f}% of its top ten judged.")
+    hp = os.path.join(ROOT, "paper/data/www_human.json")
+    if os.path.exists(hp):
+        hu = json.load(open(hp))
+        r, t = hu["relevance"], hu["audit"]["twice"]
+        w(f"- **Human annotations** (`ground_truth/human/`, configs `human_relevance`, `human_audit`, `human_byline`). "
+          f"Five annotators, named only `ann1` to `ann5`, filled CSV sheets returned on 17 December 2026, every third "
+          "item with a blind second annotator (`role`). The instructions (`human/INSTRUCTIONS.txt`) asked them not to "
+          "use AI tools; afterwards they reported that they had used an AI assistant to understand the stories and had "
+          "decided each answer themselves. "
+          f"*Relevance:* {r['answers']} grades of the {r['pairs']} sampled pairs; the first grades agree with the qrels at "
+          f"κ {r['vs_qrels']['kappa']:.2f} ({r['vs_qrels']['exact_pct']:.0f}% exact) and with the DeepSeek plurality at "
+          f"κ {r['vs_deepseek']['kappa']:.2f}. *Hand audit:* {hu['audit']['answers']} checks of {hu['audit']['stories']} "
+          f"stories (33 per route × era stratum) against their pages; weighted to the collection, {M['AuditNotStoryErrPct']}% "
+          f"are not stories, and of the stories {M['AuditTitleErrPct']}% have a wrong title, {M['AuditBodyErrPct']}% "
+          f"(95% CI {M['AuditBodyErrLo']}–{M['AuditBodyErrHi']}) a body that is incomplete or mixed with other text, and "
+          f"{M['AuditDateErrPct']}% ({M['AuditDateErrLo']}–{M['AuditDateErrHi']}) a date that disagrees with the one the "
+          f"page prints. *Wire labels:* {M['BylineOkPct']}% of {M['BylineNChecked']} test labels are right "
+          f"(95% CI {M['BylineOkLo']}–{M['BylineOkHi']}), most errors being agency labels on staff stories. "
+          f"Where two annotators answered the same item they agree on {r['twice']['same']} of {r['twice']['pairs']} grades, "
+          f"{t['body_ok']['same']} of {t['body_ok']['pairs']} body checks and {hu['byline']['twice']['same']} of "
+          f"{hu['byline']['twice']['pairs']} label checks, and {hu['notes']['shared_across_annotators']} notes recur word "
+          "for word across annotators: the assistant likely shaped many answers, so read these as AI-assisted checks, "
+          "not independent human judgments (`paper/scripts/w09_human_agreement.py`).")
     w("- **Dating and wire labels.** `dating/<split>.jsonl` (gold year from a URL date or sitemap filing) and "
-      "`wire/<split>.jsonl` (label from a typed byline); join `article_id` to `corpus` or the task tables for text.")
+      "`wire/<split>.jsonl` (label from a typed byline; see the label check above); join `article_id` to `corpus` "
+      "or the task tables for text.")
     w("")
     w("## How it was built and audited")
     w("")
@@ -483,7 +515,8 @@ def main():
       f"{RB['unread_hosts']} hosts the file could not be read (most answered 403). Those stories are included. A "
       "publisher's opt-out is honoured as a removal request: the text is withheld from the next version.")
     w("- The retrieval topics were drafted with a language model and their dates checked against a cited source; "
-      "the relevance grades are a model's and have not been validated against human assessors.")
+      "the relevance grades are a model's, checked by annotators who used an AI assistant, not by independent "
+      "human assessors.")
     w("- Coverage over-represents English and national dailies; it is not a sample of the Indian press.")
     w("")
     w("## Limitations")
@@ -504,14 +537,14 @@ def main():
     w("- **Removal requests** (publishers, or people named in a story): an issue, or privately by e-mail to the "
       "maintainer. The story's text is withheld from the next version and from the repository history; the removal "
       "is recorded in the provenance table.")
-    w("- **Planned:** the human agreement on the qrels sample, more topics and judgments, and the Indian-language press.")
+    w("- **Planned:** independent human judgments, more topics and judgments, and the Indian-language press.")
     w("")
     w("## Citation")
     w("")
     w("```bibtex")
     w("@inproceedings{banerjiseal2027tareekh,")
-    w("  title     = {{TAREEKH}: Three Decades of Indian News with Audited, Evidence-Graded Dates},")
-    w("  author    = {Banerji Seal, Shuvam and Singh, Gautam and Sajjan, Youktik and Datta, Suchana and Roy, Dwaipayan},")
+    w("  title     = {{TAREEKH}: Three Decades of Indian News with Evidence-Graded Dates and Temporal Retrieval Benchmarks},")
+    w("  author    = {Banerji Seal, Shuvam and Datta, Suchana and Singh, Gautam and Sajjan, Youktik and Roy, Dwaipayan},")
     w("  booktitle = {Companion Proceedings of the ACM Web Conference 2027 (under review)},")
     w("  year      = {2027},")
     w(f"  url       = {{https://huggingface.co/datasets/{HF}}}")

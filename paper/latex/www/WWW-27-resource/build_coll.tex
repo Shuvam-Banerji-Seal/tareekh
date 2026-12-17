@@ -1,0 +1,16 @@
+\paragraph{\textbf{Data acquisition}} For older stories, which often survive only in the Internet Archive, we query its capture index (CDX) by URL prefix, processing each source across URL-scheme eras and splitting queries by month, day, or first character. 
+Publisher sitemaps from \NOutletsSitemap{} sources, organised by month or day, provide \SrcPctSitemap\% of stories. 
+We fetch these at one request/sec per host, following the standard for automated crawling (one request every 1.5s for the Internet Archive). 
+Direct publisher-page fetches and Common Crawl copies provide a further \SrcPctLive\%. Earlier project crawls, conducted in 2025--26 for a study of political coverage and stories published within the windows of \NTrackedEvents{} events, contribute \PctCollectorEarlier\% of stories across these routes (Figure \ref{fig:teaser}, stage 1). 
+We subject these records to the same audit as the newly collected data.
+
+\paragraph{\textbf{Story extraction}} We use Trafilatura \cite{barbaresi2021trafilatura} to extract text, titles, bylines, and metadata. A page is retained only if it contains at least 90 words, has a non-index-like title, and exhibits none of the failure signatures in Table~\ref{tab:failures}. We preserve captured content unmodified and reject redirected fetches.
+
+\paragraph{\textbf{Dating by evidence}} We assign each story a date using a fixed evidence hierarchy, following the approach of htmldate \cite{barbaresi2021trafilatura}: URL date, sitemap filing date, printed dateline, and finally page metadata. 
+A daily sitemap establishes the filing day, while a monthly sitemap's \emph{lastmod} gives only an upper bound.
+We do not consider 1~January as a fallback. 
+Where the page-read date is available (\PctReadDayRecorded\% of stories), the assigned date cannot be more than one day later.
+
+We retain the evidence behind each date (Fig.~\ref{fig:teaser}, stage 2). 
+For \DateEvPctTextFree\% of stories, the URL or sitemap independently establishes at least the year or month, without using the article text; sitemap records can also corroborate dates for stories collected through other routes. 
+For \DateEvPctEarlierCrawl\%, dates come from earlier crawls or recovery passes, but the provenance record identifies no supporting date evidence.

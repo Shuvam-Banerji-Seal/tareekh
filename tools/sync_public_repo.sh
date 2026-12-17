@@ -42,7 +42,11 @@ for f in paper/scripts/*.py; do copy "$f"; done
 for f in paper/data/ecir_*.json paper/data/www_*.json paper/data/events.json; do copy "$f"; done
 copy paper/latex/ecir/numbers.tex
 copy paper/latex/ecir/references.bib
-for f in www_sbs.tex www_sbs.bib www_sbs.pdf acmart.cls ACM-Reference-Format.bst; do copy "paper/latex/www/$f"; done
+# the paper as the co-authors keep it on Overleaf: www-main.tex and its sections in WWW-27-resource/
+rm -rf "$DEST/paper/latex/www/WWW-27-resource"
+for f in paper/latex/www/WWW-27-resource/*.tex paper/latex/www/WWW-27-resource/*.bib; do copy "$f"; done
+for f in www-main.pdf acmart.cls ACM-Reference-Format.bst; do copy "paper/latex/www/$f"; done
+rm -f "$DEST"/paper/latex/www/www_sbs.{tex,bib,pdf}     # the earlier single-file paper
 for f in paper/latex/www/figures/*; do copy "$f"; done
 
 # documentation

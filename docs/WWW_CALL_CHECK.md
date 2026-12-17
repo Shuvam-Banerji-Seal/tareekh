@@ -1,5 +1,7 @@
 # www_sbs.tex against the WWW 2027 Resource track call
 
+> This check was made on the single-file paper (`www_sbs.tex`) on 17 December 2026, before the co-authors rewrote it on Overleaf as `paper/latex/www/WWW-27-resource/www-main.tex` with section files. That draft, as of the same evening, runs to 5 pages, comments out the Availability section (the links are cited from the abstract) and reports the annotators' AI-assisted checks; rows below that cite page counts or section numbers describe the earlier version.
+
 Checked on 17 December 2026 against the call at
 https://www2027.thewebconf.org/resource-submissions/ (quotes below are from it), with the
 2024 call (https://www2024.thewebconf.org/calls/resource/) for comparison. The 2025 track page

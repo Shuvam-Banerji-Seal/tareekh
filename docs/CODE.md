@@ -17,7 +17,7 @@ make paper      # w01 profile -> w02 figures -> w03 numbers block -> LaTeX -> w0
 ```
 
 `make paper` writes the release profile (`paper/data/www_release.json`) from the file,
-draws the figures, writes the numbers block into `paper/latex/www/www_sbs.tex` and
+draws the figures, writes the numbers block into `paper/latex/www/WWW-27-resource/www-main.tex` and
 compiles it; `w04_www_check.py` fails the build on more than 4 pages, an overfull box,
 an undefined reference or citation, or any BibTeX or acmart warning.
 

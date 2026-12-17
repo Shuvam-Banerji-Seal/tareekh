@@ -1,5 +1,23 @@
 [
  {
+  "key": "tareekhhugf",
+  "type": "misc",
+  "source": "url",
+  "issues": [],
+  "resolved_by_hand": null,
+  "url": "https://huggingface.co/datasets/ShuvBan/tareekh",
+  "note": "the release's own page"
+ },
+ {
+  "key": "tareekhgit",
+  "type": "misc",
+  "source": "url",
+  "issues": [],
+  "resolved_by_hand": null,
+  "url": "https://github.com/Shuvam-Banerji-Seal/tareekh",
+  "note": "the release's own page"
+ },
+ {
   "key": "campos2014survey",
   "type": "article",
   "source": "crossref",
@@ -11,17 +29,6 @@
   "venue": "ACM Computing Surveys",
   "year": 2014,
   "pages": "1-41"
- },
- {
-  "key": "barbaresi2020htmldate",
-  "type": "article",
-  "source": "crossref",
-  "issues": [],
-  "resolved_by_hand": null,
-  "record_title": "htmldate: A Python package to extract publication dates from web pages",
-  "venue": "Journal of Open Source Software",
-  "year": 2020,
-  "pages": "2439"
  },
  {
   "key": "salaheldeen2013carbon",
@@ -60,7 +67,8 @@
   "issues": [
    "lookup failed: HTTPError: HTTP Error 404: Not Found"
   ],
-  "resolved_by_hand": "DOI 10.35111/77ba-9x74 resolves (doi.org handle) to LDC2008T19"
+  "resolved_by_hand": "DOI 10.35111/77ba-9x74 resolves (doi.org handle) to LDC2008T19",
+  "checked_as": "the full entry in latex/ecir/references.bib (same title, year, authors)"
  },
  {
   "key": "soboroff2018trec",
@@ -69,7 +77,8 @@
   "issues": [
    "no DOI, arXiv id or URL: check by hand"
   ],
-  "resolved_by_hand": "NIST PDF trec27 Overview-News: title, three authors, 9 pages agree"
+  "resolved_by_hand": "NIST PDF trec27 Overview-News: title, three authors, 9 pages agree",
+  "checked_as": "the full entry in latex/ecir/references.bib (same title, year, authors)"
  },
  {
   "key": "gruppi2022nelagt",
@@ -78,7 +87,8 @@
   "issues": [
    "lookup failed: HTTPError: HTTP Error 404: Not Found"
   ],
-  "resolved_by_hand": "DataCite/arXiv 2203.05659: title and authors agree; v2 dated 17 Mar 2023, as cited"
+  "resolved_by_hand": "DataCite/arXiv 2203.05659: title and authors agree; v2 dated 17 Mar 2023, as cited",
+  "checked_as": "the full entry in latex/ecir/references.bib (same title, year, authors)"
  },
  {
   "key": "parker2011gigaword",
@@ -87,7 +97,8 @@
   "issues": [
    "lookup failed: HTTPError: HTTP Error 404: Not Found"
   ],
-  "resolved_by_hand": "DataCite 10.35111/wk4f-qt80: title, five authors, 2011, LDC agree"
+  "resolved_by_hand": "DataCite 10.35111/wk4f-qt80: title, five authors, 2011, LDC agree",
+  "checked_as": "the full entry in latex/ecir/references.bib (same title, year, authors)"
  },
  {
   "key": "leetaru2013gdelt",
@@ -128,7 +139,8 @@
   "issues": [
    "no DOI, arXiv id or URL: check by hand"
   ],
-  "resolved_by_hand": "NTCIR-11 proceedings via the task homepage: title, five authors, pp. 429-437, 2014"
+  "resolved_by_hand": "NTCIR-11 proceedings via the task homepage: title, five authors, pp. 429-437, 2014",
+  "checked_as": "the full entry in latex/ecir/references.bib (same title, year, authors)"
  },
  {
   "key": "majumder2010fire",
@@ -185,7 +197,8 @@
   "issues": [
    "no DOI, arXiv id or URL: check by hand"
   ],
-  "resolved_by_hand": "NIST PDF trec13 umass.novelty.hard (13 pages, eight authors; cited as Abdul-Jaleel et al., the co-authors' shortening)"
+  "resolved_by_hand": "NIST PDF trec13 umass.novelty.hard (13 pages, eight authors; cited as Abdul-Jaleel et al., the co-authors' shortening)",
+  "checked_as": "the full entry in latex/ecir/references.bib (same title, year, authors)"
  },
  {
   "key": "lin2021pyserini",
@@ -218,7 +231,7 @@
   "issues": [],
   "resolved_by_hand": null,
   "record_title": "Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models",
-  "year": 2025
+  "year": "2025"
  },
  {
   "key": "kanhabua2010determining",

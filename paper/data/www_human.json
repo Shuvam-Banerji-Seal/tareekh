@@ -1,0 +1,77 @@
+{
+ "annotators": [
+  "ann1",
+  "ann2",
+  "ann3",
+  "ann4",
+  "ann5"
+ ],
+ "relevance": {
+  "answers": 448,
+  "pairs": 336,
+  "vs_qrels": {
+   "pairs": 336,
+   "same": 296,
+   "exact_pct": 88.0952,
+   "kappa": 0.819994
+  },
+  "vs_deepseek": {
+   "pairs": 336,
+   "same": 313,
+   "exact_pct": 93.1548,
+   "kappa": 0.896349
+  },
+  "twice": {
+   "pairs": 112,
+   "same": 111,
+   "exact_pct": 99.1071,
+   "kappa": 0.986411
+  },
+  "unsure": 0
+ },
+ "audit": {
+  "answers": 528,
+  "stories": 396,
+  "twice": {
+   "is_story": {
+    "pairs": 132,
+    "same": 132,
+    "exact_pct": 100.0,
+    "kappa": 1.0
+   },
+   "title_ok": {
+    "pairs": 132,
+    "same": 132,
+    "exact_pct": 100.0,
+    "kappa": 1.0
+   },
+   "body_ok": {
+    "pairs": 132,
+    "same": 127,
+    "exact_pct": 96.2121,
+    "kappa": 0.927632
+   },
+   "date_ok": {
+    "pairs": 132,
+    "same": 130,
+    "exact_pct": 98.4848,
+    "kappa": 0.954309
+   }
+  }
+ },
+ "byline": {
+  "answers": 266,
+  "stories": 200,
+  "twice": {
+   "pairs": 66,
+   "same": 66,
+   "exact_pct": 100.0,
+   "kappa": 1.0
+  }
+ },
+ "notes": {
+  "answers_with_notes": 1242,
+  "answers": 1242,
+  "shared_across_annotators": 33
+ }
+}

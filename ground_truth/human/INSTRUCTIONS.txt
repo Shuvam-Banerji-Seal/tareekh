@@ -1,0 +1,80 @@
+INDB annotation: how to fill your sheet
+
+Your sheet is a CSV file. Open it in Excel, LibreOffice Calc or Google Sheets. Each row is one check.
+For each row, read the story (stored_title, stored_text) and, for the audit and byline rows, open
+page_url or archive_url to see the original page. Then type your answer into answer_1, answer_2 ...
+next to each question, using exactly one of the values shown in brackets (y, n, 2, 1, 0, PTI ...).
+Leave an answer empty when its question says it applies only in some case and that case does not hold.
+notes is optional: write in your own words, or leave it empty.
+
+Decide every answer yourself. Do not use an AI tool, chatbot, voice agent or script to judge a story
+or to write notes. These checks are reported in a research paper as people's judgements.
+Some rows are also given to another annotator; do not compare answers with anyone.
+
+Do not change the key, annotator or task columns, and do not add or delete rows (sorting and filtering
+are fine). Save as CSV (in Excel: 'CSV UTF-8 (Comma delimited)') and mail the file back.
+You may return a part-filled sheet and the rest later; empty rows are ignored.
+
+== Hand audit: Check each stored story against its source page.
+  Is it a single news story? (y / n)
+      A news story, column or editorial; not a listing, gallery, navigation page or several stories run together.
+      values: y = Yes; n = No
+  Is the stored title the story's headline? (y / n / missing)
+      Compare with the headline on the page.
+      values: y = Yes; n = No; missing = Missing
+  Is the stored body the story's text, complete? (y / partial / n)
+      Partial: some of the story is missing or other text is mixed in.
+      values: y = Yes; partial = Partial; n = No
+  Is the stored date the publication date? (y / n / unknown)
+      Use the dateline or date printed on the page; 'unknown' if the page gives none.
+      values: y = Yes; n = No; unknown = Can't tell
+
+== Relevance grading: Grade the story against the topic's narrative (the grading guidelines are below).
+  Grade against the narrative (2 / 1 / 0)
+      2 relevant · 1 partly relevant · 0 not relevant (guidelines below).
+      values: 2 = 2 · Relevant; 1 = 1 · Partly; 0 = 0 · Not relevant
+  Unsure: the shown text cannot decide between two grades (y, or leave empty)
+
+== Byline check: Check each wire-task story's source label: the outlet's staff, or which agency.
+  Is the source label right? (y / n)
+      Staff: written by the outlet's own journalist. An agency: the story is that agency's copy. Check the byline and any credit line on the page.
+      values: y = Yes; n = No
+  Only if answer_1 is n: Who wrote it, then? (staff / PTI / ANI / IANS / Reuters / AP / AFP / other)
+      Only when the label is wrong.
+      values: staff = Staff; PTI = PTI; ANI = ANI; IANS = IANS; Reuters = Reuters; AP = AP; AFP = AFP; other = Other / can't tell
+
+== Relevance grading guidelines (grade against the topic's narrative)
+
+## 1. Temporal ad hoc retrieval
+
+Each topic has a title (the query), a description (the information need
+in one sentence), a narrative (what is and is not relevant) and the event's
+dates. You see one story at a time: its title, outlet and opening text,
+and its publication date unless the procedure withholds it.
+
+Grade the story against the narrative, not the title words. Where a
+topic's narrative says how to grade a case (a passing mention, a story that
+gives the event as background, a later follow-up), the narrative overrides the
+general rules below.
+
+| Grade | Meaning |
+|---|---|
+| 2 — relevant | The story reports on, analyses, or directly follows up the event the topic describes (including its immediate causes and consequences). A reader looking for coverage of this event would want it. |
+| 1 — partly relevant | The story is about something else but refers to the event in a way that carries information about it (a paragraph of background, a retrospective mention with facts), or covers a closely tied side event. |
+| 0 — not relevant | The story is about a different event that shares the topic's words (an earlier or later flood, a different election, another year's budget), mentions the event only in passing without information (unless the narrative grades such a mention 1), or is not a news story at all. |
+
+Rules that settle common cases:
+
+- Same words, different event: grade 0. "Mumbai floods" for the July 2005
+  deluge does not cover the 2017 floods, a 2009 film about the floods, or a court
+  hearing years later that only names them, unless the narrative says
+  follow-ups of that kind count.
+- Anniversaries and retrospectives: grade 1 if they carry facts about the
+  event, 0 if they only name it.
+- Where the publication date is shown, use it as evidence, not as a rule.
+  A story published outside the event window can still be relevant (a
+  follow-up inquiry report); one inside the window can be irrelevant.
+- Do not grade the writing. A short wire brief that reports the event is 2.
+- If the story text is cut off, grade on what is shown; mark it unsure only
+  if the shown text cannot decide between two grades.
+

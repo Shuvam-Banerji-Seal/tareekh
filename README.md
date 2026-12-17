@@ -15,7 +15,7 @@ attribution, and temporal ad hoc retrieval.
 | | |
 |---|---|
 | **Data** (one file, 696 MB) | https://huggingface.co/datasets/ShuvBan/tareekh |
-| **Paper** (WWW '27 resource track, under review) | [`paper/latex/www/www_sbs.pdf`](paper/latex/www/www_sbs.pdf) |
+| **Paper** (WWW '27 resource track, under review) | [`paper/latex/www/www-main.pdf`](paper/latex/www/www-main.pdf) |
 | **Dataset card** | [`docs/DATASET_CARD.md`](docs/DATASET_CARD.md) |
 | **Datasheet** | [`docs/datasheet.md`](docs/datasheet.md) |
 | **Licence** | data CC BY-NC-SA 4.0 (story text remains its publishers' copyright); code MIT — see [`LICENSE`](LICENSE) |
@@ -51,6 +51,10 @@ dataset's `ground_truth/` folder on Hugging Face, written from the release file 
   Claude Haiku 5.5 (main, repeat, blind, dated, ...) and DeepSeek V4.1 Flash (independent
   rounds and their plurality vote).
 - `retrieval/runs/*.run.gz`: the paper's 13 runs.
+- `human/relevance.jsonl`, `human/audit.jsonl`, `human/byline.jsonl`: every answer of five
+  annotators (`ann1` to `ann5`) on a stratified sample of qrels pairs, a hand audit of
+  stories against their pages, and a check of the wire labels, with the instructions they
+  had (`human/INSTRUCTIONS.txt`). They used an AI assistant to read the stories (below).
 - `dating/*.jsonl` and `wire/*.jsonl`: the gold labels of the dating and wire-attribution
   splits.
 
@@ -58,9 +62,14 @@ How the pairs were judged: the top 30 stories of each run were pooled, and a
 Claude Haiku 5.5 assessor graded each pair against the topic's narrative under
 [`docs/judging_guidelines.md`](docs/judging_guidelines.md), shown the story's outlet,
 title and opening but not its date. A second assessor regraded 540 pairs
-(90% exact agreement, Cohen's κ 0.84); a human sample of
-336 pairs has been drawn for human grading (none graded yet), so the qrels
-are silver until its agreement is published. As a check on the assessor, 10 independent rounds of DeepSeek V4.1 Flash
+(90% exact agreement, Cohen's κ 0.84). Five annotators graded a sample of
+336 pairs, stratified by event window and model grade, and agree with the qrels at
+κ 0.82 (88% exact). By their own account they read the stories with
+an AI assistant's help (the instructions asked them not to use AI tools), and two annotators
+gave the same grade to 111 of the 112 pairs they both graded, so this is an
+AI-assisted check, not independent human validation; the qrels remain silver. From their
+stratified hand audit, 53.9% of stories have a body that is incomplete or mixed with
+other text, and 80.5% of 200 checked wire labels are right (`ground_truth/README.md`). As a check on the assessor, 10 independent rounds of DeepSeek V4.1 Flash
 graded the pool (5,960 pairs in all ten) under the same conditions; they agree among themselves at Fleiss'
 κ 0.88, their plurality vote agrees with the qrels at κ 0.84, the run order holds
 (Kendall's τ 0.95) and the same comparisons with BM25 are significant
@@ -70,7 +79,7 @@ graded the pool (5,960 pairs in all ten) under the same conditions; they agree a
 ## Every number and figure comes from a script
 
 The paper quotes **no hand-typed number**. Each count, share and score in
-`paper/latex/www/www_sbs.tex` is a LaTeX macro made by the scripts below, from the
+`paper/latex/www/WWW-27-resource/` is a LaTeX macro made by the scripts below, from the
 database or from the result files they write:
 
 | Step | Script | Output |
@@ -84,7 +93,9 @@ database or from the result files they write:
 | All of the above → LaTeX macros | `e02_ecir_macros.py` | `paper/latex/ecir/numbers.tex` |
 | Profile of the **public release file** | `w01_release_profile.py` | `paper/data/www_release.json` |
 | Figure 2 (timeline) | `w02_www_figures.py` | `paper/latex/www/figures/fig_timeline.pdf` |
-| Numbers block and bibliography of the paper | `w03_www_numbers.py` | `www_sbs.tex` (preamble), `www_sbs.bib` |
+| Annotators' agreement, from the public `ground_truth/human/` | `w09_human_agreement.py` | `paper/data/www_human.json` |
+| Numbers block of the paper (checks the bibliography's keys) | `w03_www_numbers.py` | `WWW-27-resource/www-main.tex` (preamble) |
+| Every bibliography entry against Crossref, DataCite, arXiv or the page | `w08_check_citations.py` | `paper/data/www_citations.json` |
 | Build gate (≤4 pages, no error, overfull box, undefined reference or BibTeX warning) | `w04_www_check.py` | — |
 | **Independent recomputation** from the public file | `w05_independent_check.py` | `paper/data/www_independent_check.json` |
 
@@ -111,7 +122,8 @@ archive/scrapers/    the earlier crawls' scripts, kept for audit (see archive/RE
 annotate/app.py      the hand-check site used for audit and grading sheets
 paper/scripts/       every analysis behind the paper (e*: analyses, w*: WWW paper build)
 paper/data/          the analyses' result files (JSON)
-paper/latex/www/     the paper: www_sbs.tex (single file), www_sbs.bib, figures/, PDF
+paper/latex/www/     the paper: WWW-27-resource/ (www-main.tex, its sections, www_sbs.bib),
+                     figures/, www-main.pdf
 ground_truth/        qrels, topics, judgments, runs and task labels as plain files
 docs/                datasheet, dataset card, judging guidelines, code notes
 tools/               sync_public_repo.sh (how this repository is assembled)
@@ -157,7 +169,8 @@ The datasheet gives every count.
   publishers' own hosts whose site's file could be read; a publisher's opt-out is
   honoured as a removal request.
 - The retrieval grades come from language models (Claude Haiku 5.5, checked by ten
-  DeepSeek V4.1 Flash rounds) and are not yet validated against human assessors.
+  DeepSeek V4.1 Flash rounds and by five annotators who used an AI assistant), not from
+  independent human assessors.
 - The collection over-represents English-language and national dailies.
 
 The paper's ethics section and the datasheet give the details.
@@ -172,8 +185,8 @@ enter the next version as provenance records.
 
 ```bibtex
 @inproceedings{banerjiseal2027tareekh,
-  title     = {{TAREEKH}: Three Decades of Indian News with Audited, Evidence-Graded Dates},
-  author    = {Banerji Seal, Shuvam and Singh, Gautam and Sajjan, Youktik and Datta, Suchana and Roy, Dwaipayan},
+  title     = {{TAREEKH}: Three Decades of Indian News with Evidence-Graded Dates and Temporal Retrieval Benchmarks},
+  author    = {Banerji Seal, Shuvam and Datta, Suchana and Singh, Gautam and Sajjan, Youktik and Roy, Dwaipayan},
   booktitle = {Companion Proceedings of the ACM Web Conference 2027 (under review)},
   year      = {2027},
   url       = {https://huggingface.co/datasets/ShuvBan/tareekh}

@@ -1,0 +1,88 @@
+\textbf{Document dating.} Predict a story's year from its text. Labels come only from
+URL dates and sitemap filings, which no model reads; the \DatNTest{} test stories
+(\DatNYears{} years, \DatNOutlets{} outlets) are balanced by year, near-copies are kept
+out of later splits, and dates are masked.
+
+\textbf{Wire attribution.} Say who wrote a story: an outlet's staff or one of six
+agencies (PTI, ANI, IANS, Reuters, AP, AFP), labelled from typed bylines (the annotators
+found \BylineOkPct\% of \BylineNChecked{} test labels right, 95\% CI \BylineOkLo--\BylineOkHi; most
+errors are agency labels on staff stories), \WireNPerClass{} test stories per class, with agency names, credits, bylines and first
+and last lines masked.
+
+\textbf{Temporal ad hoc retrieval.} Runs: BM25 \cite{robertson2009probabilistic}, RM3
+\cite{abduljaleel2004umass} (Pyserini \cite{lin2021pyserini}), SBERT dense retrieval (MiniLM) \cite{reimers2019sentencebert}, a Qwen3 re-ranker \cite{zhang2025qwen3},
+and RM3 with a prior, $\exp(-d/30)$ for a story $d$ days outside a window from RM3's top stories \cite{kanhabua2010determining}, the description, the event's
+dates (oracle), or an LLM's guess (Qwen2.5-14B \cite{qwen2024qwen25}).
+
+\begin{table}[t]
+\caption{\small Baselines. Dating: exact-year accuracy, all \DatNYears{} years / the \DatMixedYears{} where
+no outlet supplies over half. Retrieval: nDCG@10 (95\% CI over topics), and, removed\,/\,stated,
+under the DeepSeek plurality; $^{\uparrow\downarrow}$ vs BM25, Holm $p<0.05$; $^\ast$oracle.}
+\label{tab:results}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{\hspace{10pt}}lr@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Dating} (acc.\ \%)} & \multicolumn{2}{l@{}}{\textbf{Wire} (acc.\ \%, 7 classes)}\\
+\midrule
+Outlet prior & \DatOutletAcc{}\,/\,\DatMixedPrior & Outlet prior & \WireOutletPriorAcc\\
+TF-IDF + LR & \DatTfidfLrMaskedAcc{}\,/\,\DatMixedMaskedAcc & Char 3--5-grams & \WireCharLrMaskedAcc\\
+ModernBERT, tuned & \TrDatingModernbertBaseAcc\,/\,\TrDatingModernbertBaseMixedAcc & ModernBERT, tuned & \TrWireModernbertBaseAcc\\
+\end{tabular}
+
+\smallskip
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+\textbf{Retrieval} (nDCG@10) & Dates removed & Dates stated & DeepSeek\\
+\midrule
+BM25 & \RelHNdBm{} {\scriptsize(\RelHciNdBm)} & \RelHTdBm{} {\scriptsize(\RelHciTdBm)} & \RelDNdBm\,/\,\RelDTdBm\\
+RM3 & \RelHNdRm{} {\scriptsize(\RelHciNdRm)} & \RelHTdRm\RelHsTdRm{} {\scriptsize(\RelHciTdRm)} & \RelDNdRm\,/\,\RelDTdRm\\
+Dense (MiniLM) & \RelHNdDense{} {\scriptsize(\RelHciNdDense)} & \RelHTdDense{} {\scriptsize(\RelHciTdDense)} & \RelDNdDense\,/\,\RelDTdDense\\
+Qwen3 re-ranker & \RelHNdQwen{} {\scriptsize(\RelHciNdQwen)} & \RelHTdQwen\RelHsTdQwen{} {\scriptsize(\RelHciTdQwen)} & \RelDNdQwen\,/\,\RelDTdQwen\\
+RM3 + feedback prior & \RelHNdTfb{} {\scriptsize(\RelHciNdTfb)} & -- & \RelDNdTfb\,/\,--\\
+RM3 + LLM prior & \RelHNdLlm\RelHsNdLlm{} {\scriptsize(\RelHciNdLlm)} & -- & \RelDNdLlm\,/\,--\\
+RM3 + description prior & -- & \RelHTdText\RelHsTdText{} {\scriptsize(\RelHciTdText)} & --\,/\,\RelDTdText\\
+RM3 + event prior$^\ast$ & \RelHNdOracle\RelHsNdOracle{} {\scriptsize(\RelHciNdOracle)} & \RelHTdOracle\RelHsTdOracle{} {\scriptsize(\RelHciTdOracle)} & \RelDNdOracle\,/\,\RelDTdOracle\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Results} (Table~\ref{tab:results}). Dating from words alone is hard: ModernBERT
+\cite{warner2025smarter} dates \TrDatingModernbertBaseMixedAcc\% of stories exactly in the
+\DatMixedYears{} years no outlet dominates (outlet prior \DatMixedPrior\%). Wire attribution is learnable beyond names: ModernBERT reaches
+\TrWireModernbertBaseAcc\% on masked text (outlet prior \WireOutletPriorAcc\%). With dates
+removed, only a window from an LLM's guess beats BM25 significantly among non-oracle runs (two-sided
+paired randomization tests, 10,000 permutations, Holm-corrected over \JudNTests{} runs:
+\RelHNdLlm{} against \RelHNdBm, \JudNdRmThreeLlmHolmP). It survives pool bias: with the five prior
+runs' own stories left out of the pool (\RelLfoJudged\% of its top ten still judged)
+it scores \RelLfoLlm{} against \RelLfoBm{} (\RelLfoP). Where its guessed window meets the
+event's (\JudLlmHitTopics{} topics) it scores \JudLlmHitNdcg{} (oracle \JudLlmHitOracleNdcg), on the
+other \JudLlmMissTopics{} \JudLlmMissNdcg{} (BM25 \JudLlmMissBmNdcg): it tests the model's
+knowledge, and dating an event from the collection is the open problem. Under the
+DeepSeek plurality, its \RelDsTies{} ties broken either way, the run order holds (Kendall's $\tau$
+\RelTau) and \RelSigSame{} comparisons are significant. The \RetNEventCollected{} topics the earlier crawls targeted score higher
+for every run (BM25 \JudNdBmTwoFiveNdcgCollected{} against \JudNdBmTwoFiveNdcgOther).
+
+% ---------------------------------------------------------------------------
+\section{Studies \Res{} Enables}
+\label{sec:studies}
+
+Name drift uses every dated story of 1997--2026; event memory uses only the stories this release's
+collectors gathered (Fig.~\ref{fig:overview}c,d).
+
+\textbf{Language change.} For five renamed places, the new name's share of stories
+naming either form, averaged over outlets, rises from near zero before the official
+renaming to \RelDriftMinRecent--\RelDriftMaxRecent\% in 2024--26 for four of them and
+\RelDriftPrayagrajRecent\% for Prayagraj (\RelDriftOutletsMin--\RelDriftOutletsMax{}
+outlets each); on URL- or sitemap-dated stories alone (\RelDriftEvOutletsMin--\RelDriftEvOutletsMax{}
+outlets) they read \RelDriftEvMin--\RelDriftEvMax\% and \RelDriftEvPrayagraj\%, so the trend does not
+rest on the weaker dates. A query by one name thus misses a year-dependent part of a
+place's coverage: a test bed for time-aware query expansion.
+
+\textbf{Event memory.} The base is the \EvBaseStories{} English, fully dated stories this release's own
+collectors gathered (none chosen for an event), in outlet-years with \EvBaseMinCell{} or more
+(\RelEvOutletsMin--\RelEvOutletsMax{} outlets a year). Coverage returns on anniversaries: \EvAnnivTwoSixEleven\%
+(CI \EvAnnivLoTwoSixEleven--\EvAnnivHiTwoSixEleven) of later mentions of the Mumbai attacks
+fall in November, against a base rate of \EvAnnivNullTwoSixEleven\% (the base's November share); a one-window prior
+misses this.

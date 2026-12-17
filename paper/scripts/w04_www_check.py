@@ -1,4 +1,4 @@
-"""Gate for the WWW paper build: fail unless latex/www/www_sbs.pdf is a clean
+"""Gate for the WWW paper build: fail unless latex/www/www-main.pdf is a clean
 submission. Checks:
   - at most 4 pages, references included (WWW '27 resource track);
   - no LaTeX error, no overfull box, no undefined reference or citation;
@@ -15,7 +15,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WWW = os.path.join(HERE, "..", "latex", "www")
-LOG, BLG, PDF, TEX = (os.path.join(WWW, f"www_sbs.{e}") for e in ("log", "blg", "pdf", "tex"))
+LOG, BLG, PDF = (os.path.join(WWW, f"www-main.{e}") for e in ("log", "blg", "pdf"))
+SRC = os.path.join(WWW, "WWW-27-resource")      # the co-authors' layout: www-main.tex and its sections
+TEX = os.path.join(SRC, "www-main.tex")
 MAX_PAGES = 4
 
 
@@ -44,7 +46,9 @@ def main():
         if warns or errs:
             bad.append(f"{len(warns)} BibTeX warnings, {len(errs)} errors: " + "; ".join(warns[:6]))
     tex = open(TEX, encoding="utf-8").read()
-    body = tex.split("\\begin{document}", 1)[1]
+    body = tex.split("\\begin{document}", 1)[1] + "".join(
+        open(os.path.join(SRC, f), encoding="utf-8").read() for f in sorted(os.listdir(SRC))
+        if f.endswith(".tex") and f != "www-main.tex")
     body = re.sub(r"(?m)^\s*%.*$", "", body)
     for pat, what in ((r"\\pending\{", "\\pending marker"), (r"\\hl\{", "\\hl highlight"),
                       (r"\bTODO\b|\bFIXME\b|\bXXX\b(?!X)", "TODO marker"), (r"\\cite\{\?\}", "\\cite{?}"),
@@ -54,7 +58,7 @@ def main():
     m = re.search(r"\\newcommand\{\\RelZstGB\}\{([0-9.]+)\}", tex)
     if m and float(m.group(1)) < 0.1:
         bad.append(f"release size {m.group(1)} GB is implausible (profiled mid-compression?)")
-    print(f"www_sbs.pdf: {pages} pages; underfull boxes: {under}")
+    print(f"www-main.pdf: {pages} pages; underfull boxes: {under}")
     if bad:
         print("FAIL:\n  " + "\n  ".join(bad))
         sys.exit(1)

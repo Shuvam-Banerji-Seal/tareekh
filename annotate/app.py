@@ -395,7 +395,7 @@ def progress(conn, task, items, me):
         if len(ds) >= 2:
             multi += 1
             for f in TASKS[task]["fields"]:
-                agree[f["key"]] += len({d[f["key"]] for d in ds}) == 1
+                agree[f["key"]] += len({d.get(f["key"]) for d in ds}) == 1
     # one account's second opinions, or (me None, the command line) all of them
     sec = [n for n in items[task] if second(names, n) is not None and (me is None or second(names, n) == me)]
     sec_done = sum(1 for n in sec if (s := second(names, n)) in anns.get(n, {}) and complete(task, anns[n][s][0]))

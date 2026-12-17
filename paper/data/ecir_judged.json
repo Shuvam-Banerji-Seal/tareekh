@@ -2128,5 +2128,46 @@
    "nd_rm3_prior": 0.7992
   }
  },
- "author_sample": 336
+ "author_sample": 336,
+ "author_agreement": {
+  "graded": 336,
+  "relabelled": 2,
+  "pool_weighted_exact_pct": 89.6,
+  "all": {
+   "pairs": 336,
+   "exact_pct": 88.1,
+   "kappa": 0.82,
+   "kappa_linear": 0.852,
+   "kappa_binary": 0.868,
+   "model_relevant_author_not_pct": 7.9,
+   "model_not_author_relevant_pct": 3.3
+  },
+  "inside": {
+   "pairs": 110,
+   "exact_pct": 88.2,
+   "kappa": 0.713,
+   "kappa_linear": 0.789,
+   "kappa_binary": 0.918,
+   "model_relevant_author_not_pct": 2.1,
+   "model_not_author_relevant_pct": 0.0
+  },
+  "outside_relevant": {
+   "pairs": 117,
+   "exact_pct": 80.3,
+   "kappa": 0.603,
+   "kappa_linear": 0.571,
+   "kappa_binary": 0.0,
+   "model_relevant_author_not_pct": 12.8,
+   "model_not_author_relevant_pct": 0.0
+  },
+  "outside_not_relevant": {
+   "pairs": 109,
+   "exact_pct": 96.3,
+   "kappa": 0.0,
+   "kappa_linear": 0.0,
+   "kappa_binary": 0.0,
+   "model_relevant_author_not_pct": 0.0,
+   "model_not_author_relevant_pct": 3.7
+  }
+ }
 }

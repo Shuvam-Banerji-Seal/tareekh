@@ -3,7 +3,7 @@
 Nothing here reuses the code that produced the paper's macros (e01/e02/e11/...):
 each quantity is recomputed from data/release/www/tareekh-v1.0.sqlite with fresh
 SQL (or from the files it stores in `artefacts`), then compared with the value
-the paper prints (the numbers block of latex/www/www_sbs.tex). Retrieval scores
+the paper prints (the numbers block of latex/www/WWW-27-resource/www-main.tex). Retrieval scores
 are recomputed from the shipped runs and qrels with an nDCG@10 written here;
 accuracies from the shipped predictions; agreement from the shipped judgments.
 
@@ -23,7 +23,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 DB = os.environ.get("INDB_RELEASE", os.path.join(ROOT, "data/release/www/tareekh-v1.0.sqlite"))
-TEX = os.path.join(HERE, "..", "latex", "www", "www_sbs.tex")
+TEX = os.path.join(HERE, "..", "latex", "www", "WWW-27-resource", "www-main.tex")
 OUT = os.path.join(HERE, "..", "data", "www_independent_check.json")
 
 

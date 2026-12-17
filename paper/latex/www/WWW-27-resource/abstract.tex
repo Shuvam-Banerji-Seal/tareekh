@@ -1,0 +1,19 @@
+% News retrieval needs to know when each story was written, yet web-gathered news dates fail in ways that look like valid data. 
+% We release \Res{}, \NStories{} stories from \NOutletsWithStories{} Indian news sources, nearly all dated 1997--2026, in which every story records its URL, collection route, the evidence its date rests on (or that none was named), and each correction this release made. 
+% Building it showed how web dates and pages fail: of unconfirmed 1~January dates that a dateline could check, \PctJanOneWrongYear\% had the wrong year, and one site's bot defence served \ExclCloudflareLabyrinth{} decoy essays. 
+% \Res{} ships \RetNTopics{} temporal retrieval topics with \JudPoolPairs{} LLM-graded pairs, and dating and wire-attribution tasks; with dates withheld, the one non-oracle run to beat BM25 significantly asks a language model when the event happened.
+% It also supports longitudinal studies of name drift and of anniversary returns in event coverage. 
+% Metadata, provenance and annotations (CC BY-NC-SA 4.0) and
+% code (MIT) are public on Hugging Face\footnote{https://huggingface.co/datasets/ShuvBan/tareekh} and GitHub\footnote{https://github.com/Shuvam-Banerji-Seal/tareekh}; story text remains its publishers'.
+
+
+Temporal news retrieval depends on reliable publication dates, yet dates extracted from the web can be misleading while appearing valid. 
+We introduce \Res{}, a collection of \NStories{} stories from \NOutletsWithStories{} Indian news sources, spanning 1997--2026. 
+Each story records its URL, collection route, date evidence (or the absence of identified evidence), and corrections made during collection. 
+Our audit reveals substantial data quality problems: among unconfirmed 1~January dates that could be checked against a printed dateline, \PctJanOneWrongYear\% had the wrong year; one site's bot defence also returned \ExclCloudflareLabyrinth{} decoy essays. 
+These findings highlight the need for traceable date evidence in web-collected news.
+We provide \RetNTopics{} temporal retrieval topics with \JudPoolPairs{} LLM-graded topic--story pairs, and benchmarks for document dating and newswire attribution. 
+With publication dates withheld, the only non-oracle retrieval run to significantly outperform BM25 uses a language model to infer event time windows. 
+We also demonstrate longitudinal analyses of place-name change and the recurrence of event coverage around anniversaries. 
+While news text remains the property of its publishers, we make codes and artefacts available in our Hugging Face \cite{tareekhhugf} and GitHub \cite{tareekhgit} repositories.
+% Metadata, provenance, and annotations are released under CC BY-NC-SA 4.0, and code under the MIT licence, via Hugging Face\footnote{https://huggingface.co/datasets/ShuvBan/tareekh} and GitHub\footnote{https://github.com/Shuvam-Banerji-Seal/tareekh}.

@@ -1,0 +1,49 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig_overview}
+\Description{Four panels. (a) Bars of stories per year, 1997 to 2026, on a log scale, from about three thousand a year before 2000 to a hundred thousand in 2026. (b) For each year, the share of dated stories whose date rests on a URL, a sitemap filing, a printed dateline, page metadata, or no named evidence: URL dates dominate from 1998 to 2005 and sitemap filings from 2006. (c) Lines for five renamed places (Kolkata, Odisha, Bengaluru, Gurugram, Prayagraj) showing the new name's share of stories naming either form rising from near zero after each official renaming, marked by a dot, to between about half and nearly all by 2026. (d) For the 2008 Mumbai attacks, the Gujarat riots, demonetisation and the Parliament attack, the share of later mentions that fall in the event's own month, with confidence intervals, against each event's base-rate mark; all four lie above it, the intervals of the first three wholly so.}
+\caption{\small \Res{} and two studies it enables: (a) stories per year; (b) what dated
+stories' dates rest on (hatched: none named); (c) the new name's share of stories naming
+either form, outlet-averaged (dot: renaming); (d) an event's later mentions in its own
+month (95\% Wilson CI; $|$: base rate), for the four events with 100+ mentions (three ambiguous ones omitted).}
+\label{fig:overview}
+\end{figure*}
+
+\textbf{Collection.} Each story carries its outlet, URL, title, byline, text, date and
+evidence, route and any exclusion label. \Res{} holds \NStories{} stories (\WordsMillions{} million words,
+median \NWordsMedian{}), \NStoriesEnglish{} in English, from \NOutletsWithStories{}
+outlets, \NOutletsThousand{} with at least 1,000 stories; \PctDated\% are dated,
+\PctTitled\% titled and \PctAuthored\% bylined. Density follows the evidence (Fig.~\ref{fig:overview}a,b): URL dates
+carry \RelUrlLeadFirst--\RelUrlLeadLast{} and sitemap filings \RelSitemapLeadFrom{} on, and the 2009 spike is an earlier crawl's cluster. The release is one
+zstd-compressed SQLite file (\RelZstGB{}\,GB; \RelSqliteGB{}\,GB open): \texttt{stories}
+keeps all \NRowsTotal{} rows with any exclusion reason, the view \texttt{corpus} selects
+the stories, \texttt{provenance} holds \RelProvRows{} records of how each field was
+obtained or changed, and task tables hold splits, topics, qrels, runs and judgments.
+
+\textbf{Topics.} \RetNTopics{} TREC-style topics, chosen as two major news events a year
+for 1998--2025 spread over \RetNSubjectAreas{} subject areas, each hold a title, a
+description, a narrative of what is relevant, partly relevant or not, and the event's
+dates. They were drafted with
+a language model and their dates checked against a reference source
+(\RetNSourceWikipedia{} on Wikipedia). Each comes in two forms: \emph{dates removed}, so a
+system must infer the time, and \emph{dates stated} (files: \cite{tareekhhugf}).
+
+\textbf{Relevance judgments (qrels).} The top \RetPoolDepth{} stories of each of \RetNRuns{} runs
+were pooled, and the \JudPoolPairs{} pairs graded 0--2 (\JudGradeTwo{} relevant,
+\JudGradeOne{} partly) against the narrative, under
+released guidelines, by Claude Haiku~5.5 assessors shown the topic and each story's
+outlet, title and opening, not its date field; \JudRegradedTopics{} topics were regraded after a
+prompt error. A
+second Haiku assessor regraded a stratified sample of \JudAgreePairs{} pairs: \JudExactPct\%
+exact agreement, unweighted Cohen's $\kappa$ \JudKappa, a measure of consistency, not validity
+\cite{faggioli2023perspectives}. An independent model family checks them: \RelDsRounds{}
+rounds of DeepSeek V4.1 Flash, each grading the pool (\RelDsPairsAll{} of the \JudPoolPairs{} pairs in all ten) under the same
+conditions with stories reshuffled and answers sampled, agree among themselves at Fleiss' $\kappa$
+\RelDsFleiss, and their plurality vote (ties to the lower grade) agrees with the qrels at $\kappa$
+\RelDsKappa{} (\RelDsExact\% exact). Dropping the
+\JudUnsurePairs{} grades marked unsure moves no run's nDCG@10 by over \JudUnsureMaxChange. The judgments are therefore silver: five annotators, by their own account helped by an
+AI assistant in reading the stories, graded a sample of \JudAuthorSample{} pairs stratified
+by window and model grade, and agree with the qrels at $\kappa$ \JudAuthorKappa{}
+(\JudAuthorExactPct\% exact) and with each other on \RelHumTwiceSame{} of \RelHumTwicePairs{}
+pairs graded twice: an AI-assisted check, not independent validation. Leaving one run out of the pool costs it under \RelLoroMaxUp{} nDCG@10 and a
+family of runs up to \JudLfoMaxDrop: new systems should report judged@10.

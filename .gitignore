@@ -3,7 +3,7 @@
 *.sqlite
 *.sqlite.zst
 *.db
-# LaTeX build products (the submitted PDF, www_sbs.pdf, is tracked)
+# LaTeX build products (the paper PDF, www-main.pdf, is tracked)
 paper/latex/www/*.aux
 paper/latex/www/*.bbl
 paper/latex/www/*.blg

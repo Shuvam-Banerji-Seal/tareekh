@@ -1,5 +1,131 @@
 {
  "items": 200,
- "checked": 0,
- "complete": false
+ "checked": 200,
+ "complete": true,
+ "correct": 161,
+ "correct_pct": 80.5,
+ "correct_ci": [
+  74.5,
+  85.4
+ ],
+ "by_label": {
+  "AFP": {
+   "n": 26,
+   "correct_pct": 76.9,
+   "ci": [
+    57.9,
+    89.0
+   ]
+  },
+  "ANI": {
+   "n": 29,
+   "correct_pct": 72.4,
+   "ci": [
+    54.3,
+    85.3
+   ]
+  },
+  "AP": {
+   "n": 29,
+   "correct_pct": 62.1,
+   "ci": [
+    44.0,
+    77.3
+   ]
+  },
+  "IANS": {
+   "n": 29,
+   "correct_pct": 86.2,
+   "ci": [
+    69.4,
+    94.5
+   ]
+  },
+  "PTI": {
+   "n": 29,
+   "correct_pct": 89.7,
+   "ci": [
+    73.6,
+    96.4
+   ]
+  },
+  "Reuters": {
+   "n": 29,
+   "correct_pct": 93.1,
+   "ci": [
+    78.0,
+    98.1
+   ]
+  },
+  "staff": {
+   "n": 29,
+   "correct_pct": 82.8,
+   "ci": [
+    65.5,
+    92.4
+   ]
+  }
+ },
+ "wrong": [
+  {
+   "label": "AP",
+   "true": "staff",
+   "n": 11
+  },
+  {
+   "label": "ANI",
+   "true": "staff",
+   "n": 7
+  },
+  {
+   "label": "AFP",
+   "true": "staff",
+   "n": 4
+  },
+  {
+   "label": "IANS",
+   "true": "staff",
+   "n": 4
+  },
+  {
+   "label": "staff",
+   "true": "other",
+   "n": 2
+  },
+  {
+   "label": "AFP",
+   "true": "PTI",
+   "n": 2
+  },
+  {
+   "label": "Reuters",
+   "true": "staff",
+   "n": 2
+  },
+  {
+   "label": "PTI",
+   "true": "staff",
+   "n": 2
+  },
+  {
+   "label": "staff",
+   "true": "IANS",
+   "n": 2
+  },
+  {
+   "label": "staff",
+   "true": "AFP",
+   "n": 1
+  },
+  {
+   "label": "ANI",
+   "true": "PTI",
+   "n": 1
+  },
+  {
+   "label": "PTI",
+   "true": "other",
+   "n": 1
+  }
+ ]
 }

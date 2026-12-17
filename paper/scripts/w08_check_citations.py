@@ -1,4 +1,4 @@
-"""Check every entry of latex/www/www_sbs.bib against its authoritative record.
+"""Check every entry of latex/www/WWW-27-resource/www_sbs.bib against its authoritative record.
 
   DOI      Crossref's record (api.crossref.org): title, every author's family name,
            year, venue, pages
@@ -21,7 +21,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BIB = os.path.join(HERE, "..", "latex", "www", "www_sbs.bib")
+BIB = os.path.join(HERE, "..", "latex", "www", "WWW-27-resource", "www_sbs.bib")
 OUT = os.path.join(HERE, "..", "data", "www_citations.json")
 UA = {"User-Agent": "citation-check/1.0 (research paper build)"}
 
@@ -32,8 +32,12 @@ def get(url, timeout=30):
         return r.read().decode("utf-8", "replace")
 
 
-def entries():
-    text = open(BIB, encoding="utf-8").read()
+FULL = os.path.join(HERE, "..", "latex", "ecir", "references.bib")   # the full entries, as first verified
+OWN = ("https://huggingface.co/datasets/ShuvBan/tareekh", "https://github.com/Shuvam-Banerji-Seal/tareekh")
+
+
+def entries(path=BIB):
+    text = open(path, encoding="utf-8").read()
     out = []
     for m in re.finditer(r"@(\w+)\{([^,]+),(.*?)\n\}", text, re.S):
         fields = {}
@@ -149,11 +153,52 @@ RESOLVED = {
 }
 
 
+def same_work(short, full):
+    """Issues that keep a shortened entry (the co-authors cut author lists to 'and
+    others' and dropped DOIs on Overleaf) from being the full entry's work: the
+    title, year, leading authors and any pages or volume it keeps must agree."""
+    issues = []
+    if sim(short.get("title"), full.get("title")) < 0.95:
+        issues.append("title differs from the full entry")
+    if short.get("year") != full.get("year"):
+        issues.append("year differs from the full entry")
+    sa, fa = bib_families(short.get("author")), bib_families(full.get("author"))
+    if sa and sa[-1] == "others":
+        sa = sa[:-1]
+    if sa != fa[:len(sa)]:
+        issues.append(f"authors {sa} are not the full entry's leading authors {fa[:len(sa)]}")
+    for k in ("pages", "volume", "number"):
+        if short.get(k) and full.get(k) and norm(short[k]) != norm(full[k]):
+            issues.append(f"{k} {short[k]} differs from the full entry's {full[k]}")
+    return issues
+
+
 def main():
     report, bad = [], 0
+    full = {k: f for _, k, f in entries(FULL)}
     for kind, key, f in entries():
         src, issues, info = "none", [], {}
+        url = re.search(r"\\url\{([^}]+)\}", f.get("howpublished", ""))
+        if key in full and f != full[key]:
+            # a shortened entry: the same work as the full one, which is checked instead
+            issues = same_work(f, full[key])
+            if not issues:
+                f = full[key]
+                info["checked_as"] = "the full entry in latex/ecir/references.bib (same title, year, authors)"
+        elif url and url.group(1).rstrip("/") in OWN:
+            try:
+                code = urllib.request.urlopen(urllib.request.Request(url.group(1), headers=UA), timeout=30).status
+                issues = [] if code == 200 else [f"HTTP {code}"]
+            except Exception as e:
+                issues = [f"lookup failed: {type(e).__name__}: {e}"]
+            src, info = "url", {"url": url.group(1), "note": "the release's own page"}
+            bad += bool(issues)
+            report.append({"key": key, "type": kind, "source": src, "issues": issues, "resolved_by_hand": None, **info})
+            print(f"{'OK ' if not issues else 'CHK'} {key:28s} {src:8s} " + " | ".join(issues))
+            continue
         try:
+            if issues:
+                raise ValueError("; ".join(issues))
             arx = re.search(r"arXiv[: ]*(\d{4}\.\d{4,5})", " ".join(f.values()))
             if f.get("doi"):
                 src = "crossref"

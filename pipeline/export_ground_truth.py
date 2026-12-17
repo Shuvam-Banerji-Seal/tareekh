@@ -22,6 +22,10 @@ tools. Story ids are the release's article_id.
       judgments/deepseek-v4.1-flash/raw/round<NN>.jsonl.gz  every request (prompt) and raw
                                          reply of those rounds; Hugging Face only
       runs/<run>.run.gz                  the paper's 13 runs (TREC run format)
+    human/relevance.jsonl                five annotators' grades of a stratified sample of qrels pairs
+    human/audit.jsonl                    their hand audit of sampled stories against the pages
+    human/byline.jsonl                   their check of the wire task's source labels
+    human/INSTRUCTIONS.txt               the instructions and guidelines the annotators had
     dating/<split>.jsonl                 article_id, year (gold), outlet
     wire/<split>.jsonl                   article_id, label, outlet, year
     README.md, SHA256SUMS
@@ -34,6 +38,7 @@ one file format per repository; the card's configs point there.
 """
 
 import collections
+import csv
 import datetime
 import glob
 import gzip
@@ -49,6 +54,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data/release/www/tareekh-v1.0.sqlite")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "data/release/www/ground_truth")
 EXTRA = os.path.join(ROOT, "data/ecir/tasks/retrieval/judgments")
+ANNOTATE = os.path.join(ROOT, "data/ecir/annotate")     # annotate/app.py's store and sheets
 OPEN_WORDS = 80          # opening shown in judged_pairs.jsonl, as the assessors saw an opening
 
 
@@ -78,7 +84,8 @@ def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     for cfg in ("retrieval_topics", "retrieval_qrels", "retrieval_judged_pairs", "judgments_claude_haiku",
-                "judgments_deepseek", "judgments_deepseek_majority", "dating", "dating_within_outlet", "wire"):
+                "judgments_deepseek", "judgments_deepseek_majority", "dating", "dating_within_outlet", "wire",
+                "human_relevance", "human_audit", "human_byline"):
         shutil.rmtree(os.path.join(os.path.dirname(OUT), "data", cfg), ignore_errors=True)
     c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     files = []
@@ -193,12 +200,64 @@ def main():
                                                    for a, l, o, y in c.execute(
             "SELECT article_id, label, outlet, year FROM wire_examples WHERE split=? ORDER BY rowid", (split,)))))
 
+    # the annotators' answers (annotate/app.py import-sheet), one row per answer
+    human = human_annotations()
+    files += human
+
     files.append(write("README.md", readme(c, files, extra)))
     viewer_parquet(files)
     sums = "".join(f"{hashlib.sha256(open(os.path.join(OUT, r), 'rb').read()).hexdigest()}  {r}\n"
                    for r in sorted(files))
     write("SHA256SUMS", sums)
     print(f"wrote {len(files)} files under {OUT}")
+
+
+def human_annotations():
+    """human/<task>.jsonl from the annotation store: every answer of the five
+    pseudonymous annotators (ann1-ann5), with the item's ids and stratum, whether
+    the annotator was the item's first or its blind second, and the notes; no
+    story text, so the files can go to GitHub as well."""
+    store = os.path.join(ANNOTATE, "annotations.sqlite")
+    if not os.path.exists(store):
+        return []
+    a = sqlite3.connect(f"file:{store}?mode=ro", uri=True)
+    names = [n for (n,) in a.execute("SELECT name FROM users ORDER BY ord")]
+    role = lambda item, user: "first" if names[(item - 1) % len(names)] == user else "second"
+    data = os.path.dirname(ANNOTATE)
+    gkey = json.load(open(os.path.join(data, "tasks/retrieval/author_sample_key.json")))
+    akey = json.load(open(os.path.join(data, "audit/audit_sample_key.json")))["items"]
+    byl = {int(r["item"]): r for r in csv.DictReader(open(os.path.join(data, "tasks/wire/byline_audit.csv"),
+                                                          encoding="utf-8"))}
+
+    def answers(task, current):
+        """(item, user, answer) for answers made on the story the item holds now."""
+        got = []
+        for item, user, d in a.execute("SELECT item, user, data FROM ann WHERE task = ?", (task,)):
+            d = json.loads(d)
+            if d.get("_aid") == current(item):
+                got.append((item, user, d))
+        return sorted(got, key=lambda x: (x[0], role(x[0], x[1]) != "first", x[1]))
+
+    out = []
+    rows = [{"item": i, "topic_id": gkey[str(i)][0], "article_id": int(gkey[str(i)][1]), "stratum": gkey[str(i)][2],
+             "annotator": u, "role": role(i, u), "grade": int(d["grade"]), "unsure": bool(d.get("unsure")),
+             "notes": d.get("notes", "")}
+            for i, u, d in answers("grading", lambda i: ":".join(str(x) for x in gkey[str(i)][:2]) if str(i) in gkey else None)]
+    out.append(jsonl("human/relevance.jsonl", rows))
+    rows = [{"item": i, "article_id": int(akey[str(i)]["article_id"]), "route": akey[str(i)]["route"],
+             "era": akey[str(i)]["era"], "annotator": u, "role": role(i, u), "is_story": d.get("is_story"),
+             "title_ok": d.get("title_ok"), "body_ok": d.get("body_ok"), "date_ok": d.get("date_ok"),
+             "notes": d.get("notes", ""), "judged_record_sha1": d.get("_rec")}
+            for i, u, d in answers("audit", lambda i: str(akey[str(i)]["article_id"]) if str(i) in akey else None)]
+    out.append(jsonl("human/audit.jsonl", rows))
+    rows = [{"item": i, "article_id": int(byl[i]["article_id"]), "outlet": byl[i]["outlet"], "year": int(byl[i]["year"]),
+             "label": byl[i]["label"], "annotator": u, "role": role(i, u), "label_correct": d.get("byline_correct"),
+             "true_source": d.get("true_source"), "notes": d.get("notes", "")}
+            for i, u, d in answers("byline", lambda i: str(byl[i]["article_id"]) if i in byl else None)]
+    out.append(jsonl("human/byline.jsonl", rows))
+    out.append(write("human/INSTRUCTIONS.txt", open(os.path.join(ANNOTATE, "sheets/INSTRUCTIONS.txt"),
+                                                    encoding="utf-8").read()))
+    return out
 
 
 VIEWER = os.path.join(os.path.dirname(OUT), "data")
@@ -227,6 +286,8 @@ def viewer_parquet(files):
             cfg, split = "dating", os.path.basename(rel)[:-6]
         elif rel.startswith("wire/"):
             cfg, split = "wire", os.path.basename(rel)[:-6]
+        elif rel.startswith("human/"):
+            cfg, split = "human_" + os.path.basename(rel)[:-6], "test"
         else:
             continue
         rows = [json.loads(x) for x in open(os.path.join(OUT, rel))]
@@ -262,9 +323,9 @@ viewer shows it) and, for retrieval, in TREC formats. Written by
 `pipeline/export_ground_truth.py`; `SHA256SUMS` checks every file. Story ids are the
 release's `article_id`: join them to the `corpus` view of `tareekh-v1.0.sqlite` for text.
 
-All relevance grades here are made by language models (silver). A stratified sample of 336
-pairs has been drawn for human grading (none graded at this release); its agreement will be
-added in the next version.
+The qrels and every assessor round below are made by language models (silver). `human/`
+holds what five annotators answered on samples of the qrels, the stories and the wire labels,
+with an AI assistant's help (see Human annotations).
 
 ## Temporal ad hoc retrieval ({nt} topics)
 
@@ -298,6 +359,55 @@ URL date or a sitemap filing, never from the text.
 
 `wire/<split>.jsonl`: `article_id`, `label` ({", ".join(labels)}), `outlet`, `year`. Train
 {f(wire.get('train', 0))}, dev {f(wire.get('dev', 0))}, test {f(wire.get('test', 0))}. Labels come from typed bylines.
+{human_readme(files)}"""
+
+
+def human_readme(files):
+    """The README's section on human/, with its counts read from the files."""
+    if "human/relevance.jsonl" not in files:
+        return ""
+    load = lambda t: [json.loads(x) for x in open(os.path.join(OUT, f"human/{t}.jsonl"), encoding="utf-8")]
+    rel, aud, byl = load("relevance"), load("audit"), load("byline")
+    def twice(rows, field):
+        by = collections.defaultdict(list)
+        for r in rows:
+            by[r["item"]].append(r[field])
+        pairs = [v for v in by.values() if len(v) == 2]
+        return sum(v[0] == v[1] for v in pairs), len(pairs)
+    items = lambda rows: len({r["item"] for r in rows})
+    notes = collections.Counter(r["notes"] for r in rel + aud + byl if r["notes"])
+    who = collections.defaultdict(set)
+    for r in rel + aud + byl:
+        if r["notes"]:
+            who[r["notes"]].add(r["annotator"])
+    shared = sum(1 for n, u in who.items() if len(u) > 1)
+    ag, ng = twice(rel, "grade")
+    aa, na = twice(aud, "body_ok")
+    ab, nb = twice(byl, "label_correct")
+    return f"""
+## Human annotations (`human/`)
+
+Five annotators, named here only as `ann1` to `ann5`, each filled a CSV sheet (the instructions
+and guidelines they had: `human/INSTRUCTIONS.txt`); the sheets came back on 17 December 2026.
+One row per answer; `role` is `first` for the item's own annotator and `second` for the blind
+second opinion that every third item received; `notes` are as the sheets returned them.
+
+- `human/relevance.jsonl`: {len(rel)} grades (0-2, against the narrative, with `unsure`) of the
+  {items(rel)} qrels pairs of a sample stratified by event window and model grade (`stratum`:
+  `inside` the window; `outside_relevant` or `outside_not_relevant` by the qrels grade).
+- `human/audit.jsonl`: {len(aud)} checks of {items(aud)} stories, 33 from each route x era stratum
+  (`route`, `era`), against their pages: a single story (`is_story`), the headline
+  (`title_ok`), the complete text (`body_ok`: y, partial, n) and the publication date
+  (`date_ok`); `judged_record_sha1` fingerprints the record shown.
+- `human/byline.jsonl`: {len(byl)} checks of {items(byl)} wire-task test stories spread over the
+  labels: is the `label` right (`label_correct`), and if not, who wrote it (`true_source`).
+
+**How they were made.** The instructions asked annotators not to use AI tools. Afterwards
+they reported that they had used an AI assistant to understand the stories and had decided
+each answer themselves. Where two annotators answered the same item they agree on {ag} of
+{ng} grades, {aa} of {na} body checks and {ab} of {nb} label checks, and {shared} notes recur
+word for word across annotators, so the assistant likely shaped many answers. Read these as
+AI-assisted human checks, not independent human judgments.
 """
 
 

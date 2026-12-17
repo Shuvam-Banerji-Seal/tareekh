@@ -1,7 +1,383 @@
 {
  "items": 396,
- "checked": 0,
- "complete": false,
+ "checked": 396,
+ "complete": true,
  "drawn": "2026-11-05",
- "frame_stories": 619255
+ "frame_stories": 619255,
+ "scored": 396,
+ "strata_sizes": {
+  "archive 1997-2004": 31291,
+  "archive 2005-2012": 36908,
+  "archive 2013-2019": 36983,
+  "archive 2020-2026": 4402,
+  "live 1997-2004": 73632,
+  "live 2005-2012": 60788,
+  "live 2013-2019": 7872,
+  "live 2020-2026": 166906,
+  "sitemap 1997-2004": 13309,
+  "sitemap 2005-2012": 50586,
+  "sitemap 2013-2019": 74452,
+  "sitemap 2020-2026": 62126
+ },
+ "no_longer_stories": 0,
+ "judged_record_known": 396,
+ "changed_after_judging": 0,
+ "changed_since_drawn": 0,
+ "judged_other_than_drawn": 0,
+ "overall": {
+  "not_story": {
+   "pct": 2.2,
+   "lo": 0.0,
+   "hi": 4.7,
+   "rows": 396,
+   "errors": 14
+  },
+  "title": {
+   "pct": 3.6,
+   "lo": 1.0,
+   "hi": 6.1,
+   "rows": 382,
+   "errors": 21
+  },
+  "body": {
+   "pct": 53.9,
+   "lo": 47.7,
+   "hi": 60.0,
+   "rows": 382,
+   "errors": 198
+  },
+  "body_wrong": {
+   "pct": 2.5,
+   "lo": 0.0,
+   "hi": 5.4,
+   "rows": 382,
+   "errors": 11
+  },
+  "date": {
+   "pct": 5.3,
+   "lo": 1.7,
+   "hi": 8.9,
+   "rows": 325,
+   "errors": 18
+  },
+  "date_unknown": {
+   "pct": 13.1,
+   "lo": 8.8,
+   "hi": 17.3,
+   "rows": 382,
+   "errors": 57
+  }
+ },
+ "by_route": {
+  "archive": {
+   "not_story": {
+    "pct": 8.3,
+    "lo": 2.5,
+    "hi": 14.0,
+    "rows": 132,
+    "errors": 9
+   },
+   "title": {
+    "pct": 17.3,
+    "lo": 10.0,
+    "hi": 24.6,
+    "rows": 123,
+    "errors": 19
+   },
+   "body": {
+    "pct": 55.5,
+    "lo": 45.6,
+    "hi": 65.3,
+    "rows": 123,
+    "errors": 69
+   },
+   "body_wrong": {
+    "pct": 2.4,
+    "lo": 0.0,
+    "hi": 6.8,
+    "rows": 123,
+    "errors": 3
+   },
+   "date": {
+    "pct": 18.8,
+    "lo": 8.3,
+    "hi": 29.2,
+    "rows": 74,
+    "errors": 10
+   },
+   "date_unknown": {
+    "pct": 46.8,
+    "lo": 37.1,
+    "hi": 56.5,
+    "rows": 123,
+    "errors": 49
+   }
+  },
+  "live": {
+   "not_story": {
+    "pct": 1.5,
+    "lo": 0.0,
+    "hi": 5.5,
+    "rows": 132,
+    "errors": 5
+   },
+   "title": {
+    "pct": 0.6,
+    "lo": 0.0,
+    "hi": 4.4,
+    "rows": 127,
+    "errors": 1
+   },
+   "body": {
+    "pct": 58.6,
+    "lo": 48.4,
+    "hi": 68.7,
+    "rows": 127,
+    "errors": 68
+   },
+   "body_wrong": {
+    "pct": 2.4,
+    "lo": 0.0,
+    "hi": 7.3,
+    "rows": 127,
+    "errors": 2
+   },
+   "date": {
+    "pct": 4.0,
+    "lo": 0.0,
+    "hi": 9.7,
+    "rows": 119,
+    "errors": 4
+   },
+   "date_unknown": {
+    "pct": 10.5,
+    "lo": 2.9,
+    "hi": 18.1,
+    "rows": 127,
+    "errors": 8
+   }
+  },
+  "sitemap": {
+   "not_story": {
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 3.1,
+    "rows": 132,
+    "errors": 0
+   },
+   "title": {
+    "pct": 1.1,
+    "lo": 0.0,
+    "hi": 4.9,
+    "rows": 132,
+    "errors": 1
+   },
+   "body": {
+    "pct": 46.0,
+    "lo": 36.8,
+    "hi": 55.2,
+    "rows": 132,
+    "errors": 61
+   },
+   "body_wrong": {
+    "pct": 2.7,
+    "lo": 0.0,
+    "hi": 6.7,
+    "rows": 132,
+    "errors": 6
+   },
+   "date": {
+    "pct": 3.4,
+    "lo": 0.0,
+    "hi": 8.0,
+    "rows": 132,
+    "errors": 4
+   },
+   "date_unknown": {
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 3.1,
+    "rows": 132,
+    "errors": 0
+   }
+  }
+ },
+ "by_era": {
+  "1997-2004": {
+   "not_story": {
+    "pct": 6.7,
+    "lo": 0.6,
+    "hi": 12.8,
+    "rows": 99,
+    "errors": 7
+   },
+   "title": {
+    "pct": 9.5,
+    "lo": 3.7,
+    "hi": 15.2,
+    "rows": 92,
+    "errors": 11
+   },
+   "body": {
+    "pct": 43.9,
+    "lo": 32.0,
+    "hi": 55.8,
+    "rows": 92,
+    "errors": 44
+   },
+   "body_wrong": {
+    "pct": 3.5,
+    "lo": 0.0,
+    "hi": 9.2,
+    "rows": 92,
+    "errors": 5
+   },
+   "date": {
+    "pct": 3.8,
+    "lo": 0.0,
+    "hi": 10.6,
+    "rows": 78,
+    "errors": 3
+   },
+   "date_unknown": {
+    "pct": 15.5,
+    "lo": 7.1,
+    "hi": 24.0,
+    "rows": 92,
+    "errors": 14
+   }
+  },
+  "2005-2012": {
+   "not_story": {
+    "pct": 2.8,
+    "lo": 0.0,
+    "hi": 7.2,
+    "rows": 99,
+    "errors": 3
+   },
+   "title": {
+    "pct": 5.2,
+    "lo": 0.1,
+    "hi": 10.2,
+    "rows": 96,
+    "errors": 6
+   },
+   "body": {
+    "pct": 47.7,
+    "lo": 37.6,
+    "hi": 57.7,
+    "rows": 96,
+    "errors": 46
+   },
+   "body_wrong": {
+    "pct": 2.6,
+    "lo": 0.0,
+    "hi": 7.0,
+    "rows": 96,
+    "errors": 3
+   },
+   "date": {
+    "pct": 8.5,
+    "lo": 2.4,
+    "hi": 14.6,
+    "rows": 77,
+    "errors": 8
+   },
+   "date_unknown": {
+    "pct": 14.7,
+    "lo": 9.6,
+    "hi": 19.9,
+    "rows": 96,
+    "errors": 19
+   }
+  },
+  "2013-2019": {
+   "not_story": {
+    "pct": 1.5,
+    "lo": 0.0,
+    "hi": 5.9,
+    "rows": 99,
+    "errors": 4
+   },
+   "title": {
+    "pct": 2.9,
+    "lo": 0.0,
+    "hi": 8.5,
+    "rows": 95,
+    "errors": 2
+   },
+   "body": {
+    "pct": 46.4,
+    "lo": 34.4,
+    "hi": 58.3,
+    "rows": 95,
+    "errors": 47
+   },
+   "body_wrong": {
+    "pct": 1.9,
+    "lo": 0.0,
+    "hi": 7.3,
+    "rows": 95,
+    "errors": 1
+   },
+   "date": {
+    "pct": 6.6,
+    "lo": 0.0,
+    "hi": 14.2,
+    "rows": 82,
+    "errors": 4
+   },
+   "date_unknown": {
+    "pct": 12.4,
+    "lo": 6.1,
+    "hi": 18.7,
+    "rows": 95,
+    "errors": 13
+   }
+  },
+  "2020-2026": {
+   "not_story": {
+    "pct": 0.0,
+    "lo": 0.0,
+    "hi": 4.3,
+    "rows": 99,
+    "errors": 0
+   },
+   "title": {
+    "pct": 0.1,
+    "lo": 0.0,
+    "hi": 4.5,
+    "rows": 99,
+    "errors": 2
+   },
+   "body": {
+    "pct": 66.2,
+    "lo": 54.1,
+    "hi": 78.4,
+    "rows": 99,
+    "errors": 61
+   },
+   "body_wrong": {
+    "pct": 2.2,
+    "lo": 0.0,
+    "hi": 8.1,
+    "rows": 99,
+    "errors": 2
+   },
+   "date": {
+    "pct": 3.4,
+    "lo": 0.0,
+    "hi": 10.2,
+    "rows": 88,
+    "errors": 3
+   },
+   "date_unknown": {
+    "pct": 11.2,
+    "lo": 1.9,
+    "hi": 20.5,
+    "rows": 99,
+    "errors": 11
+   }
+  }
+ }
 }
