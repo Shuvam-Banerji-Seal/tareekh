@@ -127,7 +127,7 @@ def main():
 
     os.makedirs(OUT, exist_ok=True)
     out = os.path.join(OUT, "fig_timeline.pdf")
-    fig.savefig(out, bbox_inches="tight", pad_inches=0.02)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.02, metadata={"CreationDate": None})   # reproducible bytes
     fig.savefig(out.replace(".pdf", ".png"), bbox_inches="tight", pad_inches=0.02, dpi=200)
     print("wrote", out)
 
@@ -238,7 +238,7 @@ def fig_overview(p):
     d.set_xlabel("in its own month ($|$ = base rate)", fontsize=6.5, labelpad=2)
 
     out = os.path.join(OUT, "fig_overview.pdf")
-    fig.savefig(out, bbox_inches="tight", pad_inches=0.02)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.02, metadata={"CreationDate": None})   # reproducible bytes
     fig.savefig(out.replace(".pdf", ".png"), bbox_inches="tight", pad_inches=0.02, dpi=200)
     print("wrote", out)
 

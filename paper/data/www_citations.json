@@ -1,0 +1,261 @@
+[
+ {
+  "key": "campos2014survey",
+  "type": "article",
+  "source": "crossref",
+  "issues": [
+   "pages: bib 15:1--15:41 / record 1-41"
+  ],
+  "resolved_by_hand": "ACM article-number pages (15:1-15:41) for Crossref's 1-41: same paper",
+  "record_title": "Survey of Temporal Information Retrieval and Related Applications",
+  "venue": "ACM Computing Surveys",
+  "year": 2014,
+  "pages": "1-41"
+ },
+ {
+  "key": "barbaresi2020htmldate",
+  "type": "article",
+  "source": "crossref",
+  "issues": [],
+  "resolved_by_hand": null,
+  "record_title": "htmldate: A Python package to extract publication dates from web pages",
+  "venue": "Journal of Open Source Software",
+  "year": 2020,
+  "pages": "2439"
+ },
+ {
+  "key": "salaheldeen2013carbon",
+  "type": "inproceedings",
+  "source": "crossref",
+  "issues": [],
+  "resolved_by_hand": null,
+  "record_title": "Carbon dating the web: estimating the age of web resources",
+  "venue": "Proceedings of the 22nd International Conference on World Wide Web",
+  "year": 2013,
+  "pages": "1075-1082"
+ },
+ {
+  "key": "ainsworth2015only",
+  "type": "inproceedings",
+  "source": "crossref",
+  "issues": [],
+  "resolved_by_hand": null,
+  "record_title": "Only One Out of Five Archived Web Pages Existed as Presented",
+  "venue": "Proceedings of the 26th ACM Conference on Hypertext &amp; Social Media - HT '15",
+  "year": 2015,
+  "pages": "257-266"
+ },
+ {
+  "key": "cloudflare2025labyrinth",
+  "type": "misc",
+  "source": "url",
+  "issues": [],
+  "resolved_by_hand": null,
+  "title_words_found": 1.0
+ },
+ {
+  "key": "sandhaus2008nyt",
+  "type": "misc",
+  "source": "crossref",
+  "issues": [
+   "lookup failed: HTTPError: HTTP Error 404: Not Found"
+  ],
+  "resolved_by_hand": "DOI 10.35111/77ba-9x74 resolves (doi.org handle) to LDC2008T19"
+ },
+ {
+  "key": "soboroff2018trec",
+  "type": "inproceedings",
+  "source": "none",
+  "issues": [
+   "no DOI, arXiv id or URL: check by hand"
+  ],
+  "resolved_by_hand": "NIST PDF trec27 Overview-News: title, three authors, 9 pages agree"
+ },
+ {
+  "key": "gruppi2022nelagt",
+  "type": "misc",
+  "source": "crossref",
+  "issues": [
+   "lookup failed: HTTPError: HTTP Error 404: Not Found"
+  ],
+  "resolved_by_hand": "DataCite/arXiv 2203.05659: title and authors agree; v2 dated 17 Mar 2023, as cited"
+ },
+ {
+  "key": "parker2011gigaword",
+  "type": "misc",
+  "source": "crossref",
+  "issues": [
+   "lookup failed: HTTPError: HTTP Error 404: Not Found"
+  ],
+  "resolved_by_hand": "DataCite 10.35111/wk4f-qt80: title, five authors, 2011, LDC agree"
+ },
+ {
+  "key": "leetaru2013gdelt",
+  "type": "misc",
+  "source": "url",
+  "issues": [
+   "url: only 38% of the title's words on http://data.gdeltproject.org/documentation/ISA.2013.GDELT.pdf"
+  ],
+  "resolved_by_hand": "the cited PDF: title and both authors agree; version 1.0 of 29 March 2013",
+  "title_words_found": 0.38
+ },
+ {
+  "key": "roberts2021media",
+  "type": "inproceedings",
+  "source": "crossref",
+  "issues": [],
+  "resolved_by_hand": null,
+  "record_title": "Media Cloud: Massive Open Source Collection of Global News on the Open Web",
+  "venue": "Proceedings of the International AAAI Conference on Web and Social Media",
+  "year": 2021,
+  "pages": "1034-1045"
+ },
+ {
+  "key": "mackenzie2020ccnews",
+  "type": "inproceedings",
+  "source": "crossref",
+  "issues": [],
+  "resolved_by_hand": null,
+  "record_title": "CC-News-En: A Large English News Corpus",
+  "venue": "Proceedings of the 29th ACM International Conference on Information &amp; Knowledge Management",
+  "year": 2020,
+  "pages": "3077-3084"
+ },
+ {
+  "key": "joho2014temporalia",
+  "type": "inproceedings",
+  "source": "none",
+  "issues": [
+   "no DOI, arXiv id or URL: check by hand"
+  ],
+  "resolved_by_hand": "NTCIR-11 proceedings via the task homepage: title, five authors, pp. 429-437, 2014"
+ },
+ {
+  "key": "majumder2010fire",
+  "type": "article",
+  "source": "crossref",
+  "issues": [
+   "pages: bib 10:1--10:24 / record 1-24"
+  ],
+  "resolved_by_hand": "ACM article-number pages (10:1-10:24) for Crossref's 1-24: same paper",
+  "record_title": "The FIRE 2008 Evaluation Exercise",
+  "venue": "ACM Transactions on Asian Language Information Processing",
+  "year": 2010,
+  "pages": "1-24"
+ },
+ {
+  "key": "barbaresi2021trafilatura",
+  "type": "inproceedings",
+  "source": "crossref",
+  "issues": [],
+  "resolved_by_hand": null,
+  "record_title": "Trafilatura: A Web Scraping Library and Command-Line Tool for Text Discovery and Extraction",
+  "venue": "Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing: System Demonstrations",
+  "year": 2021,
+  "pages": "122-131"
+ },
+ {
+  "key": "faggioli2023perspectives",
+  "type": "inproceedings",
+  "source": "crossref",
+  "issues": [],
+  "resolved_by_hand": null,
+  "record_title": "Perspectives on Large Language Models for Relevance Judgment",
+  "venue": "Proceedings of the 2023 ACM SIGIR International Conference on Theory of Information Retrieval",
+  "year": 2023,
+  "pages": "39-50"
+ },
+ {
+  "key": "robertson2009probabilistic",
+  "type": "article",
+  "source": "crossref",
+  "issues": [
+   "pages: bib 333--389 / record 1-174"
+  ],
+  "resolved_by_hand": "publisher (now publishers INR-019): Vol 3, No 4, pp 333-389; Crossref/OpenAlex carry vol 4, 1-174 in error",
+  "record_title": "The Probabilistic Relevance Framework: BM25 and Beyond",
+  "venue": "Foundations and Trends® in Information Retrieval",
+  "year": 2009,
+  "pages": "1-174"
+ },
+ {
+  "key": "abduljaleel2004umass",
+  "type": "inproceedings",
+  "source": "url",
+  "issues": [
+   "url: only 0% of the title's words on https://trec.nist.gov/pubs/trec13/papers/umass.novelty.hard.pdf"
+  ],
+  "resolved_by_hand": "NIST PDF trec13 umass.novelty.hard: title, eight authors, 13 pages agree",
+  "title_words_found": 0.0
+ },
+ {
+  "key": "lin2021pyserini",
+  "type": "inproceedings",
+  "source": "crossref",
+  "issues": [],
+  "resolved_by_hand": null,
+  "record_title": "Pyserini: A Python Toolkit for Reproducible Information Retrieval Research with Sparse and Dense Representations",
+  "venue": "Proceedings of the 44th International ACM SIGIR Conference on Research and Development in Information Retrieval",
+  "year": 2021,
+  "pages": "2356-2362"
+ },
+ {
+  "key": "reimers2019sentencebert",
+  "type": "inproceedings",
+  "source": "crossref",
+  "issues": [
+   "pages: bib 3982--3992 / record 3980-3990"
+  ],
+  "resolved_by_hand": "ACL Anthology D19-1410 gives pages 3982-3992 (Crossref's 3980-3990 is offset)",
+  "record_title": "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+  "venue": "Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)",
+  "year": 2019,
+  "pages": "3980-3990"
+ },
+ {
+  "key": "zhang2025qwen3",
+  "type": "misc",
+  "source": "arxiv",
+  "issues": [],
+  "resolved_by_hand": null,
+  "record_title": "Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models",
+  "year": "2025"
+ },
+ {
+  "key": "kanhabua2010determining",
+  "type": "inproceedings",
+  "source": "crossref",
+  "issues": [
+   "authors: bib ['kanhabua', 'nrvg'] / record ['kanhabua', 'n rvag']"
+  ],
+  "resolved_by_hand": "Norvag with diacritics (Nørvåg): same author",
+  "record_title": "Determining Time of Queries for Re-ranking Search Results",
+  "venue": "Lecture Notes in Computer Science Research and Advanced Technology for Digital Libraries",
+  "year": 2010,
+  "pages": "261-272"
+ },
+ {
+  "key": "qwen2024qwen25",
+  "type": "misc",
+  "source": "arxiv",
+  "issues": [
+   "authors: bib ['team'] / arXiv ['qwen', '', 'yang', 'yang', 'zhang', 'hui', 'zheng', 'yu', 'li', 'liu', 'huang', 'wei', 'lin', 'yang', 'tu', 'zhang', 'yang', 'yang', 'zhou', 'lin', 'dang', 'lu', 'bao', 'yang', 'yu', 'li', 'xue', 'zhang', 'zhu', 'men', 'lin', 'li', 'tang', 'xia', 'ren', 'ren', 'fan', 'su', 'zhang', 'wan', 'liu', 'cui', 'zhang', 'qiu']"
+  ],
+  "resolved_by_hand": "credited to the Qwen Team, as the report asks; arXiv lists the members",
+  "record_title": "Qwen2.5 Technical Report",
+  "year": "2024"
+ },
+ {
+  "key": "warner2025smarter",
+  "type": "inproceedings",
+  "source": "crossref",
+  "issues": [
+   "authors: bib ['warner', 'chaffin', 'clavi e', 'weller', 'hallstr om', 'taghadouini', 'gallagher', 'biswas', 'ladhak', 'aarsen', 'adams', 'howard', 'poli'] / record ['warner', 'chaffin', 'clavie', 'weller', 'hallstrom', 'taghadouini', 'gallagher', 'biswas', 'ladhak', 'aarsen', 'adams', 'howard', 'poli']"
+  ],
+  "resolved_by_hand": "Clavie, Hallstrom with diacritics: same authors",
+  "record_title": "Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference",
+  "venue": "Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+  "year": 2025,
+  "pages": "2526-2547"
+ }
+]
