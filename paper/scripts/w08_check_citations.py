@@ -85,8 +85,27 @@ def check_doi(f):
     return issues, {"record_title": title, "venue": venue, "year": y, "pages": pages}
 
 
+def check_arxiv_datacite(f, aid):
+    """The same record through arXiv's DataCite DOI, when the arXiv API is slow."""
+    a = json.loads(get("https://api.datacite.org/dois/10.48550/arXiv." + aid))["data"]["attributes"]
+    title = a["titles"][0]["title"]
+    rec = [norm(c.get("familyName") or c.get("name", "").split()[-1]) for c in a["creators"]]
+    issues = []
+    if sim(f.get("title"), title) < 0.9:
+        issues.append(f"title: bib '{f.get('title')}' / DataCite '{title}'")
+    bib = bib_families(f.get("author"))
+    if bib != rec and not (len(bib) == 1 and "team" in bib[0]):
+        issues.append(f"authors: bib {bib} / DataCite {rec}")
+    if str(a.get("publicationYear")) != f.get("year"):
+        issues.append(f"year: bib {f.get('year')} / DataCite {a.get('publicationYear')}")
+    return issues, {"record_title": title, "year": a.get("publicationYear")}
+
+
 def check_arxiv(f, aid):
-    xml = get("http://export.arxiv.org/api/query?id_list=" + aid)
+    try:
+        xml = get("http://export.arxiv.org/api/query?id_list=" + aid, timeout=20)
+    except Exception:
+        return check_arxiv_datacite(f, aid)
     ns = {"a": "http://www.w3.org/2005/Atom"}
     e = ET.fromstring(xml).find("a:entry", ns)
     title = re.sub(r"\s+", " ", e.find("a:title", ns).text)
@@ -124,7 +143,7 @@ RESOLVED = {
     "parker2011gigaword": "DataCite 10.35111/wk4f-qt80: title, five authors, 2011, LDC agree",
     "gruppi2022nelagt": "DataCite/arXiv 2203.05659: title and authors agree; v2 dated 17 Mar 2023, as cited",
     "soboroff2018trec": "NIST PDF trec27 Overview-News: title, three authors, 9 pages agree",
-    "abduljaleel2004umass": "NIST PDF trec13 umass.novelty.hard: title, eight authors, 13 pages agree",
+    "abduljaleel2004umass": "NIST PDF trec13 umass.novelty.hard (13 pages, eight authors; cited as Abdul-Jaleel et al., the co-authors' shortening)",
     "leetaru2013gdelt": "the cited PDF: title and both authors agree; version 1.0 of 29 March 2013",
     "joho2014temporalia": "NTCIR-11 proceedings via the task homepage: title, five authors, pp. 429-437, 2014",
 }

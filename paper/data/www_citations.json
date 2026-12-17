@@ -181,12 +181,11 @@
  {
   "key": "abduljaleel2004umass",
   "type": "inproceedings",
-  "source": "url",
+  "source": "none",
   "issues": [
-   "url: only 0% of the title's words on https://trec.nist.gov/pubs/trec13/papers/umass.novelty.hard.pdf"
+   "no DOI, arXiv id or URL: check by hand"
   ],
-  "resolved_by_hand": "NIST PDF trec13 umass.novelty.hard: title, eight authors, 13 pages agree",
-  "title_words_found": 0.0
+  "resolved_by_hand": "NIST PDF trec13 umass.novelty.hard (13 pages, eight authors; cited as Abdul-Jaleel et al., the co-authors' shortening)"
  },
  {
   "key": "lin2021pyserini",
@@ -219,7 +218,7 @@
   "issues": [],
   "resolved_by_hand": null,
   "record_title": "Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models",
-  "year": "2025"
+  "year": 2025
  },
  {
   "key": "kanhabua2010determining",
