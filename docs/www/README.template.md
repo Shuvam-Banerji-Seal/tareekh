@@ -149,10 +149,15 @@ The datasheet gives every count.
 - Stories name people, some of them private. {NReleaseSensitive} stories on sexual offences or
   juveniles are flagged (`sensitive_topic`). Do not use the collection to profile
   individuals.
-- This release's sitemap collector obeyed `robots.txt`; the earlier crawls did not
-  consult it.
-- The retrieval grades come from an LLM and are not yet validated against human
-  assessors.
+- This release's sitemap collector obeyed `robots.txt`; its Tribune re-parse, the
+  archive collector's live fallback, its recovery passes and the earlier crawls
+  ({PctCollectorEarlier}% of stories) did not consult it, and crawls sent a browser's, a
+  research bot's or a library's User-Agent until 30 October 2026, then their own. As of
+  1 November 2026, `robots.txt` disallows to all crawlers none of the stories read from
+  publishers' own hosts whose site's file could be read; a publisher's opt-out is
+  honoured as a removal request.
+- The retrieval grades come from language models (Claude Haiku 5.5, checked by ten
+  DeepSeek V4.1 Flash rounds) and are not yet validated against human assessors.
 - The collection over-represents English-language and national dailies.
 
 The paper's ethics section and the datasheet give the details.

@@ -1,3 +1,5 @@
+> These are the guidelines as the assessors received them, when the collection was still called INDB; paths name the working repository. The Haiku and DeepSeek assessors read their grading section (`data/ecir/tasks/retrieval/assess/guidelines.v2.md` in the working repository; stored in the release file's `artefacts`).
+
 # Judging guidelines: INDB temporal retrieval task
 
 These guidelines are part of the released resource. They are written for human

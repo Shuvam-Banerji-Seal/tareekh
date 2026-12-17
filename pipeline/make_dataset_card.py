@@ -222,8 +222,10 @@ def main():
     w(f"pairs   = load_dataset('{HF}', 'retrieval_judged_pairs', split='test')")
     w("```")
     w("")
-    w("The Parquet and JSON Lines files hold the same rows as the SQLite file's tables; the SQLite file "
-      "adds the task tables with text, the stored artefacts and the build metadata.")
+    w("The Parquet and JSON Lines files hold the same rows as the SQLite file's tables, with one addition: the ten "
+      "DeepSeek V4.1 Flash judgment rounds and their plurality vote were made after the v1.0 file and live only in "
+      "`ground_truth/` and the `judgments_deepseek*` configs. The SQLite file adds the task tables with text, the "
+      "stored artefacts and the build metadata.")
     w("")
     w(f"SHA-256 of `{p['zst_file']}`: `{p['zst_sha256']}`")
     w("")
@@ -239,7 +241,7 @@ def main():
         "retrieval_topics": "56 TREC-style topics: event dates, category, title, description (dates removed / stated), narrative, date source",
         "retrieval_qrels": "graded relevance (0–2) of each pooled (topic, story) pair",
         "retrieval_runs": "the paper's runs (`in_paper = 1`) and exploratory runs (`in_paper = 0`), ranked lists of up to 1,000",
-        "retrieval_judgments": "every assessor judgment, by round (main, repeat, blind, dated, …), with the assessor's rationale",
+        "retrieval_judgments": "every Claude Haiku 5.5 judgment, by round (main, repeat, blind, dated, …), with the assessor's rationale; the DeepSeek rounds came after this file and are in `ground_truth/` and the Parquet configs only",
         "retrieval_windows": "the time windows the LLM and feedback priors used",
         "retrieval_pool": "the judged pool",
         "artefacts": "every other release file verbatim with its SHA-256: guidelines, prompts, assessor batches and outputs, checks, results, datasheet",
@@ -411,7 +413,7 @@ def main():
         w(f"- **A second assessor family.** {dsr.get('rounds')} independent rounds of DeepSeek V4.1 Flash graded the "
           f"pool ({dsr.get('pairs_all_rounds'):,} pairs in all {dsr.get('rounds')} rounds; a few failed batches left 10 to 20 "
           "pairs ungraded in some rounds) under the same conditions (guidelines, topic, story openings, date withheld), each with the "
-          "stories reshuffled and answers sampled at temperature 0.7 (`paper/scripts/e22_assess_open.py`). The rounds "
+          "stories reshuffled and answers sampled at temperature 0.7 (`paper/scripts/e24_assess_open.py`). The rounds "
           f"agree among themselves at Fleiss' κ {dsr.get('fleiss_kappa'):.2f} ({dsr.get('unanimous_pct'):.0f}% of pairs "
           f"unanimous); their plurality vote (ties to the lower grade) agrees with the qrels at Cohen's κ {ag['kappa']:.2f} ({ag['exact_pct']:.0f}% "
           f"exact). Under the plurality qrels the run order holds (Kendall's τ {rg['tau_haiku_deepseek']:.2f}) and "
@@ -472,10 +474,14 @@ def main():
       "published record. Filter on the flag, do not re-identify anyone, and do not use the collection to "
       "profile individuals. Removal requests (issue tracker or sbs22ms076@iiserkol.ac.in) withhold the "
       "story's text from the next version and from the repository's history.")
-    w(f"- This release's sitemap collector obeyed `robots.txt`; the earlier crawls ({M['PctCollectorEarlier']}% of "
-      "stories) did not consult it. Checked against today's `robots.txt`, none of the stories whose site's file "
-      f"could be read is on a path disallowed to all crawlers; {n(RB['unread_stories'])} stories on "
-      f"{RB['unread_hosts']} hosts could not be checked.")
+    w(f"- **Collection compliance.** This release's sitemap collector obeyed `robots.txt`; its Tribune re-parse, the "
+      f"archive collector's live fallback ({M['NCollectEraLive']} stories), its recovery passes and the earlier crawls "
+      f"({M['PctCollectorEarlier']}% of stories) did not consult it, and crawls sent a browser's, a research bot's or a "
+      "library's User-Agent until 30 October 2026, then their own (`INDB-research`). For stories read from publishers' "
+      "own hosts (archive and Common Crawl copies aside), the `robots.txt` rules for all crawlers (`*`) as of "
+      f"1 November 2026 disallow none of those whose site's file could be read; for {n(RB['unread_stories'])} stories on "
+      f"{RB['unread_hosts']} hosts the file could not be read (most answered 403). Those stories are included. A "
+      "publisher's opt-out is honoured as a removal request: the text is withheld from the next version.")
     w("- The retrieval topics were drafted with a language model and their dates checked against a cited source; "
       "the relevance grades are a model's and have not been validated against human assessors.")
     w("- Coverage over-represents English and national dailies; it is not a sample of the Indian press.")

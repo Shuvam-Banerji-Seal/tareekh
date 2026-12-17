@@ -80,7 +80,6 @@
 \newcommand{\JudLlmMissBmNdcg}{0.566}
 \newcommand{\JudLlmMissNdcg}{0.335}
 \newcommand{\JudLlmMissTopics}{12}
-\newcommand{\JudLoroMaxNdcgDrop}{0.013}
 \newcommand{\JudNTests}{11}
 \newcommand{\JudNdBmTwoFiveNdcgCollected}{0.655}
 \newcommand{\JudNdBmTwoFiveNdcgOther}{0.541}
@@ -211,6 +210,7 @@
 \newcommand{\RelLfoJudged}{82}
 \newcommand{\RelLfoLlm}{0.699}
 \newcommand{\RelLfoP}{$p=0.003$}
+\newcommand{\RelLoroMaxUp}{0.014}
 \newcommand{\RelProvRows}{1{,}722{,}629}
 \newcommand{\RelRefetchExtraSampled}{56}
 \newcommand{\RelRefetchMatchPct}{80}
@@ -350,7 +350,7 @@ code (MIT) are public on Hugging Face and GitHub; story text remains its publish
   \pgfmathsetmacro{\fs}{1.1*\RelStoriesPctOfRows}
   \fill[tkaccent] (262,-32) rectangle ++(\fs,-8);
   \node[anchor=west,inner sep=0pt,text=white] at (264.5,-36) {\textbf{\NStories{}} stories};
-  \node[lab] at (262,-48) {\RelProvRows{} change records};
+  \node[lab] at (262,-48) {\RelProvRows{} provenance records};
   % 4 Release: one file
   \tkcardbox{3}{4\enspace Release}
   \begin{scope}[shift={(392,-18)}]
@@ -367,7 +367,7 @@ code (MIT) are public on Hugging Face and GitHub; story text remains its publish
   \node[note] at (411,-41) {topics, qrels, runs};
   \node[lab] at (391,-48) {\NOutletsWithStories{} outlets, mostly 1997--2026};
 \end{tikzpicture}
-\Description{A four-stage pipeline drawn as cards joined by arrows: collect, a bar split into the shares of stories reached through the web archive, publisher sitemaps and publisher pages; date by evidence, bars giving the share of stories dated by URL, sitemap filing, dateline or metadata, or with no evidence named, and the share undated; audit and repair, a funnel from rows held through rows excluded and duplicate captures to stories, with the count of change records; release, a database icon for the single SQLite file and what it holds.}
+\Description{A four-stage pipeline drawn as cards joined by arrows: collect, a bar split into the shares of stories reached through the web archive, publisher sitemaps and publisher pages; date by evidence, bars giving the share of stories dated by URL, sitemap filing, dateline or metadata, or with no evidence named, and the share undated; audit and repair, a funnel from rows held through rows excluded and duplicate captures to stories, with the count of provenance records; release, a database icon for the single SQLite file and what it holds.}
 \caption{How \Res{} is built. Stages 1--2: shares of its \NStories{} stories (bar length $\propto$ share; hatched: no evidence named; \DateEvPctUndated\% undated); stage 3: rows. Every correction this release made keeps the old value or a hash.}
 \label{fig:teaser}
 \end{teaserfigure}
@@ -427,8 +427,8 @@ study of political coverage that also collected inside the windows of
 their output is audited like the rest.
 
 \textbf{From page to story.} Trafilatura \cite{barbaresi2021trafilatura} extracts text,
-title, byline and metadata. A page must have at least 90 words, no index-like title and
-none of Table~\ref{tab:failures}'s signatures; captures are read unmodified and redirected
+title, byline and metadata. A page this release collects must have at least 90 words and no
+index-like title, and none may carry Table~\ref{tab:failures}'s signatures; captures are read unmodified and redirected
 fetches refused.
 
 \textbf{Dating by evidence.} Collectors date a story by an explicit order of evidence,
@@ -441,7 +441,7 @@ fall more than a day after the page was read, where that is recorded
 (Fig.~\ref{fig:teaser}, stage 2): for \DateEvPctTextFree\% a URL or a sitemap filing
 (sitemaps also confirm stories other routes reached) fixes at least the year or month
 independently of the text; for \DateEvPctEarlierCrawl\% an earlier crawl or recovery
-pass gave the date with no evidence named, and the record says so.
+pass gave the date and the evidence field names none.
 
 % ---------------------------------------------------------------------------
 \section{Auditing the Dates and Pages}
@@ -464,7 +464,7 @@ own counts).
 Failure & Signature $\rightarrow$ action & Rows\\
 \midrule
 1~Jan.\ placeholders & fallback year $\rightarrow$ dateline, else undated & \NJanOneTotal\\
-URL-contradicted & ${>}$2 days from URL $\rightarrow$ corrected & \NUrlDateCorrections\\
+URL-contradicted & ${>}$2 days (Frontline: a month) from URL $\rightarrow$ corrected & \NUrlDateCorrections\\
 Crawl dates & filing time, spikes $\rightarrow$ re-/undated in part & \NCrawlDates\\
 \midrule
 Bot-defence decoys & essays at \texttt{/cdn-cgi/} $\rightarrow$ excluded & \ExclCloudflareLabyrinth\\
@@ -472,15 +472,15 @@ Shared boilerplate & one body, ${\geq}3$ articles $\rightarrow$ excluded & \Excl
 Fabricated rows & script-written, fake hosts $\rightarrow$ excluded & \ExclFabricated\\
 Other non-stories & listings, notices, junk, ads $\rightarrow$ excluded & \RelExclRest\\
 \midrule
-Mis-decoded bodies & UTF-8 read as Latin-1 $\rightarrow$ reversed & \RepairBodyEncoding\\
-Tribune 2000--05 & re-parsed at datelines, \NTribuneInserted{} split out & \NTribuneReparsed\\
+Mis-decoded bodies & UTF-8 read as Latin-1/cp1252 $\rightarrow$ reversed & \RepairBodyEncoding\\
+Tribune 2000--05 & split at datelines $\rightarrow$ re-parsed, \NTribuneInserted{} added & \NTribuneReparsed\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \textbf{Placeholders.} \JanOneBefore{} stories were dated 1~January, against
-\JanOneExpected{} that a uniform calendar predicts: htmldate's catch-all, 1~January of a
-copyright year found on the page \cite{barbaresi2020htmldate}. Where an unconfirmed
+\JanOneExpected{} that a uniform calendar predicts: htmldate's catch-all, 1~January of a year
+found on the page, such as a copyright year \cite{barbaresi2020htmldate}. Where an unconfirmed
 one's text kept a dateline (\NJanOneCheckable{} stories), the year itself was wrong in
 \PctJanOneWrongYear\%. Such dates took the dateline's date (\NJanOneReplaced), stayed
 where a URL, sitemap or dateline confirms them, or were removed (\JanOneSetNull); the
@@ -494,7 +494,7 @@ of the \NEarlierCrawlUrlChecked{} earlier-crawl stories whose URL carries a date
 
 \textbf{Pages that are not stories.} All \ExclCloudflareLabyrinth{} decoys came from one
 site (Countercurrents) that the earlier crawls scraped: fluent essays its bot defence
-serves to suspected scrapers, given away only by the URL path. Fabricated rows are ones earlier scripts wrote;
+serves to suspected scrapers, given away only by their URL path and topic. Fabricated rows are ones earlier scripts wrote;
 their text, like the decoys', is withheld.
 
 \textbf{Checking against the pages.} We re-fetched \RefetchSampled{} stories, 60 per kind of
@@ -520,12 +520,11 @@ the year for \RefetchStratifiedSameYearPct\%; archived earlier-crawl dates, from
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_overview}
-\Description{Four panels. (a) Bars of stories per year, 1997 to 2026, on a log scale, from about three thousand a year before 2000 to a hundred thousand in 2026. (b) For each year, the share of dated stories whose date rests on a URL, a sitemap filing, a printed dateline, page metadata, or no named evidence: URL dates dominate from 1998 to 2005 and sitemap filings from 2006. (c) Lines for five renamed places (Kolkata, Odisha, Bengaluru, Gurugram, Prayagraj) showing the new name's share of stories naming either form rising from near zero after each official renaming, marked by a dot, to between about half and nearly all by 2026. (d) For the 2008 Mumbai attacks, the Gujarat riots, demonetisation and the Parliament attack, the share of later mentions that fall in the event's own month, with confidence intervals, against a base-rate mark; the first three lie above it.}
+\Description{Four panels. (a) Bars of stories per year, 1997 to 2026, on a log scale, from about three thousand a year before 2000 to a hundred thousand in 2026. (b) For each year, the share of dated stories whose date rests on a URL, a sitemap filing, a printed dateline, page metadata, or no named evidence: URL dates dominate from 1998 to 2005 and sitemap filings from 2006. (c) Lines for five renamed places (Kolkata, Odisha, Bengaluru, Gurugram, Prayagraj) showing the new name's share of stories naming either form rising from near zero after each official renaming, marked by a dot, to between about half and nearly all by 2026. (d) For the 2008 Mumbai attacks, the Gujarat riots, demonetisation and the Parliament attack, the share of later mentions that fall in the event's own month, with confidence intervals, against each event's base-rate mark; all four lie above it, the intervals of the first three wholly so.}
 \caption{\Res{} and two studies it enables: (a) stories per year; (b) what dated
 stories' dates rest on (hatched: none named); (c) the new name's share of stories naming
 either form, outlet-averaged (dot: renaming); (d) an event's later mentions in its own
-month (95\% Wilson CI; $|$: base rate), for four events with 100+ (three with ambiguous names
-or anniversaries left out).}
+month (95\% Wilson CI; $|$: base rate), for the four events with 100+ mentions (three ambiguous ones omitted).}
 \label{fig:overview}
 \end{figure*}
 
@@ -533,8 +532,7 @@ or anniversaries left out).}
 evidence, route and any exclusion label. \Res{} holds \NStories{} stories (\WordsMillions{} million words,
 median \NWordsMedian{}), \NStoriesEnglish{} in English, from \NOutletsWithStories{}
 outlets, \NOutletsThousand{} with at least 1,000 stories; \PctDated\% are dated,
-\PctTitled\% titled and \PctAuthored\% bylined. Density follows the routes
-(Fig.~\ref{fig:overview}a,b): the archive carries the 1990s, URL dates the early 2000s,
+\PctTitled\% titled and \PctAuthored\% bylined. Density follows the evidence (Fig.~\ref{fig:overview}a,b): URL dates carry the 1990s and 2000s,
 sitemap filings the 2010s, and the 2009 spike is an earlier crawl's cluster. The release is one
 zstd-compressed SQLite file (\RelZstGB{}\,GB; \RelSqliteGB{}\,GB open): \texttt{stories}
 keeps all \NRowsTotal{} rows with any exclusion reason, the view \texttt{corpus} selects
@@ -558,14 +556,14 @@ prompt error. A
 second Haiku assessor regraded a stratified sample of \JudAgreePairs{} pairs: \JudExactPct\%
 exact agreement, unweighted Cohen's $\kappa$ \JudKappa, a measure of consistency, not validity
 \cite{faggioli2023perspectives}. An independent model family checks them: \RelDsRounds{}
-rounds of DeepSeek V4.1 Flash, each grading the pool (\RelDsPairsAll{} pairs in all ten) under the same
+rounds of DeepSeek V4.1 Flash, each grading the pool (\RelDsPairsAll{} of the \JudPoolPairs{} pairs in all ten) under the same
 conditions with stories reshuffled and answers sampled, agree among themselves at Fleiss' $\kappa$
 \RelDsFleiss, and their plurality vote (ties to the lower grade) agrees with the qrels at $\kappa$
 \RelDsKappa{} (\RelDsExact\% exact). Dropping the
 \JudUnsurePairs{} grades marked unsure moves no run's nDCG@10 by over \JudUnsureMaxChange. The judgments are therefore silver: a human sample of \JudAuthorSample{}
 pairs, stratified by window and model grade, has been drawn for annotators working
-alone; none was graded at submission. Leaving one run out of the pool costs it at most \JudLoroMaxNdcgDrop{} nDCG@10 and a
-whole family up to \JudLfoMaxDrop: new systems should report their top ten's judged share.
+alone; none was graded at submission. Leaving one run out of the pool costs it under \RelLoroMaxUp{} nDCG@10 and a
+family of runs up to \JudLfoMaxDrop: new systems should report judged@10.
 
 % ---------------------------------------------------------------------------
 \section{Benchmarks}
@@ -582,10 +580,9 @@ agencies (PTI, ANI, IANS, Reuters, AP, AFP), labelled from typed bylines,
 and last lines masked.
 
 \textbf{Temporal ad hoc retrieval.} Runs: BM25 \cite{robertson2009probabilistic}, RM3
-\cite{abduljaleel2004umass} (Pyserini \cite{lin2021pyserini}), MiniLM dense retrieval
-\cite{reimers2019sentencebert}, a Qwen3 re-ranker \cite{zhang2025qwen3},
-and RM3 with a prior, $\exp(-d/30)$ for a story $d$ days outside a window taken from RM3's top stories \cite{kanhabua2010determining}, an LLM (Qwen2.5-14B
-\cite{qwen2024qwen25}) dating the event, the description, or the event's dates (oracle).
+\cite{abduljaleel2004umass} (Pyserini \cite{lin2021pyserini}), SBERT dense retrieval (MiniLM) \cite{reimers2019sentencebert}, a Qwen3 re-ranker \cite{zhang2025qwen3},
+and RM3 with a prior, $\exp(-d/30)$ for a story $d$ days outside a window from RM3's top stories \cite{kanhabua2010determining}, the description, the event's
+dates (oracle), or an LLM's guess (Qwen2.5-14B \cite{qwen2024qwen25}).
 
 \begin{table}[t]
 \caption{Baselines. Dating: exact-year accuracy, all \DatNYears{} years / the \DatMixedYears{} where
@@ -625,10 +622,10 @@ RM3 + event prior$^\ast$ & \RelHNdOracle\RelHsNdOracle{} {\scriptsize(\RelHciNdO
 \cite{warner2025smarter} dates \TrDatingModernbertBaseMixedAcc\% of stories exactly in the
 \DatMixedYears{} years no outlet dominates (outlet prior \DatMixedPrior\%). Wire attribution is learnable beyond names: ModernBERT reaches
 \TrWireModernbertBaseAcc\% on masked text (outlet prior \WireOutletPriorAcc\%). With dates
-removed, only a window from an LLM's guess beats BM25 among non-oracle runs (two-sided
+removed, only a window from an LLM's guess beats BM25 significantly among non-oracle runs (two-sided
 paired randomization tests, 10,000 permutations, Holm-corrected over \JudNTests{} runs:
-\RelHNdLlm{} against \RelHNdBm, \JudNdRmThreeLlmHolmP). It survives pool bias: with the prior
-family's own stories left out of the pool (\RelLfoJudged\% of its top ten still judged)
+\RelHNdLlm{} against \RelHNdBm, \JudNdRmThreeLlmHolmP). It survives pool bias: with the five prior
+runs' own stories left out of the pool (\RelLfoJudged\% of its top ten still judged)
 it scores \RelLfoLlm{} against \RelLfoBm{} (\RelLfoP). Where its guessed window meets the
 event's (\JudLlmHitTopics{} topics) it scores \JudLlmHitNdcg{} (oracle \JudLlmHitOracleNdcg), on the
 other \JudLlmMissTopics{} \JudLlmMissNdcg{} (BM25 \JudLlmMissBmNdcg): it tests the model's
@@ -641,11 +638,11 @@ for every run (BM25 \JudNdBmTwoFiveNdcgCollected{} against \JudNdBmTwoFiveNdcgOt
 \section{Studies \Res{} Enables}
 \label{sec:studies}
 
-Name drift uses every dated story; event memory uses only the stories this release's
+Name drift uses every dated story of 1997--2026; event memory uses only the stories this release's
 collectors gathered (Fig.~\ref{fig:overview}c,d).
 
 \textbf{Language change.} For five renamed places, the new name's share of stories
-naming either form, averaged over outlets, rises from near zero at the official
+naming either form, averaged over outlets, rises from near zero before the official
 renaming to \RelDriftMinRecent--\RelDriftMaxRecent\% in 2024--26 for four of them and
 \RelDriftPrayagrajRecent\% for Prayagraj (\RelDriftOutletsMin--\RelDriftOutletsMax{}
 outlets each); on URL- or sitemap-dated stories alone (\RelDriftEvOutletsMin--\RelDriftEvOutletsMax{}
@@ -653,11 +650,12 @@ outlets) they read \RelDriftEvMin--\RelDriftEvMax\% and \RelDriftEvPrayagraj\%, 
 rest on the weaker dates. A query by one name thus misses a year-dependent part of a
 place's coverage: a test bed for time-aware query expansion.
 
-\textbf{Event memory.} The base is the \EvBaseStories{} stories this release's own collectors
-gathered (none chosen for an event), in outlet-years with \EvBaseMinCell{} or more
+\textbf{Event memory.} The base is the \EvBaseStories{} English, fully dated stories this release's own
+collectors gathered (none chosen for an event), in outlet-years with \EvBaseMinCell{} or more
 (\RelEvOutletsMin--\RelEvOutletsMax{} outlets a year). Coverage returns on anniversaries: \EvAnnivTwoSixEleven\%
 (CI \EvAnnivLoTwoSixEleven--\EvAnnivHiTwoSixEleven) of later mentions of the Mumbai attacks
-fall in November, against a base rate of \EvAnnivNullTwoSixEleven\% (the base's November share); a prior with one window around an event misses this.
+fall in November, against a base rate of \EvAnnivNullTwoSixEleven\% (the base's November share); a one-window prior
+misses this.
 
 % ---------------------------------------------------------------------------
 \section{Availability and Maintenance}
@@ -697,7 +695,7 @@ story's text from the next version and the repository history.
 non-commercial research and text mining only, and publishers may have it removed.
 \textbf{Bias and misuse.}
 The collection over-represents English and national dailies (the three largest
-outlets hold \PctTopThreeOutlets\% of stories, 2025--26 alone \PctRecentTwoYears\%); it is
+outlets hold \PctTopThreeOutlets\% of stories, and \PctRecentTwoYears\% date from 2025--26); it is
 not a sample of the Indian press and must not be used to profile people.
 \textbf{Generated data.} Topics were drafted with a language model, the grades are a
 model's, and LLM-dated windows inherit the model's errors.

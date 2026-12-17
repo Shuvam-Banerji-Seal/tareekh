@@ -4,7 +4,7 @@ Reads only the public ground_truth/ files (qrels, runs, every judgment round),
 so anyone can rerun it from the Hugging Face download. For each of two qrels:
 
   haiku     the released qrels (Claude Haiku 5.5, the primary grades)
-  deepseek  the plurality vote of the DeepSeek V4.1 Flash rounds (e22_assess_open.py)
+  deepseek  the plurality vote of the DeepSeek V4.1 Flash rounds (e24_assess_open.py)
 
 and for each of the paper's 13 runs it computes nDCG@10 (grade as gain, log2
 discount, ideal ranking from the topic's qrels; topics with at least one grade

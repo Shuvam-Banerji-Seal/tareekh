@@ -234,7 +234,7 @@ qrels   = load_dataset('ShuvBan/tareekh', 'retrieval_qrels', split='test')
 pairs   = load_dataset('ShuvBan/tareekh', 'retrieval_judged_pairs', split='test')
 ```
 
-The Parquet and JSON Lines files hold the same rows as the SQLite file's tables; the SQLite file adds the task tables with text, the stored artefacts and the build metadata.
+The Parquet and JSON Lines files hold the same rows as the SQLite file's tables, with one addition: the ten DeepSeek V4.1 Flash judgment rounds and their plurality vote were made after the v1.0 file and live only in `ground_truth/` and the `judgments_deepseek*` configs. The SQLite file adds the task tables with text, the stored artefacts and the build metadata.
 
 SHA-256 of `tareekh-v1.0.sqlite.zst`: `2506f0a1a1c087e1a3a0484518b66558407a6168c35cfaa5c2c74431ef4c76b2`
 
@@ -250,7 +250,7 @@ SHA-256 of `tareekh-v1.0.sqlite.zst`: `2506f0a1a1c087e1a3a0484518b66558407a6168c
 | `retrieval_topics` | 56 | 56 TREC-style topics: event dates, category, title, description (dates removed / stated), narrative, date source |
 | `retrieval_qrels` | 6,044 | graded relevance (0–2) of each pooled (topic, story) pair |
 | `retrieval_runs` | 1,253,016 | the paper's runs (`in_paper = 1`) and exploratory runs (`in_paper = 0`), ranked lists of up to 1,000 |
-| `retrieval_judgments` | 8,317 | every assessor judgment, by round (main, repeat, blind, dated, …), with the assessor's rationale |
+| `retrieval_judgments` | 8,317 | every Claude Haiku 5.5 judgment, by round (main, repeat, blind, dated, …), with the assessor's rationale; the DeepSeek rounds came after this file and are in `ground_truth/` and the Parquet configs only |
 | `retrieval_windows` | 112 | the time windows the LLM and feedback priors used |
 | `retrieval_pool` | 6,044 | the judged pool |
 | `artefacts` | 839 | every other release file verbatim with its SHA-256: guidelines, prompts, assessor batches and outputs, checks, results, datasheet |
@@ -458,7 +458,7 @@ Every benchmark's ground truth is in the database (`retrieval_qrels`, `retrieval
 - **Topics.** `topics.dates_removed.txt` is what systems read; `topics.dates_stated.txt` is what the grades follow; `topics.jsonl` adds each event's start and end dates, subject area and reference source.
 - **Runs.** The 13 runs the paper reports, so any score in the table above can be recomputed: `python pipeline/evaluate_retrieval.py ground_truth/retrieval/qrels.txt run.txt` (nDCG@10 with grades as gains, P@10, and the judged share of the top ten, which a new system should report because the pool was built from these runs).
 - **Every judgment.** `retrieval/judgments/claude-haiku-5-5/<round>.jsonl` (main, repeat, blind, blind_repeat, dated, predate) and `retrieval/judgments/deepseek-v4.1-flash/` (independent rounds and their plurality vote), each with the assessor's rationale; `retrieval/judged_pairs.jsonl` lines them up per pair.
-- **A second assessor family.** 10 independent rounds of DeepSeek V4.1 Flash graded the pool (5,960 pairs in all 10 rounds; a few failed batches left 10 to 20 pairs ungraded in some rounds) under the same conditions (guidelines, topic, story openings, date withheld), each with the stories reshuffled and answers sampled at temperature 0.7 (`paper/scripts/e22_assess_open.py`). The rounds agree among themselves at Fleiss' κ 0.88 (80% of pairs unanimous); their plurality vote (ties to the lower grade) agrees with the qrels at Cohen's κ 0.84 (90% exact). Under the plurality qrels the run order holds (Kendall's τ 0.95) and the same comparisons with BM25 are significant (`paper/scripts/w07_retrieval_rigor.py`, which recomputes every score from these files).
+- **A second assessor family.** 10 independent rounds of DeepSeek V4.1 Flash graded the pool (5,960 pairs in all 10 rounds; a few failed batches left 10 to 20 pairs ungraded in some rounds) under the same conditions (guidelines, topic, story openings, date withheld), each with the stories reshuffled and answers sampled at temperature 0.7 (`paper/scripts/e24_assess_open.py`). The rounds agree among themselves at Fleiss' κ 0.88 (80% of pairs unanimous); their plurality vote (ties to the lower grade) agrees with the qrels at Cohen's κ 0.84 (90% exact). Under the plurality qrels the run order holds (Kendall's τ 0.95) and the same comparisons with BM25 are significant (`paper/scripts/w07_retrieval_rigor.py`, which recomputes every score from these files).
 - **Pool bias.** With the prior family's own stories left out of the pool, the LLM-dated prior still scores 0.699 against BM25's 0.571 (paired randomization p = 0.003), with 82% of its top ten judged.
 - **Dating and wire labels.** `dating/<split>.jsonl` (gold year from a URL date or sitemap filing) and `wire/<split>.jsonl` (label from a typed byline); join `article_id` to `corpus` or the task tables for text.
 
@@ -494,7 +494,7 @@ A complete account, with every count, is in the datasheet (stored in the file as
 ## Ethics and sensitive content
 
 - Stories name people, some private. Indian law bars naming victims of sexual offences and children in conflict with the law; 13,412 stories on such offences are flagged (`sensitive_topic = 1`, by a word list, so with false positives and misses). Published names are not redacted: the text is the published record. Filter on the flag, do not re-identify anyone, and do not use the collection to profile individuals. Removal requests (issue tracker or sbs22ms076@iiserkol.ac.in) withhold the story's text from the next version and from the repository's history.
-- This release's sitemap collector obeyed `robots.txt`; the earlier crawls (63% of stories) did not consult it. Checked against today's `robots.txt`, none of the stories whose site's file could be read is on a path disallowed to all crawlers; 23,923 stories on 13 hosts could not be checked.
+- **Collection compliance.** This release's sitemap collector obeyed `robots.txt`; its Tribune re-parse, the archive collector's live fallback (71 stories), its recovery passes and the earlier crawls (63% of stories) did not consult it, and crawls sent a browser's, a research bot's or a library's User-Agent until 30 October 2026, then their own (`INDB-research`). For stories read from publishers' own hosts (archive and Common Crawl copies aside), the `robots.txt` rules for all crawlers (`*`) as of 1 November 2026 disallow none of those whose site's file could be read; for 23,923 stories on 13 hosts the file could not be read (most answered 403). Those stories are included. A publisher's opt-out is honoured as a removal request: the text is withheld from the next version.
 - The retrieval topics were drafted with a language model and their dates checked against a cited source; the relevance grades are a model's and have not been validated against human assessors.
 - Coverage over-represents English and national dailies; it is not a sample of the Indian press.
 

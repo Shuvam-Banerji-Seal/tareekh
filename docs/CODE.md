@@ -1,10 +1,60 @@
-# The code shipped with the INDB release
+# The code of the TAREEKH release
 
-The release's `code/` folder holds two archives, each made with `git archive` at the commit that `manifest.json` records under `code`:
+This repository holds the code that built TAREEKH, the analyses behind every number
+and figure of the WWW '27 resource paper, and the benchmarks' ground truth. The data
+itself is one file on Hugging Face (`ShuvBan/tareekh`, `tareekh-v1.0.sqlite.zst`).
 
-- `indb.tar.gz` (under `indb/`): the collection and repair passes in `pipeline/`, the `Makefile`, `requirements.txt`, `pyproject.toml`, `LICENSE`, in `docs/ecir/` this file, the datasheet, its template and the judging guidelines, `annotate/app.py`, the login-protected site on which the authors fill the three hand-check sheets (the audit, the author grading and the byline check), and in `archive/` the earlier crawls' scripts (`archive/scrapers/`) with a README naming those that wrote rows rather than collecting them. Those scripts carry the paths of the machine they ran on and do not run as they stand, and nothing records which of them wrote a given row. The Makefile's `clean-db` target runs, in order, the repair and flagging passes that are meant to be re-run after any collection; its `ecir-release` target writes the release. Other passes ran once each and are in no target. `manifest.json` (`provenance_writers`) lists every pass that wrote a provenance record, with its record count and its script in this archive; each change is a record that keeps the old value or a hash. Two gaps: `normalize_sections` (42,739 records on 2 October 2026, mapping section labels such as `india` to `national`) ran from code that was not kept, so it has no script, though each record holds the old and the new label; and the first versions of `recover_missing_dates.py` (`recover_dates/1.0`, 82,812 records, September 2026) and `recover_authors.py` (`recover_authors/1.0`) are in the repository's history, not in this archive, which holds the code at one commit. The Makefile's other targets (`help`, `venv`, `db`, `db-restore`, `audit`, `links`, `fill`, `refresh`, `export`, `hf`, `paper`, `dist`, `check`, `clean`) serve the working repository and an earlier paper: `db` and `db-restore` unpack a compressed copy of the working database that is not shipped, `hf` uploads to a private repository, and `fill` runs `collect_panel.py`, one of the earlier crawls' collectors.
-- `paper.tar.gz` (under `paper/`): the scripts behind the paper's numbers (`scripts/e*.py`), their result files (`data/ecir_*.json`), the paper's LaTeX source with its figures (`latex/ecir/`), the earlier datasheet (`docs/datasheet.md`, which describes an older state of the collection, prepared for a different paper), and the `Makefile`, whose `ecir` target rebuilds the paper's macros and PDF.
+## From the public file to the paper
 
-**What it is not.** The repository also holds code and tables for other projects built on the same working database (an earlier paper on political coverage, its politicians, cases and election results). Some of that code is in `pipeline/` (for example `enrich_politicians.py`, `enrich_election_results.py`, `link_articles.py`, `upload_hf.py`) because the passes share one folder, and `archive/scrapers/` holds that study's collection scripts too (`fill_myneta_*.py` and others); none of its tables is in this release, and none of the paper's numbers depends on it. The repository README, which describes the working database, is not shipped.
+```bash
+make venv       # .venv with requirements.txt
+make download   # tareekh-v1.0.sqlite.zst into data/release/www/ (check its SHA-256 against the card)
+make unpack     # decompress; pipeline/unpack_release.py adds the `articles` view and writes
+                # the stored task files and artefacts back to the paths the scripts read
+make verify     # paper/scripts/w05_independent_check.py: the paper's numbers recomputed
+                # with fresh SQL from the file and ground_truth/, compared with the paper
+make paper      # w01 profile -> w02 figures -> w03 numbers block -> LaTeX -> w04 gate
+```
 
-**Rebuilding.** The scripts read the repositories' layout: `paper/` is a submodule of the main repository, the working database is `data/news.db`, the task files are under `data/ecir/` and the release under `data/release/ecir/`. `manifest.json` (`sources`) maps each file the release copies to its path there. To rebuild the paper's numbers from the release, unpack both archives into one folder as `indb/` with `paper/` inside it, place the copied files at their source paths, and run `make sigir DB=<path to the release's indb.sqlite>` in `paper/` (`make ecir` builds the earlier LNCS version) (the collection profile, `e01_ecir_profile.py`, reproduces exactly from the released database). Some scripts re-run models or fetch pages (`e03`, `e06`, `e13`, `e16`, `e17`, `e18`, `e19`, `e21`); their results are shipped, and `make ecir` reads them rather than re-running them.
+`make paper` writes the release profile (`paper/data/www_release.json`) from the file,
+draws the figures, writes the numbers block into `paper/latex/www/www_sbs.tex` and
+compiles it; `w04_www_check.py` fails the build on more than 4 pages, an overfull box,
+an undefined reference or citation, or any BibTeX or acmart warning.
+
+The paper's other macros come from `paper/latex/ecir/numbers.tex`, written by
+`paper/scripts/e02_ecir_macros.py` from the result files in `paper/data/`. To rebuild those
+from the public file as well (they reproduce byte for byte):
+
+```bash
+cd paper/scripts
+NEWS_DB=$PWD/../../data/release/www/tareekh-v1.0.sqlite python e01_ecir_profile.py
+python e02_ecir_macros.py
+```
+
+## What each script does
+
+| Script | Role |
+|---|---|
+| `pipeline/` | collection, extraction gates, dating by evidence, repair and integrity passes; `build_www_release.py` (the release file), `export_parquet.py` and `export_ground_truth.py` (the viewer tables and `ground_truth/`), `make_dataset_card.py`, `unpack_release.py`, `evaluate_retrieval.py` (nDCG@10, P@10 and judged@10 of a TREC run) |
+| `paper/scripts/e01`–`e02` | the collection profile and the macros file |
+| `e03`, `e10`, `e13` | dating and wire-attribution baselines (TF-IDF, fine-tuned encoders) |
+| `e05`, `e06`, `e16`, `e19` | retrieval runs (SQLite FTS5, dense, Pyserini BM25/RM3 and priors, LLM query dating) |
+| `e11` | judged evaluation: nDCG@10, bootstrap intervals, randomization tests, leave-one-run-out and leave-family-out |
+| `e12`, `e14`, `e22_audit_score`, `e23` | the human hand-check samples and their scoring |
+| `e17` | the re-fetch check against live and archived pages |
+| `e18` | the Claude Haiku 5.5 relevance assessments (prompts, batches, merge) |
+| `e21` | the event-memory study |
+| `e24_assess_open` | the ten DeepSeek V4.1 Flash judgment rounds (TokenRouter) and their plurality vote |
+| `w01`–`w08` | the WWW paper build: release profile, figures, numbers block, gate, independent check, name drift by outlet, retrieval rigour under both assessors, citation check |
+
+Scripts that call models or fetch pages (`e03`, `e06`, `e13`, `e16`, `e17`, `e18`, `e19`,
+`e21`, `e24`) have their results shipped in `paper/data/` and in the release file; the
+build reads those results rather than re-running them.
+
+## Not included
+
+The working repository also holds code for an earlier study of political coverage
+built on the same database (its politician and election tables and enrichment scripts).
+That code and those tables are not part of this release, and no number in the paper
+depends on them. `archive/scrapers/` keeps the earlier crawls' scripts for audit; they
+carry the paths of the machine they ran on and are not meant to be run.

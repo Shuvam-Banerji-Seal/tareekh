@@ -1,7 +1,7 @@
 """Export the benchmarks' ground truth and every annotation round as plain files.
 
 Everything from the v1.0 release is read from tareekh-v1.0.sqlite; annotation
-rounds made after it (the DeepSeek rounds of paper/scripts/e22_assess_open.py)
+rounds made after it (the DeepSeek rounds of paper/scripts/e24_assess_open.py)
 are read from data/ecir/tasks/retrieval/judgments/. Tables are JSON Lines, one
 object per line, so that the Hugging Face dataset viewer can show each one (the
 card declares them as configs); the standard TREC files sit beside them for IR
@@ -107,7 +107,7 @@ def main():
         files.append(jsonl(f"retrieval/judgments/claude-haiku-5-5/{rnd}.jsonl", rows))
         haiku[rnd] = {(r["topic_id"], r["article_id"]): r for r in rows}
 
-    # rounds after v1.0: open models through TokenRouter (paper/scripts/e22_assess_open.py)
+    # rounds after v1.0: open models through TokenRouter (paper/scripts/e24_assess_open.py)
     extra = collections.defaultdict(dict)
     for path in sorted(glob.glob(os.path.join(EXTRA, "*.round*.jsonl")) + glob.glob(os.path.join(EXTRA, "*.majority.jsonl"))):
         name, part = os.path.basename(path)[:-len(".jsonl")].rsplit(".", 1)
@@ -253,7 +253,7 @@ def readme(c, files, extra):
                "reshuffled and the answers sampled (temperature 0.7) per round; `majority.jsonl` holds the plurality "
                "grade of the rounds with the vote counts (a tie goes to the lower of the tied grades); `raw/` holds every request "
                "(the prompt as sent) and the model's raw reply, round by round (Hugging Face only). Made after the v1.0 "
-               "database file (`paper/scripts/e22_assess_open.py`); not in its tables.\n") if nds else ""
+               "database file (`paper/scripts/e24_assess_open.py`); not in its tables.\n") if nds else ""
     return f"""# TAREEKH ground truth and annotations
 
 Every gold label and every assessor judgment of the TAREEKH benchmarks, as JSON Lines

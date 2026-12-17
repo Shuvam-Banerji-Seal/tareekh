@@ -11,6 +11,7 @@ key the shared bibliography lacks.
 """
 
 import json
+import math
 import os
 import re
 import sys
@@ -107,6 +108,7 @@ def release_macros(p):
         "RelDriftEvOutletsMax": str(max(v["recent_outlets_url_sitemap"] for v in dr.values())),
         "RelEvOutletsMin": str(min(evs["story"]["outlets_per_year"].values())),
         "RelEvOutletsMax": str(max(evs["story"]["outlets_per_year"].values())),
+        "RelLoroMaxUp": f"{math.ceil(1000 * max(v['ndcg10_drop'] for v in jd['leave_one_run_out'].values())) / 1000:.3f}",
         "RelLfoDenseJudged": f"{100 * min(v['judged10'] for v in jd['leave_family_out']['dense'].values()):.0f}",
         "RelDriftPrayagrajRecent": f"{rec['prayagraj']:.0f}",
         "RelDriftOutletsMin": str(min(nouts)), "RelDriftOutletsMax": str(max(nouts)),
